@@ -15,10 +15,12 @@ _logger = logging.getLogger('sagtary.fps_ping')
 class FrameTimer(object):
     # Runs once per frame: a zero-delay callback that schedules itself again.
     # The time between two calls is one frame. Keeps the frame times of the last FPS_WINDOW seconds.
-    # onFrame, if given, is called once per frame after the frame is counted; it must not raise.
+    # onFrame, if given, is called once per frame after the frame is counted; it must not raise. onFailed, if given,
+    # is called once when the timer fails and stops: its FPS would no longer change.
 
-    def __init__(self, onFrame=None):
+    def __init__(self, onFrame=None, onFailed=None):
         self._onFrame = onFrame
+        self._onFailed = onFailed
         self._callbackID = None
         self._clock = time.clock
         self._clockName = 'time.clock()'
@@ -63,6 +65,8 @@ class FrameTimer(object):
                 self._checkClock(now)
         except Exception:
             _logger.exception('frame timer failed, stopped')
+            if self._onFailed is not None:
+                self._onFailed()
             return
         self._callbackID = BigWorld.callback(0.0, self._tick)
         if self._onFrame is not None:

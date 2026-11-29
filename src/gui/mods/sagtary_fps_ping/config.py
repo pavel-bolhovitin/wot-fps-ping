@@ -5,8 +5,8 @@
 UPDATE_INTERVAL = 0.2
 # FPS is counted over the frames of the last FPS_WINDOW seconds.
 FPS_WINDOW = 1.0
-# The game's own FPS/ping panel is hidden while the view is there; the view takes its place. If the view fails, the
-# game's panel is shown again.
+# The game's own FPS/ping panel is hidden while the line shows something; the line takes its place. Whenever the line
+# is empty (the indicator not started, stopped or failed) or the view is removed, the game's panel is shown.
 HIDE_GAME_PANEL = True
 
 # time.clock() is wall time only on Windows; elsewhere it is CPU time and runs slower than BigWorld.time().

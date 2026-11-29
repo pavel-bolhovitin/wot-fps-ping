@@ -35,8 +35,9 @@ class LineView(object):
         self._time = None
         # Visibility of each child as last set.
         self._visible = None
-        # The game's own panel (its Flash object) while the view hides it.
+        # The game's own panel (its Flash object) while the view is attached, and whether it is hidden now.
         self._gamePanel = None
+        self._gamePanelHidden = False
 
     @property
     def attached(self):
@@ -83,14 +84,9 @@ class LineView(object):
         flashObject.parent.addChild(container)
         self._container = container
         self._visible = (False,) * len(self._children)
-        if HIDE_GAME_PANEL:
-            # Hidden only once the view is there, and shown again when the view is removed, also when it fails: the
-            # player then has the game's panel.
-            try:
-                flashObject.visible = False
-                self._gamePanel = flashObject
-            except Exception:
-                _logger.exception('cannot hide the game debug panel')
+        # Hidden by _show only while the line shows something.
+        self._gamePanel = flashObject if HIDE_GAME_PANEL else None
+        self._gamePanelHidden = False
 
     def detach(self):
         container = self._container
@@ -104,12 +100,8 @@ class LineView(object):
                 parent.removeChild(container)
         except Exception:
             _logger.exception('cannot remove the view')
-        gamePanel, self._gamePanel = self._gamePanel, None
-        if gamePanel is not None:
-            try:
-                gamePanel.visible = True
-            except Exception:
-                _logger.exception('cannot show the game debug panel again')
+        self._hideGamePanel(False)
+        self._gamePanel = None
 
     def setExtended(self, extended):
         self._extended = extended
@@ -178,6 +170,20 @@ class LineView(object):
                 if shown != wasShown:
                     child.visible = shown
             self._visible = visible
+        self._hideGamePanel(hasFps)
+
+    def _hideGamePanel(self, hidden):
+        # The game's own panel is hidden only while the line shows something (it has FPS): whenever the line is empty,
+        # the indicator not started, stopped or failed, or the view removed, the player has the game's panel. If the
+        # panel cannot be changed, it is left as it is from then on.
+        if self._gamePanel is None or hidden == self._gamePanelHidden:
+            return
+        try:
+            self._gamePanel.visible = not hidden
+            self._gamePanelHidden = hidden
+        except Exception:
+            _logger.exception('cannot %s the game debug panel', 'hide' if hidden else 'show')
+            self._gamePanel = None
 
     def _place(self, child, x):
         # Sets child.x only when it changes.

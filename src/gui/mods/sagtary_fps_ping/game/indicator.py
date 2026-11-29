@@ -24,6 +24,9 @@ class Indicator(object):
     # graphs, the lag ticks and 1% low are shown while the game's extended info key is held (Alt by default, the same
     # key that shows extra info on vehicle markers). The clock is checked on every frame and updated in the first
     # frame of each second, by the computer's clock, so it keeps the real time at any replay speed.
+    # A failure of the start, of the measuring (the update, the frame timer, the clock) or of the view stops the
+    # indicator for the battle and removes the view, which shows the game's own panel again: the player is never left
+    # without FPS and ping, and nothing keeps running for a view that is gone.
 
     def __init__(self, view):
         self._view = view
@@ -31,7 +34,7 @@ class Indicator(object):
         self._callbackID = None
         self._graphCallbackID = None
         self._updates = 0
-        self._frameTimer = FrameTimer(onFrame=self._onFrame)
+        self._frameTimer = FrameTimer(onFrame=self._onFrame, onFailed=self._onFailed)
         self._secondTicker = SecondTicker()
         # FPS and ping shown at every GRAPH_EVERY update, newest last: the graph points.
         self._fpsPoints = deque(maxlen=GRAPH_POINTS)
@@ -54,6 +57,13 @@ class Indicator(object):
     def start(self):
         if self._running:
             return
+        try:
+            self._start()
+        except Exception:
+            _logger.exception('start failed, indicator stopped')
+            self._onFailed()
+
+    def _start(self):
         self._running = True
         self._updates = 0
         self._secondTicker.reset()
@@ -61,7 +71,8 @@ class Indicator(object):
         self._pingPoints.clear()
         self._lagPoints.clear()
         self._lagSincePoint = False
-        self._runView(self._view.setExtended, False)
+        # Called directly: a failure here is the start's.
+        self._view.setExtended(False)
         g_eventBus.addListener(GameEvent.SHOW_EXTENDED_INFO, self._onExtendedInfo, scope=EVENT_BUS_SCOPE.BATTLE)
         self._frameTimer.start()
         self._update()
@@ -98,21 +109,39 @@ class Indicator(object):
                     self._pingPoints.append(ping)
                     self._lagPoints.append(self._lagSincePoint)
                 self._lagSincePoint = False
-            self._runView(self._view.update, fps, low, ping, lag, replayFps)
+            # Called directly: a failure of the view here is the update's, so the update is not scheduled again.
+            self._view.update(fps, low, ping, lag, replayFps)
             if self._view.extended and newPoint:
                 self._scheduleGraphs()
             self._updates += 1
         except Exception:
             _logger.exception('update failed, indicator stopped')
-            self.stop()
+            self._onFailed()
             return
         self._callbackID = BigWorld.callback(UPDATE_INTERVAL, self._update)
 
+    def _onFailed(self):
+        # The start or the measuring failed: the indicator stops for this battle and the view is removed, which shows
+        # the game's own panel again. Each step on its own, so a failure of one does not keep the other from running.
+        try:
+            self.stop()
+        except Exception:
+            _logger.exception('cannot stop the indicator')
+        self._detachView()
+
+    def _detachView(self):
+        try:
+            self._view.detach()
+        except Exception:
+            _logger.exception('cannot remove the view')
+
     def _onFrame(self):
+        # The clock fails like the measuring: a frozen time would be wrong, and the error would come every frame.
         try:
             localTime = self._secondTicker.check()
         except Exception:
-            _logger.exception('cannot read the local time')
+            _logger.exception('cannot read the local time, indicator stopped')
+            self._onFailed()
             return
         if localTime is not None:
             self._runView(self._view.setTime, localTime)
@@ -134,8 +163,10 @@ class Indicator(object):
         self._runView(self._view.updateGraphs, self._fpsPoints, self._pingPoints, self._lagPoints)
 
     def _runView(self, update, *args):
+        # A call of the view outside the start and the update: a failure stops the indicator for this battle and
+        # removes the view. Also from stop(): the indicator is already marked as stopped there, so this does not loop.
         try:
             update(*args)
         except Exception:
-            _logger.exception('view update failed, view removed')
-            self._view.detach()
+            _logger.exception('view update failed, indicator stopped')
+            self._onFailed()

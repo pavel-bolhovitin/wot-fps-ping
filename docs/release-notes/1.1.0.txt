@@ -1,1 +1,1 @@
-✨ New: clock in PC time format, seconds on Alt. 🔄 Changed: 1) line no longer jumps; 2) raised fps/low/ms labels. 🐞 Fixed: on error, game panel returns, other mods unaffected.
+✨ New: clock in PC time format, seconds on Alt. 🔄 Changed: 1) line no longer jumps; 2) raised fps/low/ms labels. 🐞 Fixed: on error, game panel returns.
