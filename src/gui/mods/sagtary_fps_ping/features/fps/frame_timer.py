@@ -7,7 +7,7 @@ from collections import deque
 import BigWorld
 
 from gui.mods.sagtary_fps_ping.config import CLOCK_CHECK_TIME, CLOCK_MIN_RATIO, FPS_WINDOW
-from gui.mods.sagtary_fps_ping.low_fps import LowFPS
+from gui.mods.sagtary_fps_ping.features.fps.low_fps import LowFPS
 
 _logger = logging.getLogger('sagtary.fps_ping')
 
@@ -15,8 +15,10 @@ _logger = logging.getLogger('sagtary.fps_ping')
 class FrameTimer(object):
     # Runs once per frame: a zero-delay callback that schedules itself again.
     # The time between two calls is one frame. Keeps the frame times of the last FPS_WINDOW seconds.
+    # onFrame, if given, is called once per frame after the frame is counted; it must not raise.
 
-    def __init__(self):
+    def __init__(self, onFrame=None):
+        self._onFrame = onFrame
         self._callbackID = None
         self._clock = time.clock
         self._clockName = 'time.clock()'
@@ -63,6 +65,8 @@ class FrameTimer(object):
             _logger.exception('frame timer failed, stopped')
             return
         self._callbackID = BigWorld.callback(0.0, self._tick)
+        if self._onFrame is not None:
+            self._onFrame()
 
     def _addFrame(self, now, frameTime):
         self._frames.append((now, frameTime))

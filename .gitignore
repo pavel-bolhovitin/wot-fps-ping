@@ -10,7 +10,6 @@ build/
 *.log
 
 # Editors and local tool settings
-.vscode/
 .idea/
 .claude/settings.local.json
 

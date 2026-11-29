@@ -5,7 +5,8 @@
 UPDATE_INTERVAL = 0.2
 # FPS is counted over the frames of the last FPS_WINDOW seconds.
 FPS_WINDOW = 1.0
-# The game's own FPS/ping panel is hidden; the view takes its place.
+# The game's own FPS/ping panel is hidden while the view is there; the view takes its place. If the view fails, the
+# game's panel is shown again.
 HIDE_GAME_PANEL = True
 
 # time.clock() is wall time only on Windows; elsewhere it is CPU time and runs slower than BigWorld.time().
@@ -28,37 +29,63 @@ GRAPH_POINTS = int(round(GRAPH_SECONDS / GRAPH_INTERVAL))
 # Layout in Flash pixels of the battle page (scaled with the game's interface scale), in place of the game's own
 # FPS/ping panel at (0, 2). Container position: the text starts where the game's panel text did.
 VIEW_POSITION = (9, 2)
-# Normal mode: one line, "372fps    74ms ●"; in a replay "367fps / 255replay    45ms ●" (the measured FPS, then the
-# one recorded in the replay). While the extended info key (Alt) is held, also one line:
-# "<graph> 372fps / 261low    <graph> 74ms <lag ticks> ●"; in a replay "<graph> 367fps / 290low / 255replay ...".
-# Gaps: between a graph and its number, between the fps and the ping parts, between the ping text and the lamp,
-# between the ping text and the lag ticks, between the lag ticks and the lamp.
+# Normal mode: one line, "372fps    74ms ●    21:05"; in a replay "367fps / 255replay    45ms ●    21:05" (the
+# measured FPS, then the one recorded in the replay). While the extended info key (Alt) is held, also one line:
+# "<graph> 372fps / 261low    <graph> 74ms <lag ticks> ●    21:05:37"; in a replay
+# "<graph> 367fps / 290low / 255replay ...".
+# Gaps: between a graph and its number, between two parts (fps, ping with the lamp, clock), between the ping text and
+# the lamp, between the ping text and the lag ticks, between the lag ticks and the lamp. The lag ticks and the lamp are
+# the lag part, so the ping text is a part's gap away from the ticks: closer, a short ping (the empty space of its
+# slot on the left) would look like the ticks' number.
 GAP_GRAPH = 7
 GAP_PART = 16
 GAP_LAMP = 12
-GAP_TICKS = 7
+GAP_TICKS = GAP_PART
 GAP_TICKS_LAMP = 5
-# Graphs and lag ticks: y and size; the lamp is centred on them.
-GRAPH_Y = 3
-GRAPH_SIZE = (64, 15)
+# The line's middle: the middle of the numbers' digits, in px from the line's top (the top of its text fields). The
+# graphs, the lag ticks and the lamp are centred on it, so the whole line has one middle; the graphs are taller than
+# the digits with their shadow. Estimated from the font's metrics (Python cannot read where a text field draws its
+# glyphs): tune it by eye.
+NUMBER_MIDDLE = 10.5
+# Graphs and lag ticks: size, and y of the top, centred on the line's middle.
+GRAPH_SIZE = (64, 16)
+GRAPH_Y = NUMBER_MIDDLE - GRAPH_SIZE[1] / 2.0
 # The graph scale goes from 0 to the highest point shown times this, so the line never touches the top.
 GRAPH_HEADROOM = 1.1
+
+# Clock: the local time of the computer, time.localtime() (the game has no clock of its own for this; its
+# helpers/time_utils.py uses the same function). The last part of the line, in the font of the numbers. The text
+# changes in the first frame of each second.
+# Format: the user's Windows time format (registry, HKEY_CURRENT_USER\Control Panel\International): the short one
+# (sShortTime) in normal mode, the long one with seconds (sTimeFormat) in extended mode; read when the view is created.
+# If it cannot be read or is not understood, these 24-hour formats, written the Windows way (HH hours 0-23 with a
+# leading zero, mm minutes, ss seconds).
+CLOCK_FORMATS = (u'HH:mm', u'HH:mm:ss')
+# AM and PM markers: the user's Windows ones (s1159, s2359) if they are plain ASCII text, else these. Drawn like the
+# helper text after a number.
+CLOCK_MARKERS = (u'AM', u'PM')
+CLOCK_MARKER_HTML = u'<font face="$FieldFont" size="12" color="#FFFFFF">%s</font>'
 
 # BigWorld.statPing() returns this while there is no ping yet (connecting, loading the battle).
 PING_NONE = 999.0
 
 # Look: the game's own panel font, all text pure white like the panel's label picture. Numbers 15 px, the helper
-# text after a number ("fps", "low", "replay", "ms") 12 px on the same baseline, 2 px after it; the values of one
-# part are split by a 12 px "/" with 5 px on both sides. The gaps are spaces of a smaller font size (half the size
-# in px), so a size 4 space is 2 px.
+# text after a number ("fps", "low", "replay", "ms") 12 px, 2 px after it; the values of one part are split by a
+# 15 px "/", like the numbers, with 5 px on both sides. Each is a text field of its own, its top level with the
+# number's: the "/" is on the numbers' line, the smaller helper text sits raised beside its number, which keeps the
+# number easy to read. The gaps are spaces of a smaller font size (half the size in px), so a size 4 space is 2 px.
 NUMBER_HTML = u'<font face="$FieldFont" size="15" color="#FFFFFF">%s</font>'
 UNIT_HTML = u'<font face="$FieldFont" size="4"> </font><font face="$FieldFont" size="12" color="#FFFFFF">%s</font>'
 SEPARATOR_HTML = (u'<font face="$FieldFont" size="10"> </font>'
-                  u'<font face="$FieldFont" size="12" color="#FFFFFF">/</font>'
+                  u'<font face="$FieldFont" size="15" color="#FFFFFF">/</font>'
                   u'<font face="$FieldFont" size="10"> </font>')
+# Numbers: each one has a slot as wide as this value's digits, the widest digit times their count, and is
+# right-aligned in it, so the helper text after it and everything after that keep their place while the numbers
+# change. A higher value shows as this one.
+VALUE_MAX = 999
 # Text widths: Python cannot read the width of a shown text field reliably, so the width of each digit, helper text
 # and separator is measured once when the view is created, and these are used if that fails: digit, then the texts.
-TEXT_WIDTHS = (8.0, {u'fps': 18.0, u'low': 20.0, u'replay': 36.0, u'ms': 17.0, u'/': 14.0})
+TEXT_WIDTHS = (8.0, {u'fps': 18.0, u'low': 20.0, u'replay': 36.0, u'ms': 17.0, u'/': 15.0})
 # Text shadow, a DropShadowFilter like the game's own panel text has (read from the game in 2.4), but a little
 # darker: strength 0.8 instead of 0.6. Distance, angle, colour, alpha, blur, strength, quality.
 TEXT_SHADOW = (1.0, 90.0, 0x000000, 1.0, 4.0, 0.8, 2)

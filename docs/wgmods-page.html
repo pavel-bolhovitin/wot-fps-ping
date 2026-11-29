@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FPS, Ping and Lag: WGMods page</title>
 <!--
-  The WGMods page: Mod description and Installation, each with its pictures, ready for one copy and one paste
-  into the WGMods editor (CKEditor 5: it keeps Heading 2, bold, italic, links, lists, quotes and pasted pictures).
-  Open in Edge or Chrome, with internet for the Roboto font of the banners.
+  The WGMods page: the cover picture (wgmods-cover.js; copy or save it as a PNG), then Mod description and
+  Installation, each with its pictures, ready for one copy and one paste into the WGMods editor (CKEditor 5: it keeps
+  Heading 2, bold, italic, links, lists, quotes and pasted pictures).
+  Open in Edge or Chrome, with internet for the Roboto font of the cover and the banners.
 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,700;1,400&family=Roboto+Condensed:wght@400;700&display=swap">
 <style>
@@ -31,6 +32,9 @@ body { background: var(--site-bg); color: var(--site-text); font: 16px/25px var(
 button { font: 700 12px/1 var(--f-cond); text-transform: uppercase; letter-spacing: .06em; padding: 8px 14px;
   border-radius: 3px; border: 1px solid var(--site-link); background: transparent; color: var(--site-link); cursor: pointer; }
 button.done { border-color: var(--ok); color: var(--ok); }
+.btns { display: flex; gap: 8px; }
+.cover { margin: 0 0 56px; }
+.cover canvas { display: block; width: 100%; height: auto; }
 button:focus-visible { outline: 2px solid var(--site-strong); outline-offset: 2px; }
 
 /* What the WGMods CSS does to editor content. */
@@ -56,12 +60,16 @@ button:focus-visible { outline: 2px solid var(--site-strong); outline-offset: 2p
 <body>
 
 <main class="page">
+  <div class="sect"><h2>Cover</h2>
+    <div class="btns"><button data-cover="copy">Copy</button><button data-cover="save">Save PNG</button></div></div>
+  <figure class="cover"><canvas id="cover"></canvas></figure>
   <div class="sect"><h2>Mod description</h2><button id="copy-desc" data-block="desc">Copy</button></div>
   <div class="ed" id="desc"></div>
   <div class="sect"><h2>Installation</h2><button id="copy-inst" data-block="inst">Copy</button></div>
   <div class="ed" id="inst"></div>
 </main>
 
+<script src="wgmods-cover.js"></script>
 <script>
 const KOFI = "https://ko-fi.com/pavels_b";
 const DISCORD = "https://discord.gg/gCtT9FP9E";
@@ -235,35 +243,33 @@ function installSvg() {
 
 /* ---------- page text ---------- */
 
-const DESC = `<p>FPS, ping and lag in one line in the top left corner of the battle, in place of the game's own panel:</p>
+const DESC = `<p>Replaces the game's FPS and ping panel in the top left corner of the battle.</p>
 <ul>
-<li>exact FPS, counted from every frame of the last second;</li>
-<li>ping, the same value as the game's panel;</li>
-<li>lag lamp: green while updates from the server arrive, red when they stop; high ping alone does not make it red;</li>
-<li>hold <strong>Alt</strong>: 30-second graphs of FPS and ping, 1% low FPS and lag ticks, red for each second with lag;</li>
-<li>ping graph in the game's own colors: green up to 59 ms, yellow 60–119 ms, red 120 ms and more;</li>
-<li>in replays: the FPS, ping and lag recorded in the replay.</li>
+<li><strong>FPS</strong>. With <strong>Alt</strong>: a 30-second graph and 1% low. In replays, also the FPS of the recorded battle.</li>
+<li><strong>Ping</strong>. With <strong>Alt</strong>: a 30-second graph, green up to 59 ms, yellow up to 119 ms, red above. In replays, the ping of the recorded battle.</li>
+<li><strong>Lag lamp</strong>: green, the connection is fine; red, the server stopped answering. With <strong>Alt</strong>: 30 seconds of lag history, red for each second with lag. In replays, the lag of the recorded battle.</li>
+<li><strong>Clock</strong>: the time on your computer, in its time format (12- or 24-hour). With <strong>Alt</strong>: with seconds.</li>
 </ul>
 <figure data-pic="feedback"><canvas></canvas></figure>
 <p><strong>Bugs and ideas:</strong> <a href="${DISCORD}">Discord</a> · <a href="${ISSUES}">GitHub Issues</a> · <a href="${REPO}">Source code</a></p>
 <p>&nbsp;</p>
 <h2>FAQ</h2>
-<p><strong>1. Why is the FPS different from the game's panel?</strong></p>
-<p>The game's panel shows the average of the last 50 frames, updated every 0.5 s. At 300 FPS that is only about the last third of each half-second, so a short freeze can be missed. This mod counts every frame of the last second.</p>
+<p><strong>1. Why is my FPS different from the game's?</strong></p>
+<p>The game counts only some of the frames and can miss a short freeze. This mod counts every frame.</p>
 <p><strong>2. Why does the ping not change while the lamp is red?</strong></p>
-<p>During lag no new ping measurements arrive, so the game keeps the last value. The lamp is the sign that the ping on the screen is out of date.</p>
-<p><strong>3. What does 1% low mean?</strong></p>
-<p>The FPS of the slowest 1% of the time over the last 30 seconds. <strong>379fps / 237low</strong> means the game mostly runs at 379 FPS but drops to about 237 in short moments.</p>
+<p>During lag no new ping arrives. The red lamp means the number on the screen is old.</p>
+<p><strong>3. What is 1% low?</strong></p>
+<p>The FPS in the worst moments of the last 30 seconds. <strong>379fps / 237low</strong>: usually 379, short drops to 237.</p>
 <p>&nbsp;</p>
 <figure data-pic="support"><canvas></canvas></figure>
-<p>Support the mod on <a href="${KOFI}">Ko-fi</a>. It is voluntary: the mod is free for everyone, with or without support.</p>`;
+<p>Support on <a href="${KOFI}">Ko-fi</a> is voluntary. The mod is free for everyone.</p>`;
 
 const INST = `<figure data-pic="install"><canvas></canvas></figure>
 <ol>
 <li>Download <strong>sagtary.fps_ping_&lt;version&gt;.wotmod</strong>.</li>
 <li>Open <strong>&lt;game folder&gt;</strong>: the folder with <strong>WorldOfTanks.exe</strong>.</li>
 <li>Copy the file into <strong>&lt;game folder&gt;\\mods\\&lt;game version&gt;</strong>. Replace the old version if asked.</li>
-<li>Check that the file is now in place (<strong>&lt;game version&gt;</strong> is a folder such as 2.4.1.1):
+<li>Check that the file is now in place (<strong>&lt;game version&gt;</strong> is a folder such as 2.4.2.0):
 <ul>
 <li>&lt;game folder&gt;\\mods\\&lt;game version&gt;\\<strong>sagtary.fps_ping_&lt;version&gt;.wotmod</strong></li>
 </ul>
@@ -321,12 +327,39 @@ document.addEventListener("click", async (e) => {
   }
 });
 
+/* Cover: copied as a PNG picture, or saved as cover.png. */
+const coverBlob = () => new Promise((resolve) => $("cover").toBlob(resolve, "image/png"));
+
+document.addEventListener("click", async (e) => {
+  const btn = e.target.closest("button[data-cover]");
+  if (!btn) return;
+  const label = btn.textContent;
+  try {
+    if (btn.dataset.cover === "copy") {
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": coverBlob() })]);
+      btn.textContent = "Copied";
+    } else {
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(await coverBlob());
+      link.download = "cover.png";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      btn.textContent = "Saved";
+    }
+    btn.classList.add("done");
+    setTimeout(() => { btn.textContent = label; btn.classList.remove("done"); }, 1600);
+  } catch (err) {
+    btn.textContent = "Failed: " + err.name;
+  }
+});
+
 $("desc").innerHTML = DESC;
 $("inst").innerHTML = INST;
 drawInstall();
-// The banners wait for Roboto, so they do not come out in the fallback font.
-Promise.all([document.fonts.load(`700 24px "Roboto Condensed"`), document.fonts.load("16px Roboto")])
-  .catch(() => {}).finally(drawBanners);
+// The cover and the banners wait for Roboto, so they do not come out in the fallback font.
+Promise.all([document.fonts.load(`700 24px "Roboto Condensed"`), document.fonts.load(`15px "Roboto Condensed"`),
+  document.fonts.load("16px Roboto"), document.fonts.load("700 50px Roboto")])
+  .catch(() => {}).finally(() => { drawBanners(); drawCover($("cover")); });
 </script>
 </body>
 </html>

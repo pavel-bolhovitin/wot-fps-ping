@@ -2,12 +2,13 @@
 
 A World of Tanks mod that shows FPS, ping and lag in battle and in replays, in place of the game's own FPS/ping panel.
 
-![The indicator in battle and in replays, normal and with Alt held](docs/cover.png)
-
 ## What it shows
 
 One line in the top left corner. Hold **Alt** (the game's extended info key) to see more: the graphs, 1% low and the
 lag history. In replays the line also shows the FPS recorded in the replay.
+
+Each number keeps a place as wide as `999`, so the line does not move while the numbers change. Values above 999 show
+as `999`.
 
 ### FPS
 
@@ -78,6 +79,15 @@ Lag history for the last 30 seconds, newest on the right. Alt only.
 - One tick per second.
 - Short and green: no lag in that second.
 - Tall and red: there was lag at least once in that second.
+
+### Clock
+
+The time on your computer, at the end of the line. Example: `21:05` or `9:05 PM`.
+
+- With Alt held: with seconds, `21:05:37`.
+- In your Windows time format, 12- or 24-hour: the short format, with Alt the long one. 24-hour if the format cannot
+  be read.
+- In a replay: the time now, not the time of the recorded battle.
 
 ## Installation
 

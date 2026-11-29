@@ -3,40 +3,27 @@
 import logging
 from collections import deque
 
-import BattleReplay
 import BigWorld
 from gui.shared import EVENT_BUS_SCOPE, g_eventBus
 from gui.shared.events import GameEvent
+from PlayerEvents import g_playerEvents
 
-from gui.mods.sagtary_fps_ping.config import GRAPH_EVERY, GRAPH_POINTS, PING_NONE, UPDATE_INTERVAL
-from gui.mods.sagtary_fps_ping.frame_timer import FrameTimer
+from gui.mods.sagtary_fps_ping.config import GRAPH_EVERY, GRAPH_POINTS, UPDATE_INTERVAL
+from gui.mods.sagtary_fps_ping.features.clock import SecondTicker
+from gui.mods.sagtary_fps_ping.features.fps.frame_timer import FrameTimer
+from gui.mods.sagtary_fps_ping.features.lag import readLag
+from gui.mods.sagtary_fps_ping.features.ping import readPing
+from gui.mods.sagtary_fps_ping.game.replay import playingReplay, recordedFps
 
 _logger = logging.getLogger('sagtary.fps_ping')
-
-
-def _replay():
-    # The replay controller while a replay plays, else None.
-    replayCtrl = BattleReplay.g_replayCtrl
-    return replayCtrl if replayCtrl is not None and replayCtrl.isPlaying else None
-
-
-def _ping(replay):
-    # Ping in ms as the game's own panel shows it; None while there is none yet. While a replay plays there is no
-    # connection (statPing() stays at PING_NONE), so the ping recorded in the replay is shown, as the panel does.
-    ping = replay.ping if replay is not None else BigWorld.statPing()
-    return ping if ping is not None and ping != PING_NONE else None
-
-
-def _lag(replay):
-    # Whether the server's updates do not come now, as the game panel's lamp shows; in a replay as recorded in it.
-    return bool(replay.isLaggingNow if replay is not None else BigWorld.statLagDetected())
 
 
 class Indicator(object):
     # Runs from the start to the end of a battle. Texts and the lag lamp every UPDATE_INTERVAL; the graphs get a point
     # and are redrawn every GRAPH_EVERY updates, in the frame after the texts, so one frame does not get both. The
     # graphs, the lag ticks and 1% low are shown while the game's extended info key is held (Alt by default, the same
-    # key that shows extra info on vehicle markers).
+    # key that shows extra info on vehicle markers). The clock is checked on every frame and updated in the first
+    # frame of each second, by the computer's clock, so it keeps the real time at any replay speed.
 
     def __init__(self, view):
         self._view = view
@@ -44,7 +31,8 @@ class Indicator(object):
         self._callbackID = None
         self._graphCallbackID = None
         self._updates = 0
-        self._frameTimer = FrameTimer()
+        self._frameTimer = FrameTimer(onFrame=self._onFrame)
+        self._secondTicker = SecondTicker()
         # FPS and ping shown at every GRAPH_EVERY update, newest last: the graph points.
         self._fpsPoints = deque(maxlen=GRAPH_POINTS)
         self._pingPoints = deque(maxlen=GRAPH_POINTS)
@@ -52,16 +40,28 @@ class Indicator(object):
         self._lagSincePoint = False
         self._lagPoints = deque(maxlen=GRAPH_POINTS)
 
+    def install(self):
+        # Runs in every battle and replay from now on.
+        g_playerEvents.onAvatarReady += self.start
+        g_playerEvents.onAvatarBecomeNonPlayer += self.stop
+
+    def uninstall(self):
+        # Also when not installed.
+        g_playerEvents.onAvatarReady -= self.start
+        g_playerEvents.onAvatarBecomeNonPlayer -= self.stop
+        self.stop()
+
     def start(self):
         if self._running:
             return
         self._running = True
         self._updates = 0
+        self._secondTicker.reset()
         self._fpsPoints.clear()
         self._pingPoints.clear()
         self._lagPoints.clear()
         self._lagSincePoint = False
-        self._view.setExtended(False)
+        self._runView(self._view.setExtended, False)
         g_eventBus.addListener(GameEvent.SHOW_EXTENDED_INFO, self._onExtendedInfo, scope=EVENT_BUS_SCOPE.BATTLE)
         self._frameTimer.start()
         self._update()
@@ -83,14 +83,13 @@ class Indicator(object):
         try:
             fps = self._frameTimer.fps()
             low = self._frameTimer.low.fps()
-            replay = _replay()
-            ping = _ping(replay)
-            lag = _lag(replay)
+            replay = playingReplay()
+            ping = readPing(replay)
+            lag = readLag(replay)
             self._lagSincePoint = self._lagSincePoint or lag
-            # A replay also shows the FPS of the battle as recorded in it: the game panel's counter
-            # (BigWorld.getFPS()[1]) in whole numbers every 0.2 s. The FPS, its graph and 1% low are measured for the
-            # playback.
-            replayFps = replay.fps if replay is not None and replay.fps > 0 else None
+            # A replay also shows the FPS of the battle as recorded in it. The FPS, its graph and 1% low are measured
+            # for the playback.
+            replayFps = recordedFps(replay)
             newPoint = self._updates % GRAPH_EVERY == 0
             if newPoint:
                 if fps is not None:
@@ -108,6 +107,15 @@ class Indicator(object):
             self.stop()
             return
         self._callbackID = BigWorld.callback(UPDATE_INTERVAL, self._update)
+
+    def _onFrame(self):
+        try:
+            localTime = self._secondTicker.check()
+        except Exception:
+            _logger.exception('cannot read the local time')
+            return
+        if localTime is not None:
+            self._runView(self._view.setTime, localTime)
 
     def _onExtendedInfo(self, event):
         extended = bool(event.ctx.get('isDown'))
