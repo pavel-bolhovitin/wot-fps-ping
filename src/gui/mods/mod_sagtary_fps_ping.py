@@ -6,7 +6,7 @@ parts, connects them to the game through the guard and turns the mod off at the 
 """
 import logging
 
-__version__ = '1.1.1'
+__version__ = '1.1.2'
 
 # The mod logs errors only, and one line when it starts: its version, whatever level the client gives the loggers.
 _logger = logging.getLogger('sagtary.fps_ping')
