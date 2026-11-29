@@ -79,10 +79,11 @@ UNIT_HTML = u'<font face="$FieldFont" size="4"> </font><font face="$FieldFont" s
 SEPARATOR_HTML = (u'<font face="$FieldFont" size="10"> </font>'
                   u'<font face="$FieldFont" size="15" color="#FFFFFF">/</font>'
                   u'<font face="$FieldFont" size="10"> </font>')
-# Numbers: each one has a slot as wide as this value's digits, the widest digit times their count, and is
-# right-aligned in it, so the helper text after it and everything after that keep their place while the numbers
-# change. A higher value shows as this one.
-VALUE_MAX = 999
+# Numbers: each one is right-aligned in a slot as wide as the most digits its value (fps, low, replay or ms, each on
+# its own) has had in this game session, from the client's start, and at least this many: the widest digit times their
+# count. So the helper text after it and everything after that keep their place while the numbers change; the line
+# moves only when a value gets more digits than ever before in the session.
+VALUE_MIN_DIGITS = 2
 # Text widths: Python cannot read the width of a shown text field reliably, so the width of each digit, helper text
 # and separator is measured once when the view is created, and these are used if that fails: digit, then the texts.
 TEXT_WIDTHS = (8.0, {u'fps': 18.0, u'low': 20.0, u'replay': 36.0, u'ms': 17.0, u'/': 15.0})

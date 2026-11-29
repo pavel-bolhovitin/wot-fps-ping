@@ -3,9 +3,10 @@
   drawn as the mod draws it in the game, by the values of src/gui/mods/sagtary_fps_ping/config.py. Loaded by
   wgmods-page.html, which shows it and copies or saves it: drawCover(canvas).
 
-  As in the game: each number is right-aligned in a slot as wide as "999"; the helper texts ("fps", "low", "ms") are
-  smaller, in text fields of their own whose tops are level with the numbers', so they sit raised; the "/" between
-  values is the numbers' size, on their line; the clock is the last part.
+  As in the game: each number is right-aligned in a slot as wide as its most digits in the session, here 3 for all
+  (the ping graph reaches 131 ms); the helper texts ("fps", "low", "ms") are smaller, in text fields of their own
+  whose tops are level with the numbers', so they sit raised; the "/" between values is the numbers' size, on their
+  line; the clock is the last part.
 
   All of it is inside one function, so none of its names meet the page's: only drawCover goes out, as window.drawCover.
 */
@@ -23,7 +24,7 @@ const LINE = {
   graphLine: 1.3, fillAlpha: 0.3, dot: 1.8, outline: 3, outlineAlpha: 0.35,
   lampR: 4, lampOutline: 1.5, lampOutlineAlpha: 0.7,
   tickW: 1, tickH: 5, tickOutline: 1.6, tickOutlineAlpha: 0.45,
-  // NUMBER_HTML and UNIT_HTML sizes, the gap before a helper text, the gaps around "/", the digits of VALUE_MAX,
+  // NUMBER_HTML and UNIT_HTML sizes, the gap before a helper text, the gaps around "/", the slots' digits,
   // a text field's gutter.
   number: 15, helper: 12, unitGap: 2, sepGap: 5, slotDigits: 3, gutter: 2,
 };

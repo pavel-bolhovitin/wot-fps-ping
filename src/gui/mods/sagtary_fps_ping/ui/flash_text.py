@@ -67,9 +67,16 @@ class SlotText(PlacedText):
 
     def __init__(self, factory, filters, width):
         super(SlotText, self).__init__(factory, filters, 'none')
-        self.text.width = width + 2 * GUTTER
+        self._width = None
+        self.setWidth(width)
         # Set, not left to Flash's default size: the field does not fit its text, so it must be taller than a line.
         self.text.height = _SLOT_HEIGHT
+
+    def setWidth(self, width):
+        # The slot's width; set only when it changes.
+        if width != self._width:
+            self._width = width
+            self.text.width = width + 2 * GUTTER
 
     def setHtml(self, html):
         super(SlotText, self).setHtml(u'<p align="right">%s</p>' % html)

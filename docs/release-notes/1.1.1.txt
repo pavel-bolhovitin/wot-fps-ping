@@ -1,0 +1,1 @@
+🔄 Changed: 1) numbers over 999 shown in full; 2) each number's width fits its longest value since game start. 🐞 Fixed: game panel returns if the mod stops on an error.

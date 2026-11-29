@@ -6,7 +6,7 @@ parts and starts and stops them.
 """
 import logging
 
-__version__ = '1.1.0'
+__version__ = '1.1.1'
 
 # The mod logs failures only, and one line when it starts: its version, whatever level the client gives the loggers.
 _logger = logging.getLogger('sagtary.fps_ping')

@@ -7,8 +7,8 @@ A World of Tanks mod that shows FPS, ping and lag in battle and in replays, in p
 One line in the top left corner. Hold **Alt** (the game's extended info key) to see more: the graphs, 1% low and the
 lag history. In replays the line also shows the FPS recorded in the replay.
 
-Each number keeps a place as wide as `999`, so the line does not move while the numbers change. Values above 999 show
-as `999`.
+Each number keeps a place as wide as the most digits it has had since the game started (at least 2), so the line does
+not move while the numbers change. It moves only when a number gets a digit more than ever before.
 
 ### FPS
 

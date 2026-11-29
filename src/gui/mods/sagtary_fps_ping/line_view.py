@@ -35,6 +35,9 @@ class LineView(object):
         self._time = None
         # Visibility of each child as last set.
         self._visible = None
+        # The most digits each value has had in this game session, by helper text ("fps", "low", "replay", "ms"): the
+        # width of its number's slot. Kept while the client runs, over all battles and replays.
+        self._slotDigits = {}
         # The game's own panel (its Flash object) while the view is attached, and whether it is hidden now.
         self._gamePanel = None
         self._gamePanelHidden = False
@@ -68,9 +71,9 @@ class LineView(object):
         widths = TextWidths(factory)
         self._fpsGraph = Graph(factory, FPS_GRAPH_COLOUR)
         # fps, low, replay.
-        self._fpsText = ValueText(factory, filters, widths, 3)
+        self._fpsText = ValueText(factory, filters, widths, 3, self._slotDigits)
         self._pingGraph = Graph(factory, pingColour)
-        self._pingText = ValueText(factory, filters, widths, 1)
+        self._pingText = ValueText(factory, filters, widths, 1, self._slotDigits)
         self._lagTicks = LagTicks(factory)
         self._lamp = Lamp(factory)
         self._clock = ClockText(factory, filters)

@@ -2,7 +2,7 @@
 """Value texts, "367fps / 290low / 255replay", and the widths of their pieces."""
 import logging
 
-from gui.mods.sagtary_fps_ping.config import NUMBER_HTML, SEPARATOR_HTML, TEXT_WIDTHS, UNIT_HTML, VALUE_MAX
+from gui.mods.sagtary_fps_ping.config import NUMBER_HTML, SEPARATOR_HTML, TEXT_WIDTHS, UNIT_HTML, VALUE_MIN_DIGITS
 from gui.mods.sagtary_fps_ping.ui.flash_text import PlacedText, SlotText
 
 _logger = logging.getLogger('sagtary.fps_ping')
@@ -11,8 +11,8 @@ _DIGITS = u'0123456789'
 
 
 def _fmtNumber(value):
-    # Whole number, at most VALUE_MAX; "-" for none.
-    return u'%.0f' % min(value, VALUE_MAX) if value is not None else u'-'
+    # Whole number, all its digits; "-" for none.
+    return u'%.0f' % value if value is not None else u'-'
 
 
 class TextWidths(object):
@@ -45,9 +45,9 @@ class TextWidths(object):
         text.htmlText = html
         return float(text.textWidth)
 
-    def slot(self):
-        # Width of a number's slot: the widest digit times the count of VALUE_MAX's digits.
-        return max(self._digits.values()) * len(u'%d' % VALUE_MAX)
+    def slot(self, digits):
+        # Width of a number's slot for this many digits: the widest digit times their count.
+        return max(self._digits.values()) * digits
 
     def unit(self, unit):
         return self._units[unit]
@@ -55,19 +55,22 @@ class TextWidths(object):
 
 class ValueText(object):
     # One or more values in a Sprite, "367fps / 290low / 255replay": each value a number with small helper text after
-    # it, values split by a "/". Each number is right-aligned in a slot of TextWidths.slot(); its helper text and the
-    # "/" after it are text fields of their own after the slot, so they stay in place while the numbers change. Its
-    # width changes only with the helper texts. The text fields of count values are all made at once, when the view is
+    # it, values split by a "/". Each number is right-aligned in a slot for the most digits its value has had
+    # (slotDigits, by helper text, kept by the view for the whole game session; at least VALUE_MIN_DIGITS); its helper
+    # text and the "/" after it are text fields of their own after the slot, so they stay in place while the numbers
+    # change. Its width changes with the helper texts and when a value gets more digits than before, which widens its
+    # slot for the rest of the session. The text fields of count values are all made at once, when the view is
     # created: the game's class factory is valid only then (later it is "PyGFxValue is no longer valid"). Fields are
     # set and moved only when they change.
 
-    def __init__(self, factory, filters, widths, count):
+    def __init__(self, factory, filters, widths, count, slotDigits):
         self.sprite = factory.getObject('flash.display.Sprite')
         self._widths = widths
+        self._slotDigits = slotDigits
         # (number SlotText, helper PlacedText, "/" PlacedText or None after the last) of each value, shown or not.
         self._fields = []
         for index in range(count):
-            fields = [SlotText(factory, filters, widths.slot()), PlacedText(factory, filters)]
+            fields = [SlotText(factory, filters, widths.slot(VALUE_MIN_DIGITS)), PlacedText(factory, filters)]
             if index < count - 1:
                 separator = PlacedText(factory, filters)
                 separator.setHtml(SEPARATOR_HTML)
@@ -88,10 +91,13 @@ class ValueText(object):
             return
         self._values = values
         widths = self._widths
-        slot = widths.slot()
         x = 0.0
         for index, (number, unit) in enumerate(values):
             numberField, helperField, separatorField = self._fields[index]
+            digits = max(self._slotDigits.get(unit, VALUE_MIN_DIGITS), len(number))
+            self._slotDigits[unit] = digits
+            slot = widths.slot(digits)
+            numberField.setWidth(slot)
             numberField.setHtml(NUMBER_HTML % number)
             numberField.place(x)
             x += slot
