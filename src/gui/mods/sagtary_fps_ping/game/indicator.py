@@ -78,19 +78,27 @@ class Indicator(object):
         self._update()
 
     def stop(self):
+        # Marked as stopped first, so it is stopped whatever fails below: the updates check it, start() in the next
+        # battle sees it, and a failure of the view here (_runView calls stop() again) does not loop. Then the
+        # listener and the view, then the callbacks.
+        wasRunning, self._running = self._running, False
+        if wasRunning:
+            g_eventBus.removeListener(GameEvent.SHOW_EXTENDED_INFO, self._onExtendedInfo, scope=EVENT_BUS_SCOPE.BATTLE)
+            self._runView(self._view.hide)
         self._frameTimer.stop()
         for name in ('_callbackID', '_graphCallbackID'):
             callbackID = getattr(self, name)
             if callbackID is not None:
-                BigWorld.cancelCallback(callbackID)
                 setattr(self, name, None)
-        if self._running:
-            self._running = False
-            self._runView(self._view.hide)
-            g_eventBus.removeListener(GameEvent.SHOW_EXTENDED_INFO, self._onExtendedInfo, scope=EVENT_BUS_SCOPE.BATTLE)
+                BigWorld.cancelCallback(callbackID)
 
     def _update(self):
         self._callbackID = None
+        # Nothing once stopped. The first update comes from the start right after the frame timer's first frame, and
+        # a failure of that frame (the timer, the clock or the view's time) stops the indicator already. Later, a
+        # callback that stop() could not cancel may still come.
+        if not self._running:
+            return
         try:
             fps = self._frameTimer.fps()
             low = self._frameTimer.low.fps()
@@ -148,7 +156,7 @@ class Indicator(object):
 
     def _onExtendedInfo(self, event):
         extended = bool(event.ctx.get('isDown'))
-        if extended == self._view.extended:
+        if not self._running or extended == self._view.extended:
             return
         self._runView(self._view.setExtended, extended)
         if extended:
@@ -160,6 +168,8 @@ class Indicator(object):
 
     def _updateGraphs(self):
         self._graphCallbackID = None
+        if not self._running:
+            return
         self._runView(self._view.updateGraphs, self._fpsPoints, self._pingPoints, self._lagPoints)
 
     def _runView(self, update, *args):

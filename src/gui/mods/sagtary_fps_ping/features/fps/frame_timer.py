@@ -16,15 +16,17 @@ class FrameTimer(object):
     # Runs once per frame: a zero-delay callback that schedules itself again.
     # The time between two calls is one frame. Keeps the frame times of the last FPS_WINDOW seconds.
     # onFrame, if given, is called once per frame after the frame is counted; it must not raise. onFailed, if given,
-    # is called once when the timer fails and stops: its FPS would no longer change.
+    # is called once when the timer fails and stops: its FPS would no longer change. Once stopped, a frame callback
+    # that still comes (one stop() could not cancel) does nothing.
 
     def __init__(self, onFrame=None, onFailed=None):
         self._onFrame = onFrame
         self._onFailed = onFailed
+        self._running = False
         self._callbackID = None
         self._clock = time.clock
         self._clockName = 'time.clock()'
-        # (clock time, BigWorld.time()) at the start, until the clock is checked.
+        # (clock time, time.time()) at the start, until the clock is checked.
         self._clockCheck = None
         self._lastTime = None
         # (end time, frame time) in seconds, and the sum of their frame times.
@@ -34,14 +36,16 @@ class FrameTimer(object):
 
     def start(self):
         self.stop()
-        self._clockCheck = (self._clock(), BigWorld.time())
+        self._clockCheck = (self._clock(), time.time())
         self._resetFrames()
+        self._running = True
         self._tick()
 
     def stop(self):
-        if self._callbackID is not None:
-            BigWorld.cancelCallback(self._callbackID)
-            self._callbackID = None
+        self._running = False
+        callbackID, self._callbackID = self._callbackID, None
+        if callbackID is not None:
+            BigWorld.cancelCallback(callbackID)
 
     def fps(self):
         if not self._frames or self._framesTime <= 0.0:
@@ -56,6 +60,8 @@ class FrameTimer(object):
 
     def _tick(self):
         self._callbackID = None
+        if not self._running:
+            return
         try:
             now = self._clock()
             if self._lastTime is not None:
@@ -65,6 +71,7 @@ class FrameTimer(object):
                 self._checkClock(now)
         except Exception:
             _logger.exception('frame timer failed, stopped')
+            self._running = False
             if self._onFailed is not None:
                 self._onFailed()
             return
@@ -81,15 +88,16 @@ class FrameTimer(object):
             self._framesTime -= self._frames.popleft()[1]
 
     def _checkClock(self, now):
-        clockStart, engineStart = self._clockCheck
-        engineElapsed = BigWorld.time() - engineStart
-        if engineElapsed < CLOCK_CHECK_TIME:
+        # Checked against the wall clock, time.time(): not BigWorld.time(), which runs at the replay's playback speed.
+        clockStart, wallStart = self._clockCheck
+        wallElapsed = time.time() - wallStart
+        if wallElapsed < CLOCK_CHECK_TIME:
             return
         self._clockCheck = None
-        ratio = (now - clockStart) / engineElapsed
+        ratio = (now - clockStart) / wallElapsed
         if ratio >= CLOCK_MIN_RATIO:
             return
-        _logger.warning('clock %s runs at %.3f of BigWorld.time(), using BigWorld.timeExact()', self._clockName, ratio)
+        _logger.warning('clock %s runs at %.3f of time.time(), using BigWorld.timeExact()', self._clockName, ratio)
         self._clock = BigWorld.timeExact
         self._clockName = 'BigWorld.timeExact()'
         self._resetFrames()

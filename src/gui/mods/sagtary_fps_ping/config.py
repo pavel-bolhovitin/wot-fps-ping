@@ -9,7 +9,7 @@ FPS_WINDOW = 1.0
 # is empty (the indicator not started, stopped or failed) or the view is removed, the game's panel is shown.
 HIDE_GAME_PANEL = True
 
-# time.clock() is wall time only on Windows; elsewhere it is CPU time and runs slower than BigWorld.time().
+# time.clock() is wall time only on Windows; elsewhere it is CPU time and runs slower than the wall clock, time.time().
 # If it runs slower than this ratio after CLOCK_CHECK_TIME seconds, frames are timed by BigWorld.timeExact()
 # (1 ms steps) instead.
 CLOCK_MIN_RATIO = 0.5
