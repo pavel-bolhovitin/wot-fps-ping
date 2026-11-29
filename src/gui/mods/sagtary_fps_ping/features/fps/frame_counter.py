@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Frame times: a callback on every frame, current FPS and 1% low."""
+"""Frame times: the current FPS and 1% low."""
 import logging
 import time
 from collections import deque
@@ -12,21 +12,14 @@ from gui.mods.sagtary_fps_ping.features.fps.low_fps import LowFPS
 _logger = logging.getLogger('sagtary.fps_ping')
 
 
-class FrameTimer(object):
-    # Runs once per frame: a zero-delay callback that schedules itself again.
-    # The time between two calls is one frame. Keeps the frame times of the last FPS_WINDOW seconds.
-    # onFrame, if given, is called once per frame after the frame is counted; it must not raise. onFailed, if given,
-    # is called once when the timer fails and stops: its FPS would no longer change. Once stopped, a frame callback
-    # that still comes (one stop() could not cancel) does nothing.
+class FrameCounter(object):
+    # frame() is called once per frame; the time between two calls is one frame. Keeps the frame times of the last
+    # FPS_WINDOW seconds, for the FPS, and the 1% low.
 
-    def __init__(self, onFrame=None, onFailed=None):
-        self._onFrame = onFrame
-        self._onFailed = onFailed
-        self._running = False
-        self._callbackID = None
+    def __init__(self):
         self._clock = time.clock
         self._clockName = 'time.clock()'
-        # (clock time, time.time()) at the start, until the clock is checked.
+        # (clock time, time.time()) at the reset, until the clock is checked.
         self._clockCheck = None
         self._lastTime = None
         # (end time, frame time) in seconds, and the sum of their frame times.
@@ -34,18 +27,18 @@ class FrameTimer(object):
         self._framesTime = 0.0
         self.low = LowFPS()
 
-    def start(self):
-        self.stop()
+    def reset(self):
+        # No frames yet; the clock is checked again in the first CLOCK_CHECK_TIME seconds.
         self._clockCheck = (self._clock(), time.time())
         self._resetFrames()
-        self._running = True
-        self._tick()
 
-    def stop(self):
-        self._running = False
-        callbackID, self._callbackID = self._callbackID, None
-        if callbackID is not None:
-            BigWorld.cancelCallback(callbackID)
+    def frame(self):
+        now = self._clock()
+        if self._lastTime is not None:
+            self._addFrame(now, now - self._lastTime)
+        self._lastTime = now
+        if self._clockCheck is not None:
+            self._checkClock(now)
 
     def fps(self):
         if not self._frames or self._framesTime <= 0.0:
@@ -57,27 +50,6 @@ class FrameTimer(object):
         self._frames.clear()
         self._framesTime = 0.0
         self.low.reset()
-
-    def _tick(self):
-        self._callbackID = None
-        if not self._running:
-            return
-        try:
-            now = self._clock()
-            if self._lastTime is not None:
-                self._addFrame(now, now - self._lastTime)
-            self._lastTime = now
-            if self._clockCheck is not None:
-                self._checkClock(now)
-        except Exception:
-            _logger.exception('frame timer failed, stopped')
-            self._running = False
-            if self._onFailed is not None:
-                self._onFailed()
-            return
-        self._callbackID = BigWorld.callback(0.0, self._tick)
-        if self._onFrame is not None:
-            self._onFrame()
 
     def _addFrame(self, now, frameTime):
         self._frames.append((now, frameTime))

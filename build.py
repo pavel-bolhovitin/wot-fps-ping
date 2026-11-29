@@ -30,6 +30,18 @@ SOURCE = os.path.join(SOURCE_DIR, MOD_SCRIPT + '.py')
 BUILD_DIR = os.path.join(ROOT, 'build')
 PACKAGE_SCRIPT_DIR = 'res/scripts/client/gui/mods/'
 
+# Only the guard connects the mod to the game (see game/guard.py): any of these outside it stops the build. They are
+# the usual forms, not every possible one; the text after a "#" is not checked (also when the "#" is in a string).
+GUARD_FILE = 'sagtary_fps_ping/game/guard.py'
+UNGUARDED = (
+    (re.compile(r'\bBigWorld\.(callback|cancelCallback)\b'), 'BigWorld callback'),
+    (re.compile(r'\bfrom\s+BigWorld\s+import\b|\bimport\s+BigWorld\s+as\b'), 'BigWorld imported by another name'),
+    (re.compile(r'\.(addListener|removeListener)\('), 'event bus listener'),
+    (re.compile(r'(\bg_\w+(\.\w+)*|\.on[A-Z]\w*)\s*[-+]='), 'game event subscription'),
+    (re.compile(r'\bsetattr\('), 'setattr'),
+    (re.compile(r'^\s*[A-Z]\w*\.\w+\s*(=(?!=)|,)'), 'assignment to a class attribute'),
+)
+
 META_XML = """<root>
   <id>{id}</id>
   <version>{version}</version>
@@ -55,6 +67,21 @@ def source_files():
             if name.endswith('.py'):
                 found.append(os.path.relpath(os.path.join(directory, name), SOURCE_DIR).replace(os.sep, '/'))
     return sorted(found)
+
+
+def check_guarded():
+    # Every connection to the game goes through the guard, so an error in it turns the mod off: none elsewhere.
+    found = []
+    for relative in source_files():
+        if relative == GUARD_FILE:
+            continue
+        with open(os.path.join(SOURCE_DIR, relative)) as f:
+            for number, line in enumerate(f, 1):
+                code = line.split('#')[0]
+                found.extend('%s:%d: %s outside the guard' % (relative, number, what)
+                             for pattern, what in UNGUARDED if pattern.search(code))
+    if found:
+        sys.exit('\n'.join(found + ['Connect to the game through game/guard.py.']))
 
 
 def compile_scripts(tmp_dir):
@@ -99,6 +126,7 @@ def main():
     if sys.version_info[:2] != (2, 7):
         sys.exit('Run with Python 2.7 (the game bytecode version), got ' + sys.version.split()[0])
 
+    check_guarded()
     version = read_version()
     tmp_dir = tempfile.mkdtemp()
     try:

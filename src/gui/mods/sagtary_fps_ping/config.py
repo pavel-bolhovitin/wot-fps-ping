@@ -5,8 +5,8 @@
 UPDATE_INTERVAL = 0.2
 # FPS is counted over the frames of the last FPS_WINDOW seconds.
 FPS_WINDOW = 1.0
-# The game's own FPS/ping panel is hidden while the line shows something; the line takes its place. Whenever the line
-# is empty (the indicator not started, stopped or failed) or the view is removed, the game's panel is shown.
+# The game's own FPS/ping panel is hidden while the line is on the battle page; the line takes its place. When the
+# line is removed, also when the mod turns off on an error, the game's panel is shown again.
 HIDE_GAME_PANEL = True
 
 # time.clock() is wall time only on Windows; elsewhere it is CPU time and runs slower than the wall clock, time.time().
@@ -85,8 +85,11 @@ SEPARATOR_HTML = (u'<font face="$FieldFont" size="10"> </font>'
 # moves only when a value gets more digits than ever before in the session.
 VALUE_MIN_DIGITS = 2
 # Text widths: Python cannot read the width of a shown text field reliably, so the width of each digit, helper text
-# and separator is measured once when the view is created, and these are used if that fails: digit, then the texts.
+# and separator is measured once when the view is created. These are the widths the game gives (digit, then the
+# texts); if any measured width is more than TEXT_WIDTH_RATIO times wider or narrower than its own here, the measuring
+# did not work (0, or one width for all texts: "replay" as wide as "fps"), and these are used.
 TEXT_WIDTHS = (8.0, {u'fps': 18.0, u'low': 20.0, u'replay': 36.0, u'ms': 17.0, u'/': 15.0})
+TEXT_WIDTH_RATIO = 1.5
 # Text shadow, a DropShadowFilter like the game's own panel text has (read from the game in 2.4), but a little
 # darker: strength 0.8 instead of 0.6. Distance, angle, colour, alpha, blur, strength, quality.
 TEXT_SHADOW = (1.0, 90.0, 0x000000, 1.0, 4.0, 0.8, 2)

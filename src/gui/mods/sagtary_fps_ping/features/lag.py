@@ -1,14 +1,10 @@
 # -*- coding: utf-8 -*-
 """Lag: whether the server's updates come, the lag lamp and the lag ticks."""
-import logging
-
 import BigWorld
 
 from gui.mods.sagtary_fps_ping.config import (GRAPH_POINTS, GRAPH_SIZE, GRAPH_Y, LAG_COLOURS, LAMP_OUTLINE,
                                          LAMP_RADIUS, TICK_HEIGHT, TICK_OUTLINE, TICK_WIDTH)
 from gui.mods.sagtary_fps_ping.ui.drawing import createVectors, refill
-
-_logger = logging.getLogger('sagtary.fps_ping')
 
 
 def readLag(replay):
@@ -75,19 +71,9 @@ class LagTicks(object):
 
     def _fillRects(self, graphics, rects, colour, alpha):
         graphics.beginFill(colour, alpha)
-        if self._paths is not None:
-            try:
-                # Each rectangle: moveTo and four lineTo.
-                commands, data = self._paths
-                refill(commands, [1, 2, 2, 2, 2] * len(rects))
-                refill(data, [value for x, y, w, h in rects
-                              for value in (x, y, x + w, y, x + w, y + h, x, y + h, x, y)])
-                graphics.drawPath(commands, data)
-                graphics.endFill()
-                return
-            except Exception:
-                _logger.exception('drawPath failed for the lag ticks, drawing with drawRect')
-                self._paths = None
-        for rect in rects:
-            graphics.drawRect(*rect)
+        # All rectangles in one Graphics.drawPath call, each a moveTo and four lineTo.
+        commands, data = self._paths
+        refill(commands, [1, 2, 2, 2, 2] * len(rects))
+        refill(data, [value for x, y, w, h in rects for value in (x, y, x + w, y, x + w, y + h, x, y + h, x, y)])
+        graphics.drawPath(commands, data)
         graphics.endFill()

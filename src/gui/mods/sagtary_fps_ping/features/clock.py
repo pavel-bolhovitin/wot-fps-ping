@@ -131,6 +131,10 @@ class ClockText(PlacedText):
         self._formats = readTimeFormats()
 
     def set(self, localTime, extended):
+        # localTime: a time.struct_time, or None for "-".
+        if localTime is None:
+            self.setHtml(NUMBER_HTML % u'-')
+            return
         pieces = self._formats[1 if extended else 0].format(localTime)
         self.setHtml(u''.join((CLOCK_MARKER_HTML if isMarker else NUMBER_HTML) % escapeHtml(text)
                               for text, isMarker in pieces))

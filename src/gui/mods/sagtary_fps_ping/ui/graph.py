@@ -1,12 +1,8 @@
 # -*- coding: utf-8 -*-
 """A line graph of the last values."""
-import logging
-
 from gui.mods.sagtary_fps_ping.config import (GRAPH_DOT, GRAPH_FILL_ALPHA, GRAPH_HEADROOM, GRAPH_LINE, GRAPH_OUTLINE,
                                          GRAPH_POINTS, GRAPH_SIZE, GRAPH_Y)
 from gui.mods.sagtary_fps_ping.ui.drawing import createVectors, refill
-
-_logger = logging.getLogger('sagtary.fps_ping')
 
 
 class Graph(object):
@@ -45,43 +41,24 @@ class Graph(object):
         lines = dict((colour, [coords[first:last + 1] for first, last in spans]) for colour, spans in runs.items())
         fills = dict((colour, [[(coords[first][0], height)] + coords[first:last + 1] + [(coords[last][0], height)]
                                for first, last in spans]) for colour, spans in runs.items())
-        if self._paths is not None:
-            try:
-                self._drawAll(graphics, coords, fills, lines, dot, self._drawShapesPath)
-                return
-            except Exception:
-                _logger.exception('drawPath failed, drawing with lineTo')
-                self._paths = None
-                graphics.clear()
-        self._drawAll(graphics, coords, fills, lines, dot, self._drawShapesLines)
-
-    def _drawAll(self, graphics, coords, fills, lines, dot, drawShapes):
         for colour, shapes in fills.items():
             graphics.beginFill(colour, GRAPH_FILL_ALPHA)
-            drawShapes(graphics, shapes)
+            self._drawShapes(graphics, shapes)
             graphics.endFill()
         # The line's dark outline: the whole line drawn wider under the coloured runs.
         graphics.lineStyle(*GRAPH_OUTLINE)
-        drawShapes(graphics, [coords])
+        self._drawShapes(graphics, [coords])
         for colour, shapes in lines.items():
             graphics.lineStyle(GRAPH_LINE, colour, 1.0)
-            drawShapes(graphics, shapes)
+            self._drawShapes(graphics, shapes)
         graphics.lineStyle()
         graphics.beginFill(dot, 1.0)
         graphics.drawCircle(coords[-1][0], coords[-1][1], GRAPH_DOT)
         graphics.endFill()
 
-    def _drawShapesPath(self, graphics, shapes):
+    def _drawShapes(self, graphics, shapes):
         # All shapes in one call: Graphics.drawPath takes all points at once (command 1 = moveTo, 2 = lineTo).
         commands, data = self._paths
         refill(commands, [command for shape in shapes for command in [1] + [2] * (len(shape) - 1)])
         refill(data, [value for shape in shapes for point in shape for value in point])
         graphics.drawPath(commands, data)
-
-    @staticmethod
-    def _drawShapesLines(graphics, shapes):
-        # Fallback: one Flash call per point.
-        for shape in shapes:
-            graphics.moveTo(*shape[0])
-            for x, y in shape[1:]:
-                graphics.lineTo(x, y)

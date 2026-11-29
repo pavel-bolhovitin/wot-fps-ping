@@ -2,7 +2,8 @@
 """Value texts, "367fps / 290low / 255replay", and the widths of their pieces."""
 import logging
 
-from gui.mods.sagtary_fps_ping.config import NUMBER_HTML, SEPARATOR_HTML, TEXT_WIDTHS, UNIT_HTML, VALUE_MIN_DIGITS
+from gui.mods.sagtary_fps_ping.config import (NUMBER_HTML, SEPARATOR_HTML, TEXT_WIDTH_RATIO, TEXT_WIDTHS, UNIT_HTML,
+                                         VALUE_MIN_DIGITS)
 from gui.mods.sagtary_fps_ping.ui.flash_text import PlacedText, SlotText
 
 _logger = logging.getLogger('sagtary.fps_ping')
@@ -17,23 +18,22 @@ def _fmtNumber(value):
 
 class TextWidths(object):
     # Widths of the pieces of a value text: each digit of NUMBER_HTML, each helper text of UNIT_HTML with its gap,
-    # and SEPARATOR_HTML. Measured once, each on a new text field that is not shown: a text field keeps the
-    # textWidth of its first text when the text changes. TEXT_WIDTHS if that fails.
+    # and SEPARATOR_HTML. Measured once, when the view is created, each on a new text field that is not shown: a
+    # text field keeps the textWidth of its first text when the text changes. If any width (of the digits: the
+    # widest) is off its TEXT_WIDTHS default by more than TEXT_WIDTH_RATIO, the measuring did not work, and the
+    # defaults are used.
 
     def __init__(self, factory):
         digit, units = TEXT_WIDTHS
         self._digits = dict.fromkeys(_DIGITS, digit)
         self._units = dict(units)
-        try:
-            digits = dict((char, self._measure(factory, NUMBER_HTML % (char * 10)) / 10.0) for char in _DIGITS)
-            units = dict((unit, self._measure(factory, SEPARATOR_HTML if unit == u'/' else UNIT_HTML % unit))
-                         for unit in self._units)
-        except Exception:
-            _logger.exception('cannot measure the text, using the default widths')
-            return
-        # All units of the same width means the measuring did not work.
-        if (all(3.0 <= width <= 20.0 for width in digits.values()) and all(width > 0.0 for width in units.values())
-                and len(set(units.values())) > 1):
+        digits = dict((char, self._measure(factory, NUMBER_HTML % (char * 10)) / 10.0) for char in _DIGITS)
+        units = dict((unit, self._measure(factory, SEPARATOR_HTML if unit == u'/' else UNIT_HTML % unit))
+                     for unit in self._units)
+        # (measured, default) of each width; of the digits only the widest, the one the slots are made of (a font
+        # may have a narrower "1").
+        pairs = [(max(digits.values()), digit)] + [(units[unit], default) for unit, default in self._units.items()]
+        if all(default / TEXT_WIDTH_RATIO <= width <= default * TEXT_WIDTH_RATIO for width, default in pairs):
             self._digits, self._units = digits, units
         else:
             _logger.warning('text widths look wrong (digits %s, %s), using the defaults', digits, units)

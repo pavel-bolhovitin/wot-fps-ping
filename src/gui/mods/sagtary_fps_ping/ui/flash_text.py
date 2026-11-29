@@ -1,10 +1,6 @@
 # -*- coding: utf-8 -*-
 """Flash text fields used by the parts of the view."""
-import logging
-
 from gui.mods.sagtary_fps_ping.config import TEXT_SHADOW
-
-_logger = logging.getLogger('sagtary.fps_ping')
 
 # The empty space a Flash text field keeps around its text.
 GUTTER = 2
@@ -13,18 +9,11 @@ _SLOT_HEIGHT = 30
 
 
 def createShadow(factory):
-    # Our own text shadow, a DropShadowFilter with the TEXT_SHADOW settings; None if it cannot be made.
-    try:
-        shadow = factory.getObject('flash.filters.DropShadowFilter')
-        if shadow is None:
-            return None
-        (shadow.distance, shadow.angle, shadow.color, shadow.alpha, blur, shadow.strength,
-         shadow.quality) = TEXT_SHADOW
-        shadow.blurX = shadow.blurY = blur
-        return shadow
-    except Exception:
-        _logger.exception('cannot create the text shadow, using the game panel one')
-        return None
+    # The text shadow, a DropShadowFilter with the TEXT_SHADOW settings.
+    shadow = factory.getObject('flash.filters.DropShadowFilter')
+    shadow.distance, shadow.angle, shadow.color, shadow.alpha, blur, shadow.strength, shadow.quality = TEXT_SHADOW
+    shadow.blurX = shadow.blurY = blur
+    return shadow
 
 
 def createText(factory, filters, autoSize='left'):
@@ -32,8 +21,7 @@ def createText(factory, filters, autoSize='left'):
     text = factory.getObject('flash.text.TextField')
     text.selectable = False
     text.autoSize = autoSize
-    if filters is not None:
-        text.filters = filters
+    text.filters = filters
     return text
 
 
