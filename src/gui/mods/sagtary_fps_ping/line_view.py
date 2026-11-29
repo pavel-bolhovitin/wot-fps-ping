@@ -20,7 +20,9 @@ class LineView(object):
     # Python cannot construct Flash objects itself; the game's class factory (App.utils.classFactory) does it.
 
     def __init__(self):
-        # The line's Flash objects and the game's own panel (hidden by the view while it is attached), set by attach().
+        # The game's panel the view is on, the line's Flash objects and the game's own panel's Flash object (hidden by
+        # the view while it is attached), set by attach().
+        self._panel = None
         self.forget()
         # The most digits each value has had in this game session, by helper text ("fps", "low", "replay", "ms"): the
         # width of its number's slot. Kept while the client runs, over all battles and replays.
@@ -58,6 +60,7 @@ class LineView(object):
             container.addChild(child)
         flashObject.parent.addChild(container)
         self._container = container
+        self._panel = panel
         if HIDE_GAME_PANEL:
             flashObject.visible = False
             self._gamePanel = flashObject
@@ -73,11 +76,14 @@ class LineView(object):
         if container is not None and container.parent is not None:
             container.parent.removeChild(container)
 
-    def forget(self):
+    def forget(self, panel=None):
         # The battle page goes (the game disposes its panel): the game destroys its panel and the line with the page,
         # and makes a new panel, shown, with the next page. So no Flash object is touched; the view only lets go of
-        # them, and from now on does nothing until it is attached again.
-        self._container = self._gamePanel = None
+        # them, and from now on does nothing until it is attached again. panel: the game's panel being disposed; then
+        # only if the view is on that one, as the next page's panel may come before the last one goes.
+        if panel is not None and panel is not self._panel:
+            return
+        self._panel = self._container = self._gamePanel = None
         self._fpsGraph = self._fpsText = self._pingGraph = self._pingText = None
         self._lagTicks = self._lamp = self._clock = None
         self._extendedParts = ()
@@ -102,9 +108,10 @@ class LineView(object):
         self._show()
 
     def clear(self):
-        # No values: each number and the clock "-", as before a battle.
+        # No values: each number and the clock "-", in normal mode (the extended info key is no longer heard), as
+        # before a battle.
         self._clearValues()
-        self._show()
+        self.setExtended(False)
 
     def _clearValues(self):
         self._fps = self._low = self._ping = self._replayFps = None
