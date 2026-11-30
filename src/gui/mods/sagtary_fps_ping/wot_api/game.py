@@ -102,6 +102,12 @@ class WotPage(Page):
         log.event('out', 'DebugPanel.flashObject.parent.addChild', page=self.id)
         self._panel.flashObject.parent.addChild(sprite)
 
+    def removeLayer(self, sprite):
+        parent = sprite.parent
+        log.event('out', 'DebugPanel.flashObject.parent.removeChild', page=self.id, onPage=parent is not None)
+        if parent is not None:
+            parent.removeChild(sprite)
+
     def setGamePanelVisible(self, visible):
         log.event('out', 'DebugPanel.flashObject.visible', page=self.id, value=visible)
         self._panel.flashObject.visible = visible

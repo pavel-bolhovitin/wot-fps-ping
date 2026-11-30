@@ -14,6 +14,7 @@ It leaves out:
   (scenario.fromTrace);
 - the silence (no lines for long: the hangar) shortened to SILENCE seconds.
 """
+import math
 import re
 
 from tests.support import trace as tracing
@@ -25,12 +26,13 @@ START_AFTER = 5.0
 # Silence longer than this is shortened to it (seconds).
 SILENCE = 5.0
 # Worth seeing: a ping change of this much (ms) or one of these values (None: no ping, statPing gave 999); the frame
-# rate crossing LOW_FPS; an update later than HITCH seconds after the one before; a replay's speed change of this much.
+# rate crossing LOW_FPS; an update more than HITCH seconds after the one before, by both clocks (a long frame: a hitch,
+# a replay's seek; not a slow replay); a replay's speed changing to another power of 2, measured over SPEED_SPAN seconds.
 PING_JUMP = 30.0
 PING_ODD = (None, 0, 1)
 LOW_FPS = 60.0
 HITCH = 0.3
-SPEED_CHANGE = 0.05
+SPEED_SPAN = 0.5
 # Lag episodes kept: the first ones, and the longest.
 LAG_EPISODES = 2
 
@@ -142,7 +144,7 @@ def _wanted(items):
             if fps is not None and before.get('fps') is not None and \
                     (fps < LOW_FPS) != (before['fps'] < LOW_FPS):
                 around(update.time)
-            if fields.get('n') == before.get('n', -2) + 1 and update.time - previous.time > HITCH:
+            if fields.get('n') == before.get('n', -2) + 1 and update.time - previous.time > HITCH and                     update.gameTime - previous.gameTime > HITCH:
                 around(update.time)
             if fields.get('replay') != before.get('replay'):
                 around(update.time)
@@ -150,19 +152,33 @@ def _wanted(items):
     for start, end in _lagEpisodes(updates):
         around(start, 0.0)
         around(end, AFTER, 0.0)
-    for first, second, third in zip(updates, updates[1:], updates[2:]):
-        if not second.fields.get('replay'):
-            # Out of a replay the game time runs with the wall clock, the measured speed jitters.
-            continue
-        speeds = [_speed(first, second), _speed(second, third)]
-        if None not in speeds and abs(speeds[1] - speeds[0]) > SPEED_CHANGE:
-            around(second.time)
+    for time in _speedChanges(updates):
+        around(time)
     return windows
 
 
-def _speed(first, second):
-    wall = second.time - first.time
-    return (second.gameTime - first.gameTime) / wall if wall > 0 else None
+def _speedChanges(updates):
+    # Times a replay's speed changes, as a power of 2 (0.25x, 0.5x, 1x, 2x ... 16x): the speed from each update over
+    # the next SPEED_SPAN seconds of its battle, so that one frame more or less in an update does not count. Out of a
+    # replay the game time runs with the wall clock.
+    changes = []
+    level = None
+    for index, update in enumerate(updates):
+        if not update.fields.get('replay'):
+            level = None
+            continue
+        end = index
+        while end + 1 < len(updates) and updates[end].time - update.time < SPEED_SPAN and                 updates[end + 1].fields.get('n') == updates[end].fields.get('n', -2) + 1:
+            end += 1
+        wall = updates[end].time - update.time
+        game = updates[end].gameTime - update.gameTime
+        if wall <= 0 or game <= 0:
+            continue
+        current = int(round(math.log(game / wall, 2)))
+        if level is not None and current != level:
+            changes.append(update.time)
+        level = current
+    return changes
 
 
 def _lagEpisodes(updates):

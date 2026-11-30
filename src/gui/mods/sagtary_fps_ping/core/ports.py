@@ -68,5 +68,9 @@ class Page(object):
         # Puts a Flash display object on the page, over the game's panel.
         raise NotImplementedError
 
+    def removeLayer(self, sprite):
+        # Takes a Flash display object put by addLayer off the page; nothing if it is not on it.
+        raise NotImplementedError
+
     def setGamePanelVisible(self, visible):
         raise NotImplementedError

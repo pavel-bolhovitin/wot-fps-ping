@@ -142,6 +142,10 @@ class FakePage(Page):
     def addLayer(self, sprite):
         self.flash.root.addChild(sprite)
 
+    def removeLayer(self, sprite):
+        if sprite.parent is not None:
+            sprite.parent.removeChild(sprite)
+
     def setGamePanelVisible(self, visible):
         self.flash.panel.visible = visible
 

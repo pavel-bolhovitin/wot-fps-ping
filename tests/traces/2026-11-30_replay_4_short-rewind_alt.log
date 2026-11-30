@@ -1,0 +1,116 @@
+# sagtary.fps_ping 1.2.0 level=2 file=battle started=2026-11-30 21:51:24
+# compacted from trace_2026-11-30_21-51-24_007_battle.log: 114 of 937 lines (no frames), 7.6 of 7.6 s
+344.0706 27.9490 mod state attached=False battle=False errors=0 extended=False keyListener=False
+344.0707 27.9490 in DebugPanel._populate page=7222805384
+344.0707 27.9490 out _winreg.QueryValueEx s1159=AM s2359=PM sShortTime=H:mm sTimeFormat=H:mm:ss
+344.0708 27.9490 mod clock.formats am=AM long=H:mm:ss pm=PM short=H:mm
+344.0708 27.9490 mod view.attach page=7222805384
+344.0713 27.9490 log warning text widths look wrong (digits {u'1': 7.2, u'0': 7.2, u'3': 7.2, u'2': 7.2, u'5': 7.2, u'4': 7.2, u'7': 7.2, u'6': 7.2, u'9': 7.2, u'8': 7.2}, {u'ms': 14.90000057220459, u'replay': 28.649999618530273, u'low': 17.450000762939453, u'fps': 14.850000381469727, u'/': 8.949999809265137}), using the defaults
+344.0756 27.9490 out DebugPanel.flashObject.parent.addChild page=7222805384
+344.0756 27.9490 out DebugPanel.flashObject.visible page=7222805384 value=False
+344.0765 27.9490 mod lamp lag=False
+344.5643 28.4570 in g_playerEvents.onAvatarReady args=0
+344.5644 28.4570 out g_eventBus.addListener event=GameEvent.SHOW_EXTENDED_INFO
+344.5644 28.4570 mod battle.start restart=False
+344.5644 28.4570 mod frames.reset clock=frame
+344.5646 28.4570 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+344.5646 28.4570 out BattleReplay.g_replayCtrl fps=0 isLaggingNow=False ping=0
+344.5646 28.4570 mod update extended=False fps=None frames=18 lag=False low=None n=0 ping=0 replay=True replayFps=None
+344.5647 28.4570 out BigWorld.callback delay=0.2 id=771751997 name=update
+345.8422 295.2697 mod frames.clockCheck clock=frame ratio=0.9998
+345.8428 295.2697 in BigWorld.callback id=771751997 name=update
+345.8428 295.2697 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+345.8428 295.2697 out BattleReplay.g_replayCtrl fps=131 isLaggingNow=False ping=38
+345.8429 295.2697 mod update extended=False fps=0.7827 frames=1 lag=False low=0.7827 n=1 ping=38 replay=True replayFps=131
+345.8430 295.2697 out BigWorld.callback delay=0.2 id=3103785218 name=update
+346.1601 295.5767 in BigWorld.callback id=3103785218 name=update
+346.1602 295.5767 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+346.1602 295.5767 out BattleReplay.g_replayCtrl fps=131 isLaggingNow=False ping=41
+346.1602 295.5767 mod update extended=False fps=1.8815 frames=2 lag=False low=0.7827 n=2 ping=41 replay=True replayFps=131
+346.1603 295.5767 out BigWorld.callback delay=0.2 id=4009754874 name=update
+346.3526 295.7797 in BigWorld.callback id=4009754874 name=update
+346.3526 295.7797 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+346.3527 295.7797 out BattleReplay.g_replayCtrl fps=131 isLaggingNow=False ping=39
+346.3527 295.7797 mod update extended=False fps=7.2717 frames=10 lag=False low=0.7827 n=3 ping=39 replay=True replayFps=131
+346.3528 295.7797 out BigWorld.callback delay=0.2 id=1107296278 name=update
+346.5601 295.9877 in BigWorld.callback id=1107296278 name=update
+346.5601 295.9877 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+346.5601 295.9877 out BattleReplay.g_replayCtrl fps=131 isLaggingNow=False ping=38
+346.5601 295.9877 mod update extended=False fps=19.5491 frames=26 lag=False low=0.7827 n=4 ping=38 replay=True replayFps=131
+346.5602 295.9877 out BigWorld.callback delay=0.2 id=3355443272 name=update
+346.7640 296.1917 in BigWorld.callback id=3355443272 name=update
+346.7641 296.1917 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+346.7641 296.1917 out BattleReplay.g_replayCtrl fps=121 isLaggingNow=False ping=40
+346.7641 296.1917 mod update extended=False fps=34.5601 frames=37 lag=False low=0.7827 n=5 ping=40 replay=True replayFps=121
+346.7643 296.1917 out BigWorld.callback delay=0.2 id=1728053337 name=update
+346.9641 296.3917 in BigWorld.callback id=1728053337 name=update
+346.9641 296.3917 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+346.9641 296.3917 out BattleReplay.g_replayCtrl fps=121 isLaggingNow=False ping=36
+346.9641 296.3917 mod update extended=False fps=102.545 frames=29 lag=False low=0.7827 n=6 ping=36 replay=True replayFps=121
+346.9642 296.3917 out BigWorld.callback delay=0.2 id=4009754874 name=update
+347.1689 296.5967 in BigWorld.callback id=4009754874 name=update
+347.1689 296.5967 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+347.1689 296.5967 out BattleReplay.g_replayCtrl fps=118 isLaggingNow=False ping=40
+347.1689 296.5967 mod update extended=False fps=134.7504 frames=34 lag=False low=0.7827 n=7 ping=40 replay=True replayFps=118
+347.1691 296.5967 out BigWorld.callback delay=0.2 id=2197815378 name=update
+347.3726 296.8007 in BigWorld.callback id=2197815378 name=update
+347.3727 296.8007 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+347.3727 296.8007 out BattleReplay.g_replayCtrl fps=118 isLaggingNow=False ping=37
+347.3727 296.8007 mod update extended=False fps=154.9292 frames=32 lag=False low=0.7827 n=8 ping=37 replay=True replayFps=118
+347.3729 296.8007 out BigWorld.callback delay=0.2 id=268435482 name=update
+347.5760 297.0037 in BigWorld.callback id=268435482 name=update
+347.5761 297.0037 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+347.5761 297.0037 out BattleReplay.g_replayCtrl fps=118 isLaggingNow=False ping=34
+347.5761 297.0037 mod update extended=False fps=165.4117 frames=36 lag=False low=0.7827 n=9 ping=34 replay=True replayFps=118
+347.5762 297.0037 out BigWorld.callback delay=0.2 id=2868903997 name=update
+347.7802 297.2077 in BigWorld.callback id=2868903997 name=update
+347.7802 297.2077 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+347.7803 297.2077 out BattleReplay.g_replayCtrl fps=126 isLaggingNow=False ping=39
+347.7803 297.2077 mod update extended=False fps=163.3869 frames=35 lag=False low=0.7827 n=10 ping=39 replay=True replayFps=126
+347.7804 297.2077 out BigWorld.callback delay=0.2 id=1107296333 name=update
+347.9846 297.4117 in BigWorld.callback id=1107296333 name=update
+347.9847 297.4117 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+347.9847 297.4117 out BattleReplay.g_replayCtrl fps=126 isLaggingNow=False ping=35
+347.9847 297.4117 mod update extended=False fps=165.7415 frames=32 lag=False low=0.7827 n=11 ping=35 replay=True replayFps=126
+347.9848 297.4117 out BigWorld.callback delay=0.2 id=3573547258 name=update
+348.0154 297.4367 in GameEvent.SHOW_EXTENDED_INFO isDown=True
+348.0154 297.4367 mod mode extended=True
+348.0154 297.4367 mod view.extended attached=True extended=True
+348.0157 297.4367 out BigWorld.callback delay=0 id=3976200212 name=graphs
+348.0223 297.4437 in BigWorld.callback id=3976200212 name=graphs
+348.0223 297.4437 mod graphs fps=2 lag=3 ping=3
+348.1890 297.6167 in BigWorld.callback id=3573547258 name=update
+348.1891 297.6167 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+348.1891 297.6167 out BattleReplay.g_replayCtrl fps=127 isLaggingNow=False ping=32
+348.1891 297.6167 mod update extended=True fps=160.325 frames=29 lag=False low=0.7827 n=12 ping=32 replay=True replayFps=127
+348.1892 297.6167 out BigWorld.callback delay=0.2 id=1526726714 name=update
+348.3919 297.8197 in BigWorld.callback id=1526726714 name=update
+348.3920 297.8197 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+348.3920 297.8197 out BattleReplay.g_replayCtrl fps=127 isLaggingNow=False ping=38
+348.3920 297.8197 mod update extended=True fps=157.9675 frames=30 lag=False low=0.7827 n=13 ping=38 replay=True replayFps=127
+348.3922 297.8197 out BigWorld.callback delay=0.2 id=3841982713 name=update
+348.5951 298.0227 in BigWorld.callback id=3841982713 name=update
+348.5951 298.0227 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+348.5951 298.0227 out BattleReplay.g_replayCtrl fps=127 isLaggingNow=False ping=37
+348.5951 298.0227 mod update extended=True fps=153.9831 frames=31 lag=False low=0.7827 n=14 ping=37 replay=True replayFps=127
+348.5953 298.0227 out BigWorld.callback delay=0.2 id=1862271058 name=update
+348.7081 298.1287 in GameEvent.SHOW_EXTENDED_INFO isDown=False
+348.7081 298.1287 mod mode extended=False
+348.7081 298.1287 mod view.extended attached=True extended=False
+348.8004 298.2277 in BigWorld.callback id=1862271058 name=update
+348.8004 298.2277 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+348.8004 298.2277 out BattleReplay.g_replayCtrl fps=128 isLaggingNow=False ping=34
+348.8004 298.2277 mod update extended=False fps=148.6944 frames=30 lag=False low=0.7827 n=15 ping=34 replay=True replayFps=128
+348.8006 298.2277 out BigWorld.callback delay=0.2 id=4127195220 name=update
+348.9452 298.3407 in g_playerEvents.onAvatarBecomeNonPlayer args=0
+348.9453 298.3407 out g_eventBus.removeListener event=GameEvent.SHOW_EXTENDED_INFO
+348.9453 298.3407 mod battle.stop running=True updates=16
+348.9453 298.3407 out BigWorld.cancelCallback id=1090519086
+348.9453 298.3407 out BigWorld.cancelCallback id=4127195220
+348.9453 298.3407 mod view.clear attached=True
+351.5481 25.2230 in g_playerEvents.onAvatarBecomePlayer args=0
+351.7039 27.9550 in DebugPanel._dispose page=7222805384
+351.7040 27.9550 mod view.forget page=7222805384
+351.7040 27.9550 out DebugPanel.flashObject.visible page=7222805384 value=True
+351.7049 27.9550 out DebugPanel.flashObject.parent.removeChild onPage=True page=7222805384
+351.7203 27.9550 mod trace.next file=trace_2026-11-30_21-51-32_008_battle.log

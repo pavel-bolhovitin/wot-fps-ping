@@ -4,7 +4,8 @@ changed by mutations for the stress tests; checked by the invariants on every fr
 
 A scenario is a list of Steps (time in seconds from its start, action, args), played in order of time. Actions:
 - 'init', 'fini': the game starts and stops the mod;
-- 'open' key / 'close' key [flashFirst]: the game makes / disposes a battle page's panel (key: any name);
+- 'open' key / 'close' key [flashFirst [flashStays]]: the game makes / disposes a battle page's panel (key: any name;
+  see FakeWot.closePage);
 - 'ready' / 'leave': g_playerEvents.onAvatarReady / onAvatarBecomeNonPlayer;
 - 'event' name: another player event;
 - 'key' isDown: the extended info key;
@@ -177,6 +178,15 @@ def invariants(wot):
                 problems.append('page %s: a line the view has let go of' % page.key)
             if viewOnIt and not layers:
                 problems.append('page %s: the view is on it but there is no line' % page.key)
+    # The screen: every page whose Flash is still there, also one disposed (the battle interface reloaded) or made
+    # again under its key. One line at most on it, none on a page disposed.
+    alive = [page for page in wot.allPages if page.flash.stage.valid]
+    lines = sum(len(page.flash.layers()) for page in alive)
+    if lines > 1:
+        problems.append('%d lines on the screen' % lines)
+    for page in alive:
+        if not page.open and page.flash.layers():
+            problems.append('page %s: disposed, but its line is still there' % page.key)
     if not wot.sim.cancelIgnored:
         if wot.sim.pending() > 3:
             problems.append('%d callbacks wait (at most frame, update, graphs)' % wot.sim.pending())
@@ -191,6 +201,10 @@ def invariants(wot):
 
 
 # Scenarios from traces.
+
+# An update interval of one frame longer than this (seconds) is played as that frame.
+FREEZE = 0.25
+
 
 def fromTrace(records, name='trace', fps=None, maxFps=None):
     # The scenario of a trace: what the game did and when, the values it gave and the frame rate (at most maxFps: fewer
@@ -243,16 +257,24 @@ def fromTrace(records, name='trace', fps=None, maxFps=None):
             if values:
                 found.append(Step(max(0.0, t - 0.01), 'set', (values,)))
         elif record.kind == 'mod' and record.name == 'update':
-            if lastUpdate is not None and record.time > lastUpdate.time:
+            # The time since the update before, in the same battle (a rewound replay starts the update numbers and
+            # the game time again): the game speed in it and the frame rate, or one frame that long (a freeze: the
+            # battle loading, a replay's seek).
+            if lastUpdate is not None and record.time > lastUpdate.time and \
+                    record.fields.get('n', 0) > lastUpdate.fields.get('n', 0) and \
+                    record.gameTime >= lastUpdate.gameTime:
                 frames = record.fields.get('frames') or 0
                 wall = record.time - lastUpdate.time
-                speed = (record.gameTime - lastUpdate.gameTime) / wall
-                rate = frames / wall if frames else None
-                values = {'speed': round(speed, 2)}
-                if rate:
-                    values['fps'] = max(min(10.0, highest), min(highest, round(rate)))
-                    rates.append(values['fps'])
-                found.append(Step(lastUpdate.time - first, 'set', (values,)))
+                values = {'speed': round((record.gameTime - lastUpdate.gameTime) / wall, 2)}
+                at = lastUpdate.time - first
+                if frames == 1 and wall > FREEZE:
+                    found.append(Step(at, 'set', (values,)))
+                    found.append(Step(at, 'freeze', (wall,)))
+                else:
+                    if frames:
+                        values['fps'] = max(min(10.0, highest), min(highest, round(frames / wall)))
+                        rates.append(values['fps'])
+                    found.append(Step(at, 'set', (values,)))
             lastUpdate = record
     scenario = Scenario(name, found, min(highest, fps or (sorted(rates)[len(rates) // 2] if rates else 120.0)))
     return scenario

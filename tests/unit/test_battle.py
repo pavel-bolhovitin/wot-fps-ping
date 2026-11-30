@@ -138,10 +138,40 @@ class TestApp(AppCase):
         self.app.onBattleStart()
         self.run_(0.5)
         page.destroy(self.app)
+        self.assertEqual([], page.flash.layers())
+        self.assertTrue(page.flash.panelVisible())
         self.run_(1.0)
         self.app.onExtendedInfo(True)
         self.run_(0.5)
         self.app.onBattleEnd()
+
+    def test_first_frame_callback_fails_nothing_polls(self):
+        # Asking the first frame's callback fails as the battle starts: the start fails before the first update, the
+        # API layer resets the App. Nothing is read from the game, nothing waits, the game's panel is back.
+        page = self.page()
+        callLater = self.game.callLater
+
+        def failingFrame(name, delay, func, traceLevel=None):
+            if name == 'frame':
+                raise RuntimeError('simulated: no callback')
+            return callLater(name, delay, func, traceLevel)
+        self.game.callLater = failingFrame
+        self.assertRaises(RuntimeError, self.app.onBattleStart)
+        self.app.reset()
+        self.run_(1.0)
+        self.assertEqual(0, self.game.calls['sample'])
+        self.assertEqual(0, self.sim.pending())
+        self.assertEqual([], page.flash.layers())
+        self.assertTrue(page.flash.panelVisible())
+
+    def test_update_after_stop_polls_nothing(self):
+        self.page()
+        self.app.onBattleStart()
+        self.app.onBattleEnd()
+        samples = self.game.calls['sample']
+        self.app.battle._update()
+        self.assertEqual(samples, self.game.calls['sample'])
+        self.assertEqual(0, self.sim.pending())
 
     def test_any_order(self):
         # Each call in any state: nothing fails, nothing leaks.

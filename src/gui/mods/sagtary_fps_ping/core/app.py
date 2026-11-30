@@ -26,12 +26,13 @@ class App(object):
         return self._battle
 
     def onPanelCreated(self, page):
-        # The game made its FPS/ping panel on a new battle page (core/ports.py, Page): the line goes there.
+        # The game made its FPS/ping panel on a new battle page (core/ports.py, Page): the line goes there. The API
+        # layer first removes the line from a page before it, if it is still there (removeLine).
         self._view.attach(page, readTimeFormats(self._game.timeFormatSettings()))
 
     def onPanelDisposed(self, page):
-        # The game disposes the panel of a battle page.
-        self._view.forget(page)
+        # The game is about to dispose the panel of a battle page: the line on it is removed (LineView.remove).
+        self._view.remove(page)
 
     def onBattleStart(self):
         # The player's vehicle is ready: a battle or a replay begins, also again after a replay is rewound.
@@ -46,8 +47,8 @@ class App(object):
         self._battle.setExtended(isDown)
 
     def removeLine(self):
-        # The line is removed, the game's own panel shown again. If the page's Flash fails here, the view has let go
-        # of it all the same (see LineView.detach): the mod can go on.
+        # The line is removed, the game's own panel shown again; nothing if there is no line. If the page's Flash
+        # fails here, the view has let go of it all the same (see LineView.detach): the mod can go on.
         self._view.detach()
 
     def stopBattle(self):

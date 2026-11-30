@@ -1,1 +1,1 @@
-🔄 Changed: after an error the mod works again from the next battle. 📝 New: a detailed log of the last 20 battles in logs/sagtary.fps_ping in the game folder.
+🔄 Changed: after an error the game's own panel comes back and the mod starts again with the next battle; after 3 errors it stays off until the game restarts. 🐞 Fixed: the line is removed together with the game's panel, so a reloaded battle interface shows one line. 📝 New: a detailed log of the last 20 battles in logs/sagtary.fps_ping in the game folder.

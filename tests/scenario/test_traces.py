@@ -66,7 +66,11 @@ class TestRoundTrip(unittest.TestCase):
         self.assertEqual(True, values['replay'])
         self.assertEqual(72.0, values['replayPing'])
         self.assertEqual(60.0, again.fps)
-        self.assertIn(0.5, [step.args[0].get('speed') for step in again.steps if step.action == 'set'])
+        speeds = [step.args[0]['speed'] for step in again.steps if step.action == 'set' and 'speed' in step.args[0]]
+        self.assertLess(min(speeds), 0.3)
+        self.assertGreater(max(speeds), 15.0)
+        # The seek after the rewind: one frame of 1.5 s.
+        self.assertEqual([1.5], [round(step.args[0], 1) for step in again.steps if step.action == 'freeze'])
 
 
 class TestRealTraces(unittest.TestCase):

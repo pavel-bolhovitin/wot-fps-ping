@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Scenarios made by hand, short: battle() as the real traces show the game (tests/traces/, 7 random battles of
-2026-11-30); the others as we think it behaves (no real trace of them yet)."""
+"""Scenarios made by hand, short: battle() and replay() as the real traces show the game (tests/traces/: 7 random
+battles and a replay of 2026-11-30); the others as we think it behaves (no real trace of them yet)."""
 from tests.support.scenario import Scenario, steps
 
 
@@ -61,24 +61,50 @@ def twoBattles(fps=60.0):
 
 
 def replay(fps=60.0):
-    # A replay: played at 1x, then 4x, rewound (the vehicle leaves and is ready again), paused, played at 0.5x.
+    # A replay, in the order of the real one: opened from the game's start (no hangar); played at 4x, 16x and 1x with
+    # Alt; rewound: the vehicle leaves, the page goes and a new one comes, the replay plays again from its start and
+    # seeks to where it was in one long frame; played at 0.25x; the game closed while it plays (no dispose).
     return Scenario('replay', steps(
         (0.0, 'init'),
         (0.5, 'set', {'replay': True, 'replayPing': 72.0, 'replayFps': 133, 'ping': 999.0}),
-        (1.0, 'open', 'p1'),
-        (1.3, 'ready'),
+        (1.0, 'event', 'onAvatarBecomePlayer'),
+        (1.3, 'open', 'p1'),
+        (1.8, 'ready'),
         (3.0, 'set', {'speed': 4.0}),
         (4.0, 'key', True),
-        (5.0, 'leave'),
-        (5.1, 'ready'),
-        (6.0, 'set', {'speed': 0.0}),
-        (7.0, 'set', {'speed': 0.5}),
-        (8.0, 'leave'),
-        (8.2, 'close', 'p1'),
-        (8.5, 'set', {'replay': False}),
-        (9.0, 'fini'),
+        (4.5, 'set', {'speed': 16.0}),
+        (5.0, 'key', False),
+        (5.5, 'set', {'speed': 1.0}),
+        (6.0, 'leave'),
+        (6.5, 'event', 'onAvatarBecomePlayer'),
+        (6.6, 'close', 'p1'),
+        (6.6, 'open', 'p2'),
+        (7.1, 'ready'),
+        (7.5, 'set', {'speed': 200.0}),
+        (7.5, 'freeze', 1.5),
+        (7.5, 'set', {'speed': 0.25}),
+        (10.0, 'set', {'speed': 1.0}),
+        (10.5, 'leave'),
+        (10.6, 'fini'),
+    ), fps)
+
+
+def reload(fps=60.0):
+    # The battle interface reloaded in a battle, with Alt held: the game disposes the panel, the page's Flash stays
+    # (a line left on it would stay on the screen), and a new page comes.
+    return Scenario('reload', steps(
+        (0.0, 'init'),
+        (1.0, 'open', 'p1'),
+        (1.3, 'ready'),
+        (2.0, 'key', True),
+        (2.5, 'close', 'p1', False, True),
+        (2.6, 'open', 'p2'),
+        (3.0, 'key', False),
+        (4.0, 'leave'),
+        (4.1, 'close', 'p2'),
+        (5.0, 'fini'),
     ), fps)
 
 
 def all():
-    return [battle(), twoBattles(), replay()]
+    return [battle(), twoBattles(), replay(), reload()]

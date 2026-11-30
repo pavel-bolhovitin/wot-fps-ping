@@ -3,7 +3,8 @@
 
 Hooks makes the App when the game starts the mod (init) and connects it to the game:
 - DebugPanel, the game's own FPS/ping panel of the battle page: the line is attached when the game creates the panel
-  (after its _populate) and lets go of the page's Flash objects when the game disposes it (before its _dispose).
+  (after its _populate), and removed when the game disposes it (before its _dispose, while the mod still holds the
+  panel and its Flash is there) or when the next panel comes while it is still there. One line on the screen.
 - g_playerEvents.onAvatarReady / onAvatarBecomeNonPlayer: a battle or a replay begins / ends.
 - GameEvent.SHOW_EXTENDED_INFO on the event bus, in battle only: the extended info key (Alt).
 - Other player events, only traced (TRACE_LEVEL events and up): to see in what order the game calls them.
@@ -169,12 +170,17 @@ class Hooks(object):
         log.event('mod', 'state', battle=app.battle.running, extended=app.view.extended, attached=app.view.attached,
                   errors=self._boundary.errors, keyListener=self._keyListening)
         log.event('in', 'DebugPanel._populate', page=page.id)
+        # The line still on a page before this one (its panel not disposed yet) goes first: one line on the screen.
+        # Removing it fails only when that page's Flash is gone, and the line with it: logged, not an error of the mod.
+        self._boundary.attempt('removing the line of the page before', app.removeLine)
         app.onPanelCreated(page)
 
     def _onPanelDispose(self, panel):
+        # Before the game's _dispose: the line is removed while the panel and its Flash are still there. As above, a
+        # failure here means the page's Flash is gone, and the line with it: logged, not an error of the mod.
         page = WotPage(panel)
         log.event('in', 'DebugPanel._dispose', page=page.id)
-        self._app.onPanelDisposed(page)
+        self._boundary.attempt('removing the line', self._app.onPanelDisposed, page)
 
     def _onAvatarReady(self, *args):
         log.event('in', 'g_playerEvents.onAvatarReady', args=len(args))

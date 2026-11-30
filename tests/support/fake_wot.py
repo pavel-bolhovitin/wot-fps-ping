@@ -183,8 +183,9 @@ class FakeWot(object):
         self.playerEvents = PlayerEvents(self)
         self.eventBus = EventBus(self)
         self.DebugPanel = _makeDebugPanel(self)
-        # {key: WotPage}, in the order made.
+        # {key: WotPage}, in the order made; every page made, also one made again under its key.
         self.pages = OrderedDict()
+        self.allPages = []
         self.calls = self.sim.calls
         # Errors that reached the game: out of callbacks (BigWorld logs them), event handlers (Event logs them).
         self.errors = self.sim.errors
@@ -355,6 +356,7 @@ class FakeWot(object):
         # The game makes a battle page and its panel.
         page = WotPage(self, key)
         self.pages[key] = page
+        self.allPages.append(page)
         page.open = True
         page.flash.stage.populating = True
         try:
@@ -363,13 +365,15 @@ class FakeWot(object):
             page.flash.stage.populating = False
         return page
 
-    def closePage(self, key, flashFirst=False):
+    def closePage(self, key, flashFirst=False, flashStays=False):
         # The game disposes the page's panel; then the page's Flash is gone. flashFirst: the Flash goes first.
+        # flashStays: the Flash stays, and what is on it stays on the screen (the battle interface is reloaded).
         page = self.pages[key]
         if flashFirst:
             page.flash.stage.invalidate()
         page.panel._dispose()
-        page.flash.stage.invalidate()
+        if not flashStays:
+            page.flash.stage.invalidate()
         page.open = False
 
     def avatarReady(self):

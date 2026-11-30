@@ -31,10 +31,12 @@ def runScenario(scenario, maxErrors=None):
 
 class StressCase(unittest.TestCase):
 
-    def check(self, scenarios, messagesAllowed=False, maxErrors=None):
+    def check(self, scenarios, messagesAllowed=False, maxErrors=None, allowed=()):
+        # allowed: messages (their first line) a scenario may log.
         failed = []
         for scenario in scenarios:
             problems, messages = runScenario(scenario, maxErrors)
+            messages = [message for message in messages if message.text not in allowed]
             if problems:
                 failed.append('%s: %s' % (scenario.name, problems[0]))
             elif messages and not messagesAllowed:
@@ -144,7 +146,9 @@ class TestRandom(StressCase):
         return Scenario('random-%d' % seed, steps, 60.0)
 
     def test_random_sequences(self):
-        self.check([self.randomScenario(seed) for seed in range(60)])
+        # A page's Flash may go before its panel is disposed (close with flashFirst): the line went with it, removing
+        # it fails, which is logged.
+        self.check([self.randomScenario(seed) for seed in range(60)], allowed=('removing the line failed',))
 
 
 class TestRealOrderUnknown(WotTestCase):

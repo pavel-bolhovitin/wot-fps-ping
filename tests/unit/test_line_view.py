@@ -87,10 +87,39 @@ class TestLineView(CoreTestCase):
         self.assertTrue(page.flash.panelVisible())
         view.detach()
 
+    def test_full_numbers_over_999(self):
+        # No cap: a number of 4 digits and more shows whole, its slot as wide as it needs.
+        view = LineView()
+        page = self.attach(view)
+        view.update(1234.0, 1001.0, 1500.0, False, True, 2048)
+        view.setExtended(True)
+        self.assertEqual([u'1234', u'fps', u'/', u'1001', u'low', u'/', u'2048', u'replay', u'1500', u'ms', u'-'],
+                         self.texts(page))
+
+    def test_remove_takes_the_line_off(self):
+        # The game disposes the panel: the line goes now, while the page is there (it may stay: the battle interface
+        # reloaded), and the game's panel is shown.
+        view = LineView()
+        page = self.attach(view)
+        view.remove(page)
+        self.assertFalse(view.attached)
+        self.assertEqual([], page.flash.layers())
+        self.assertTrue(page.flash.panelVisible())
+        view.update(60.0, 50.0, 40.0, False, False, None)
+        view.remove(page)
+        self.assertEqual([], page.flash.layers())
+
+    def test_remove_with_dead_flash_lets_go_all_the_same(self):
+        view = LineView()
+        page = self.attach(view)
+        page.flash.stage.invalidate()
+        self.assertRaises(FlashError, view.remove, page)
+        self.assertFalse(view.attached)
+
     def test_forget_touches_no_flash(self):
         view = LineView()
         page = self.attach(view)
-        view.forget(page)
+        view.forget()
         page.flash.stage.invalidate()
         view.update(60.0, 50.0, 40.0, False, False, None)
         view.setExtended(True)
@@ -98,14 +127,17 @@ class TestLineView(CoreTestCase):
         view.detach()
         self.assertFalse(view.attached)
 
-    def test_forget_other_page_keeps_the_view(self):
+    def test_remove_other_page_keeps_the_view(self):
         view = LineView()
         old = self.attach(view)
+        view.detach()
         new = self.attach(view)
-        view.forget(old)
+        view.remove(old)
         self.assertTrue(view.attached)
-        view.forget(new)
+        self.assertEqual(1, len(new.flash.layers()))
+        view.remove(new)
         self.assertFalse(view.attached)
+        self.assertEqual([], new.flash.layers())
 
     def test_detach_with_dead_flash_lets_go_all_the_same(self):
         view = LineView()
@@ -119,7 +151,7 @@ class TestLineView(CoreTestCase):
         view = LineView()
         page = self.attach(view)
         view.update(1234.0, None, 5.0, False, False, None)
-        view.forget(page)
+        view.remove(page)
         second = self.attach(view)
         view.update(60.0, None, 5.0, False, False, None)
         fps = [field for field in view._fpsText._fields[0]][0]

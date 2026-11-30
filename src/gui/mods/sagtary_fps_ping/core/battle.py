@@ -74,6 +74,11 @@ class BattleLoop(object):
         self._timers.later('frame', 0.0, self._onFrame, log.FRAMES)
 
     def _update(self):
+        # Only while the loop runs: the first update follows the first frame's callback in start(), and polls nothing
+        # if the loop was stopped by then.
+        if not self.running:
+            log.event('mod', 'update.skipped')
+            return
         fps = self._frames.fps()
         low = self._frames.low.fps()
         sample = self._game.sample()

@@ -73,6 +73,8 @@ class TestApiFailures(FailureCase):
         self.wot.run(1.0)
         self.assertClean(page)
         self.assertEqual(1, self.errorCount())
+        # The start failed at the first frame's callback, before the first update: nothing polls the game.
+        self.assertEqual(0, self.wot.calls['BigWorld.statPing'])
 
     def test_lag_fails_in_extended(self):
         page = self.startBattle()
@@ -119,12 +121,17 @@ class TestFlashFailures(FailureCase):
         self.assertEqual(1, len(second.flash.layers()))
 
     def test_dispose_with_flash_gone_first(self):
+        # The line cannot be removed (it went with the Flash): logged, not an error of the mod; the next battle has
+        # its line.
         page = self.startBattle()
         self.wot.avatarLeave()
         self.wot.closePage('p1', flashFirst=True)
         self.assertEqual([], self.wot.errors)
-        self.assertEqual(0, self.errorCount())
+        self.assertEqual(['removing the line failed'], self.messages())
+        self.assertEqual(0, self.wot.hooks.boundary.errors)
         self.assertFalse(page.open)
+        second = self.startBattle('p2')
+        self.assertEqual(u'60 fps 45 ms 00:00', self.lineText(second))
 
     def test_factory_returns_nothing(self):
         # Another game version: the class factory knows no Flash vectors.

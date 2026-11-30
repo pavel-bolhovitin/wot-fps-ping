@@ -35,6 +35,20 @@ A session of 2026-11-30 (version 1.2.0): the game started, 7 random battles, the
 | `2026-11-30_6_battle_alt-burst.log` | Alt 4 times in 10 s; Alt let go between an update and its graph redraw |
 | `2026-11-30_7_battle_hitches_session-end.log` | low fps with hitches of 0.5 s; the game closed from the hangar |
 
+A replay of the same day, opened from the game's start, rewound 10 times (version 1.2.0 with the line removed at
+`_dispose`). No errors.
+
+| File | What is in it |
+| --- | --- |
+| `2026-11-30_replay_0_start.log` | init, the replay's avatar |
+| `2026-11-30_replay_1_alt_rewind.log` | 1x, Alt 3 times, the first rewind |
+| `2026-11-30_replay_2_alt_speeds_lag.log` | Alt 4 times, 2x and 0.25x, recorded lag |
+| `2026-11-30_replay_3_short-rewind.log` | rewound again within seconds |
+| `2026-11-30_replay_4_short-rewind_alt.log` | the same, with Alt |
+| `2026-11-30_replay_5_speeds-8x-16x_lag.log` | 8x and 16x (an update every frame), recorded lag |
+| `2026-11-30_replay_6_speeds-4x-16x.log` | 4x, 16x, 0.5x |
+| `2026-11-30_replay_7_slow_game-closed.log` | 8x, 0.25x; the game closed while the replay plays |
+
 What the traces show of the game:
 
 - Into a battle: `onArenaCreated`, `onAccountBecomeNonPlayer`, `onAvatarBecomePlayer`; the page
@@ -48,3 +62,16 @@ What the traces show of the game:
   update; it stays the same while the game is minimized.
 - 3–4 fps for the first half second after `onAvatarReady`, the cap (180 fps) within 2 s; 10 fps minimized.
 - Lag: 28–63 episodes a battle, most of one update (0.2 s), the longest about 2 s.
+
+What the replay shows:
+
+- Opened from the game's start: `init`, `onAvatarBecomePlayer`, the page 1.3 s later, `onAvatarReady` 3.1 s after the
+  page. No account or arena events.
+- A rewind loads the replay again: `onAvatarBecomeNonPlayer`; `onAvatarBecomePlayer` 2.6 s later; the old page
+  disposed and the new one made 0.15 s after that, in one go; `onAvatarReady` 0.5 s later. `BigWorld.time()` starts
+  again at 25 s; 1–2.4 s after `onAvatarReady` one frame that long seeks to where the replay was (the game time jumps
+  by up to 800 s).
+- At `_dispose` the panel's Flash is still there: the line was removed every time (`removeChild onPage=True`).
+- The game closed while the replay plays: `onAvatarBecomeNonPlayer`, then `fini`, no `_dispose`.
+- `BigWorld.callback` delays run in game time: at 16x an update every frame (80 a second), at 0.25x one every 0.8 s.
+- The values come from `g_replayCtrl`: ping 34–41, fps 125–144 (whole numbers), lag 33 updates of 4885.

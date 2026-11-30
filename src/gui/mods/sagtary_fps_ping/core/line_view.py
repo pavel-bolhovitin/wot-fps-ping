@@ -38,7 +38,8 @@ class LineView(object):
         return self._container is not None
 
     def attach(self, page, formats):
-        # A new battle page; a page before it, if any, is gone. formats: the clock's (normal, extended) TimeFormat.
+        # A new battle page. formats: the clock's (normal, extended) TimeFormat. The line on a page before it was
+        # removed (see detach(), App.removeLine); if not, the view lets go of it here.
         self.forget()
         log.event('mod', 'view.attach', page=page.id)
         factory = page.factory
@@ -72,30 +73,38 @@ class LineView(object):
         self.setExtended(False)
 
     def detach(self):
-        # The mod stops while the battle page is still there (an error, the game shuts down): the game's panel is shown
-        # again if the view hid it, and the line is removed. Nothing when not attached. The view lets go of the page
-        # first: if a Flash object fails here, the view has let go all the same.
+        # The line is removed and the game's panel shown again, while the battle page is still there: the mod stops
+        # (an error, the game shuts down), or a new page comes while the line is on the one before. Nothing when not
+        # attached.
+        self._remove('view.detach')
+
+    def remove(self, page):
+        # The game disposes the panel of page (before its own _dispose): if the view is on that page, the line is
+        # removed and the game's panel shown again now, while the panel and the page's Flash are still there. The
+        # page itself may stay (the battle interface reloaded), and a line left on it would stay on the screen beside
+        # the next page's one. Only the page the view is on: the next page's panel may come before the last one goes.
+        if page != self._page:
+            log.event('mod', 'view.forget.other', page=page.id,
+                      attached=self._page.id if self._page is not None else None)
+            return
+        self._remove('view.forget')
+
+    def _remove(self, event):
+        # The view lets go of the page first: if a Flash object fails here (the page's Flash gone), the view has let
+        # go all the same, and the line has gone with the Flash.
         page, container, gamePanelHidden = self._page, self._container, self._gamePanelHidden
         self.forget()
         if page is None:
             return
-        log.event('mod', 'view.detach', page=page.id)
+        log.event('mod', event, page=page.id)
         if gamePanelHidden:
             page.setGamePanelVisible(True)
-        if container is not None and container.parent is not None:
-            container.parent.removeChild(container)
+        if container is not None:
+            page.removeLayer(container)
 
-    def forget(self, page=None):
-        # The battle page goes (the game disposes its panel): the game destroys its panel and the line with the page,
-        # and makes a new panel, shown, with the next page. So no Flash object is touched; the view only lets go of
-        # them, and from now on does nothing until it is attached again. page: the page being disposed; then only if
-        # the view is on that one, as the next page's panel may come before the last one goes.
-        if page is not None:
-            if page != self._page:
-                log.event('mod', 'view.forget.other', page=page.id,
-                          attached=self._page.id if self._page is not None else None)
-                return
-            log.event('mod', 'view.forget', page=page.id)
+    def forget(self):
+        # The view lets go of the page and the line, touching no Flash object, and from now on does nothing until it
+        # is attached again.
         self._page = self._container = None
         self._gamePanelHidden = False
         self._fpsGraph = self._fpsText = self._pingGraph = self._pingText = None

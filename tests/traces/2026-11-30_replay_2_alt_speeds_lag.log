@@ -1,0 +1,1311 @@
+# sagtary.fps_ping 1.2.0 level=2 file=battle started=2026-11-30 21:47:05
+# compacted from trace_2026-11-30_21-47-05_003_battle.log: 1309 of 90156 lines (no frames), 47.5 of 240.6 s
+84.2258 27.9940 mod state attached=False battle=False errors=0 extended=False keyListener=False
+84.2258 27.9940 in DebugPanel._populate page=7489794888
+84.2259 27.9940 out _winreg.QueryValueEx s1159=AM s2359=PM sShortTime=H:mm sTimeFormat=H:mm:ss
+84.2260 27.9940 mod clock.formats am=AM long=H:mm:ss pm=PM short=H:mm
+84.2260 27.9940 mod view.attach page=7489794888
+84.2265 27.9940 log warning text widths look wrong (digits {u'1': 7.2, u'0': 7.2, u'3': 7.2, u'2': 7.2, u'5': 7.2, u'4': 7.2, u'7': 7.2, u'6': 7.2, u'9': 7.2, u'8': 7.2}, {u'ms': 14.90000057220459, u'replay': 28.649999618530273, u'low': 17.450000762939453, u'fps': 14.850000381469727, u'/': 8.949999809265137}), using the defaults
+84.2302 27.9940 out DebugPanel.flashObject.parent.addChild page=7489794888
+84.2303 27.9940 out DebugPanel.flashObject.visible page=7489794888 value=False
+84.2309 27.9940 mod lamp lag=False
+84.6534 28.5230 in g_playerEvents.onAvatarReady args=0
+84.6534 28.5230 out g_eventBus.addListener event=GameEvent.SHOW_EXTENDED_INFO
+84.6534 28.5230 mod battle.start restart=False
+84.6536 28.5230 mod frames.reset clock=frame
+84.6538 28.5230 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+84.6538 28.5230 out BattleReplay.g_replayCtrl fps=0 isLaggingNow=False ping=0
+84.6538 28.5230 mod update extended=False fps=None frames=25 lag=False low=None n=0 ping=0 replay=True replayFps=None
+84.6540 28.5230 out BigWorld.callback delay=0.2 id=3758096405 name=update
+84.9277 128.3524 in BigWorld.callback id=3758096405 name=update
+84.9278 128.3524 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+84.9278 128.3524 out BattleReplay.g_replayCtrl fps=139 isLaggingNow=False ping=44
+84.9278 128.3524 mod update extended=False fps=3.6533 frames=1 lag=False low=3.6533 n=1 ping=44 replay=True replayFps=139
+84.9279 128.3524 out BigWorld.callback delay=0.2 id=452984833 name=update
+85.1878 128.6134 in BigWorld.callback id=452984833 name=update
+85.1878 128.6134 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+85.1878 128.6134 out BattleReplay.g_replayCtrl fps=139 isLaggingNow=False ping=38
+85.1878 128.6134 mod update extended=False fps=5.6182 frames=2 lag=False low=3.6533 n=2 ping=38 replay=True replayFps=139
+85.1880 128.6134 out BigWorld.callback delay=0.2 id=1040187441 name=update
+85.3878 128.8134 in BigWorld.callback id=1040187441 name=update
+85.3878 128.8134 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+85.3878 128.8134 out BattleReplay.g_replayCtrl fps=139 isLaggingNow=False ping=38
+85.3879 128.8134 mod update extended=False fps=38.146 frames=25 lag=False low=3.6533 n=3 ping=38 replay=True replayFps=139
+85.3880 128.8134 out BigWorld.callback delay=0.2 id=3087007759 name=update
+85.5930 129.0184 in BigWorld.callback id=3087007759 name=update
+85.5930 129.0184 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+85.5930 129.0184 out BattleReplay.g_replayCtrl fps=139 isLaggingNow=False ping=36
+85.5930 129.0184 mod update extended=False fps=69.2119 frames=37 lag=False low=3.6533 n=4 ping=36 replay=True replayFps=139
+85.5931 129.0184 out BigWorld.callback delay=0.2 id=1308622875 name=update
+85.6540 129.0794 mod frames.clockCheck clock=frame ratio=1.0005
+85.7986 129.2244 in BigWorld.callback id=1308622875 name=update
+85.7986 129.2244 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+85.7986 129.2244 out BattleReplay.g_replayCtrl fps=143 isLaggingNow=False ping=33
+85.7986 129.2244 mod update extended=False fps=89.1031 frames=37 lag=False low=3.6533 n=5 ping=33 replay=True replayFps=143
+85.7988 129.2244 out BigWorld.callback delay=0.2 id=3808428084 name=update
+86.0038 129.4284 in BigWorld.callback id=3808428084 name=update
+86.0038 129.4284 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+86.0038 129.4284 out BattleReplay.g_replayCtrl fps=142 isLaggingNow=False ping=36
+86.0039 129.4284 mod update extended=False fps=128.2199 frames=37 lag=False low=3.6533 n=6 ping=36 replay=True replayFps=142
+86.0040 129.4284 out BigWorld.callback delay=0.2 id=2063597612 name=update
+86.2040 129.6294 in BigWorld.callback id=2063597612 name=update
+86.2040 129.6294 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+86.2040 129.6294 out BattleReplay.g_replayCtrl fps=142 isLaggingNow=False ping=38
+86.2040 129.6294 mod update extended=False fps=169.2713 frames=36 lag=False low=3.6533 n=7 ping=38 replay=True replayFps=142
+86.2042 129.6294 out BigWorld.callback delay=0.2 id=201326604 name=update
+86.4099 129.8344 in BigWorld.callback id=201326604 name=update
+86.4099 129.8344 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+86.4099 129.8344 out BattleReplay.g_replayCtrl fps=142 isLaggingNow=False ping=35
+86.4099 129.8344 mod update extended=False fps=180.0196 frames=37 lag=False low=3.6533 n=8 ping=35 replay=True replayFps=142
+86.4100 129.8344 out BigWorld.callback delay=0.2 id=2684354607 name=update
+86.6113 130.0354 in BigWorld.callback id=2684354607 name=update
+86.6113 130.0354 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+86.6113 130.0354 out BattleReplay.g_replayCtrl fps=143 isLaggingNow=False ping=42
+86.6113 130.0354 mod update extended=False fps=179.7761 frames=36 lag=False low=3.6533 n=9 ping=42 replay=True replayFps=143
+86.6114 130.0354 out BigWorld.callback delay=0.2 id=905969666 name=update
+86.8154 130.2404 in BigWorld.callback id=905969666 name=update
+86.8154 130.2404 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+86.8154 130.2404 out BattleReplay.g_replayCtrl fps=143 isLaggingNow=False ping=46
+86.8155 130.2404 mod update extended=False fps=179.961 frames=37 lag=False low=3.6533 n=10 ping=46 replay=True replayFps=143
+86.8155 130.2404 out BigWorld.callback delay=0.2 id=3405774866 name=update
+87.0159 130.4414 in BigWorld.callback id=3405774866 name=update
+87.0160 130.4414 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+87.0160 130.4414 out BattleReplay.g_replayCtrl fps=141 isLaggingNow=False ping=43
+87.0160 130.4414 mod update extended=False fps=179.8926 frames=36 lag=False low=3.6533 n=11 ping=43 replay=True replayFps=141
+87.0161 130.4414 out BigWorld.callback delay=0.2 id=1593835554 name=update
+87.2206 130.6454 in BigWorld.callback id=1593835554 name=update
+87.2206 130.6454 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+87.2207 130.6454 out BattleReplay.g_replayCtrl fps=141 isLaggingNow=False ping=48
+87.2207 130.6454 mod update extended=False fps=180.095 frames=37 lag=False low=3.6533 n=12 ping=48 replay=True replayFps=141
+87.2208 130.6454 out BigWorld.callback delay=0.2 id=4093640719 name=update
+87.4304 130.8554 in BigWorld.callback id=4093640719 name=update
+87.4304 130.8554 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+87.4304 130.8554 out BattleReplay.g_replayCtrl fps=141 isLaggingNow=False ping=50
+87.4304 130.8554 mod update extended=False fps=177.2829 frames=35 lag=False low=3.6533 n=13 ping=50 replay=True replayFps=141
+87.4306 130.8554 out BigWorld.callback delay=0.2 id=2298478644 name=update
+87.6342 131.0604 in BigWorld.callback id=2298478644 name=update
+87.6342 131.0604 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+87.6342 131.0604 out BattleReplay.g_replayCtrl fps=140 isLaggingNow=False ping=46
+87.6343 131.0604 mod update extended=False fps=177.8183 frames=37 lag=False low=3.6533 n=14 ping=46 replay=True replayFps=140
+87.6344 131.0604 out BigWorld.callback delay=0.2 id=520093740 name=update
+87.8363 131.2614 in BigWorld.callback id=520093740 name=update
+87.8364 131.2614 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+87.8364 131.2614 out BattleReplay.g_replayCtrl fps=140 isLaggingNow=False ping=42
+87.8364 131.2614 mod update extended=False fps=177.227 frames=36 lag=False low=3.6533 n=15 ping=42 replay=True replayFps=140
+87.8365 131.2614 out BigWorld.callback delay=0.2 id=2952790064 name=update
+88.0394 131.4644 in BigWorld.callback id=2952790064 name=update
+88.0395 131.4644 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+88.0395 131.4644 out BattleReplay.g_replayCtrl fps=135 isLaggingNow=False ping=42
+88.0395 131.4644 mod update extended=False fps=177.6233 frames=37 lag=False low=3.6533 n=16 ping=42 replay=True replayFps=135
+88.0396 131.4644 out BigWorld.callback delay=0.2 id=1224736797 name=update
+88.2455 131.6704 in BigWorld.callback id=1224736797 name=update
+88.2455 131.6704 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+88.2455 131.6704 out BattleReplay.g_replayCtrl fps=135 isLaggingNow=False ping=39
+88.2455 131.6704 mod update extended=False fps=177.4541 frames=37 lag=False low=3.6533 n=17 ping=39 replay=True replayFps=135
+88.2457 131.6704 out BigWorld.callback delay=0.2 id=3758096399 name=update
+88.4458 131.8714 in BigWorld.callback id=3758096399 name=update
+88.4459 131.8714 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+88.4459 131.8714 out BattleReplay.g_replayCtrl fps=135 isLaggingNow=False ping=43
+88.4459 131.8714 mod update extended=False fps=180.9903 frames=36 lag=False low=3.6533 n=18 ping=43 replay=True replayFps=135
+88.4460 131.8714 out BigWorld.callback delay=0.2 id=1912602626 name=update
+88.6505 132.0754 in BigWorld.callback id=1912602626 name=update
+88.6505 132.0754 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+88.6505 132.0754 out BattleReplay.g_replayCtrl fps=140 isLaggingNow=False ping=43
+88.6505 132.0754 mod update extended=False fps=180.1112 frames=37 lag=False low=3.6533 n=19 ping=43 replay=True replayFps=140
+88.6507 132.0754 out BigWorld.callback delay=0.2 id=134217746 name=update
+88.8559 132.2814 in BigWorld.callback id=134217746 name=update
+88.8559 132.2814 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+88.8559 132.2814 out BattleReplay.g_replayCtrl fps=140 isLaggingNow=False ping=37
+88.8560 132.2814 mod update extended=False fps=180.2678 frames=37 lag=False low=3.6533 n=20 ping=37 replay=True replayFps=140
+88.8560 132.2814 out BigWorld.callback delay=0.2 id=2634022958 name=update
+89.0614 132.4864 in BigWorld.callback id=2634022958 name=update
+89.0615 132.4864 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+89.0615 132.4864 out BattleReplay.g_replayCtrl fps=138 isLaggingNow=False ping=43
+89.0615 132.4864 mod update extended=False fps=180.0777 frames=37 lag=False low=3.6533 n=21 ping=43 replay=True replayFps=138
+89.0616 132.4864 out BigWorld.callback delay=0.2 id=905969709 name=update
+89.2666 132.6914 in BigWorld.callback id=905969709 name=update
+89.2666 132.6914 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+89.2666 132.6914 out BattleReplay.g_replayCtrl fps=138 isLaggingNow=False ping=46
+89.2666 132.6914 mod update extended=False fps=180.1304 frames=37 lag=False low=3.6533 n=22 ping=46 replay=True replayFps=138
+89.2667 132.6914 out BigWorld.callback delay=0.2 id=3388997661 name=update
+89.4670 132.8924 in BigWorld.callback id=3388997661 name=update
+89.4670 132.8924 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+89.4670 132.8924 out BattleReplay.g_replayCtrl fps=138 isLaggingNow=False ping=44
+89.4671 132.8924 mod update extended=False fps=180.0587 frames=36 lag=False low=3.6533 n=23 ping=44 replay=True replayFps=138
+89.4672 132.8924 out BigWorld.callback delay=0.2 id=4110417977 name=update
+89.6731 133.0984 in BigWorld.callback id=4110417977 name=update
+89.6732 133.0984 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+89.6732 133.0984 out BattleReplay.g_replayCtrl fps=129 isLaggingNow=False ping=35
+89.6732 133.0984 mod update extended=False fps=179.9442 frames=37 lag=False low=3.6533 n=25 ping=35 replay=True replayFps=129
+89.6733 133.0984 out BigWorld.callback delay=0.2 id=2315255810 name=update
+89.8784 133.3044 in BigWorld.callback id=2315255810 name=update
+89.8785 133.3044 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+89.8785 133.3044 out BattleReplay.g_replayCtrl fps=130 isLaggingNow=False ping=43
+89.8785 133.3044 mod update extended=False fps=180.0609 frames=37 lag=False low=3.6533 n=26 ping=43 replay=True replayFps=130
+89.8786 133.3044 out BigWorld.callback delay=0.2 id=587202575 name=update
+90.0843 133.5084 in BigWorld.callback id=587202575 name=update
+90.0843 133.5084 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+90.0843 133.5084 out BattleReplay.g_replayCtrl fps=130 isLaggingNow=False ping=43
+90.0843 133.5084 mod update extended=False fps=180.0412 frames=37 lag=False low=3.6533 n=27 ping=43 replay=True replayFps=130
+90.0844 133.5084 out BigWorld.callback delay=0.2 id=3087007747 name=update
+90.2839 133.7094 in BigWorld.callback id=3087007747 name=update
+90.2839 133.7094 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+90.2839 133.7094 out BattleReplay.g_replayCtrl fps=132 isLaggingNow=False ping=40
+90.2839 133.7094 mod update extended=False fps=180.0203 frames=36 lag=False low=3.6533 n=28 ping=40 replay=True replayFps=132
+90.2841 133.7094 out BigWorld.callback delay=0.2 id=1124073486 name=update
+90.4730 133.8924 in GameEvent.SHOW_EXTENDED_INFO isDown=True
+90.4730 133.8924 mod mode extended=True
+90.4730 133.8924 mod view.extended attached=True extended=True
+90.4733 133.8924 out BigWorld.callback delay=0 id=3388997654 name=graphs
+90.4794 133.8984 in BigWorld.callback id=3388997654 name=graphs
+90.4794 133.8984 mod graphs fps=5 lag=6 ping=6
+90.4851 133.9104 in BigWorld.callback id=1124073486 name=update
+90.4851 133.9104 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+90.4851 133.9104 out BattleReplay.g_replayCtrl fps=132 isLaggingNow=False ping=37
+90.4851 133.9104 mod update extended=True fps=178.79 frames=35 lag=False low=3.6533 n=29 ping=37 replay=True replayFps=132
+90.4853 133.9104 out BigWorld.callback delay=0.2 id=3539992615 name=update
+90.6870 134.1124 in BigWorld.callback id=3539992615 name=update
+90.6870 134.1124 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+90.6870 134.1124 out BattleReplay.g_replayCtrl fps=132 isLaggingNow=False ping=43
+90.6871 134.1124 mod update extended=True fps=179.4551 frames=37 lag=False low=3.6533 n=30 ping=43 replay=True replayFps=132
+90.6872 134.1124 out BigWorld.callback delay=0 id=1761607692 name=graphs
+90.6872 134.1124 out BigWorld.callback delay=0.2 id=1778384912 name=update
+90.6927 134.1174 in BigWorld.callback id=1761607692 name=graphs
+90.6927 134.1174 mod graphs fps=6 lag=7 ping=7
+90.8927 134.3184 in BigWorld.callback id=1778384912 name=update
+90.8927 134.3184 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+90.8927 134.3184 out BattleReplay.g_replayCtrl fps=130 isLaggingNow=False ping=39
+90.8927 134.3184 mod update extended=True fps=179.4592 frames=37 lag=False low=3.6533 n=31 ping=39 replay=True replayFps=130
+90.8929 134.3184 out BigWorld.callback delay=0.2 id=16777235 name=update
+91.0952 134.5204 in BigWorld.callback id=16777235 name=update
+91.0952 134.5204 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+91.0952 134.5204 out BattleReplay.g_replayCtrl fps=130 isLaggingNow=False ping=45
+91.0952 134.5204 mod update extended=True fps=178.9732 frames=36 lag=False low=3.6533 n=32 ping=45 replay=True replayFps=130
+91.0953 134.5204 out BigWorld.callback delay=0.2 id=2483027998 name=update
+91.2982 134.7234 in BigWorld.callback id=2483027998 name=update
+91.2982 134.7234 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+91.2982 134.7234 out BattleReplay.g_replayCtrl fps=123 isLaggingNow=False ping=44
+91.2983 134.7234 mod update extended=True fps=178.4351 frames=36 lag=False low=3.6533 n=33 ping=44 replay=True replayFps=123
+91.2984 134.7234 out BigWorld.callback delay=0.2 id=654311468 name=update
+91.5004 134.9254 in BigWorld.callback id=654311468 name=update
+91.5005 134.9254 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+91.5005 134.9254 out BattleReplay.g_replayCtrl fps=123 isLaggingNow=False ping=44
+91.5005 134.9254 mod update extended=True fps=181.2066 frames=37 lag=False low=3.6533 n=34 ping=44 replay=True replayFps=123
+91.5006 134.9254 out BigWorld.callback delay=0.2 id=3154116624 name=update
+91.7007 135.1264 in BigWorld.callback id=3154116624 name=update
+91.7007 135.1264 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+91.7008 135.1264 out BattleReplay.g_replayCtrl fps=123 isLaggingNow=False ping=45
+91.7008 135.1264 mod update extended=True fps=179.5414 frames=36 lag=False low=3.6533 n=35 ping=45 replay=True replayFps=123
+91.7009 135.1264 out BigWorld.callback delay=0 id=1275068435 name=graphs
+91.7009 135.1264 out BigWorld.callback delay=0.2 id=1291845684 name=update
+91.7064 135.1314 in BigWorld.callback id=1275068435 name=graphs
+91.7064 135.1314 mod graphs fps=7 lag=8 ping=8
+91.9059 135.3304 in BigWorld.callback id=1291845684 name=update
+91.9059 135.3304 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+91.9059 135.3304 out BattleReplay.g_replayCtrl fps=132 isLaggingNow=False ping=42
+91.9059 135.3304 mod update extended=True fps=179.6469 frames=37 lag=False low=3.6533 n=36 ping=42 replay=True replayFps=132
+91.9060 135.3304 out BigWorld.callback delay=0.2 id=3825205296 name=update
+92.0339 135.4524 in GameEvent.SHOW_EXTENDED_INFO isDown=False
+92.0340 135.4524 mod mode extended=False
+92.0340 135.4524 mod view.extended attached=True extended=False
+92.1060 135.5314 in BigWorld.callback id=3825205296 name=update
+92.1060 135.5314 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+92.1060 135.5314 out BattleReplay.g_replayCtrl fps=132 isLaggingNow=False ping=40
+92.1060 135.5314 mod update extended=False fps=180.0586 frames=36 lag=False low=3.6533 n=37 ping=40 replay=True replayFps=132
+92.1061 135.5314 out BigWorld.callback delay=0.2 id=1979711500 name=update
+92.3112 135.7364 in BigWorld.callback id=1979711500 name=update
+92.3112 135.7364 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+92.3112 135.7364 out BattleReplay.g_replayCtrl fps=134 isLaggingNow=False ping=36
+92.3112 135.7364 mod update extended=False fps=180.9638 frames=37 lag=False low=3.6533 n=38 ping=36 replay=True replayFps=134
+92.3113 135.7364 out BigWorld.callback delay=0.2 id=201326606 name=update
+92.5114 135.9364 in BigWorld.callback id=201326606 name=update
+92.5115 135.9364 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+92.5115 135.9364 out BattleReplay.g_replayCtrl fps=134 isLaggingNow=False ping=47
+92.5115 135.9364 mod update extended=False fps=180.0567 frames=36 lag=False low=3.6533 n=39 ping=47 replay=True replayFps=134
+92.5116 135.9364 out BigWorld.callback delay=0.2 id=2650800167 name=update
+92.7167 136.1414 in BigWorld.callback id=2650800167 name=update
+92.7168 136.1414 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+92.7168 136.1414 out BattleReplay.g_replayCtrl fps=134 isLaggingNow=False ping=48
+92.7168 136.1414 mod update extended=False fps=180.3111 frames=37 lag=False low=3.6533 n=40 ping=48 replay=True replayFps=134
+92.7169 136.1414 out BigWorld.callback delay=0.2 id=822083599 name=update
+92.9220 136.3474 in BigWorld.callback id=822083599 name=update
+92.9220 136.3474 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+92.9220 136.3474 out BattleReplay.g_replayCtrl fps=135 isLaggingNow=False ping=45
+92.9221 136.3474 mod update extended=False fps=180.0916 frames=37 lag=False low=3.6533 n=41 ping=45 replay=True replayFps=135
+92.9222 136.3474 out BigWorld.callback delay=0.2 id=3388997668 name=update
+93.1265 136.5524 in BigWorld.callback id=3388997668 name=update
+93.1266 136.5524 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+93.1266 136.5524 out BattleReplay.g_replayCtrl fps=135 isLaggingNow=False ping=38
+93.1266 136.5524 mod update extended=False fps=179.274 frames=36 lag=False low=3.6533 n=42 ping=38 replay=True replayFps=135
+93.1267 136.5524 out BigWorld.callback delay=0.2 id=1543503899 name=update
+93.3276 136.7534 in BigWorld.callback id=1543503899 name=update
+93.3277 136.7534 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+93.3277 136.7534 out BattleReplay.g_replayCtrl fps=134 isLaggingNow=False ping=42
+93.3277 136.7534 mod update extended=False fps=180.0597 frames=37 lag=False low=3.6533 n=43 ping=42 replay=True replayFps=134
+93.3278 136.7534 out BigWorld.callback delay=0.2 id=4093640748 name=update
+93.5327 136.9584 in BigWorld.callback id=4093640748 name=update
+93.5328 136.9584 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+93.5328 136.9584 out BattleReplay.g_replayCtrl fps=134 isLaggingNow=False ping=45
+93.5328 136.9584 mod update extended=False fps=179.1067 frames=36 lag=False low=3.6533 n=44 ping=45 replay=True replayFps=134
+93.5330 136.9584 out BigWorld.callback delay=0.2 id=2348810252 name=update
+93.7389 137.1634 in BigWorld.callback id=2348810252 name=update
+93.7390 137.1634 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+93.7390 137.1634 out BattleReplay.g_replayCtrl fps=134 isLaggingNow=False ping=43
+93.7390 137.1634 mod update extended=False fps=179.9933 frames=38 lag=False low=3.6533 n=45 ping=43 replay=True replayFps=134
+93.7391 137.1634 out BigWorld.callback delay=0.2 id=620757040 name=update
+93.9421 137.3674 in BigWorld.callback id=620757040 name=update
+93.9422 137.3674 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+93.9422 137.3674 out BattleReplay.g_replayCtrl fps=130 isLaggingNow=False ping=39
+93.9422 137.3674 mod update extended=False fps=179.7039 frames=36 lag=False low=3.6533 n=46 ping=39 replay=True replayFps=130
+93.9423 137.3674 out BigWorld.callback delay=0.2 id=4211081244 name=update
+94.1436 137.5684 in BigWorld.callback id=4211081244 name=update
+94.1436 137.5684 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+94.1437 137.5684 out BattleReplay.g_replayCtrl fps=130 isLaggingNow=False ping=41
+94.1437 137.5684 mod update extended=False fps=179.9398 frames=36 lag=False low=96.4325 n=351 ping=41 replay=True replayFps=130
+94.1437 137.5684 out BigWorld.callback delay=0.2 id=2332033027 name=update
+94.3474 137.7724 in BigWorld.callback id=2332033027 name=update
+94.3474 137.7724 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+94.3474 137.7724 out BattleReplay.g_replayCtrl fps=137 isLaggingNow=False ping=33
+94.3474 137.7724 mod update extended=False fps=180.0889 frames=37 lag=False low=96.4325 n=352 ping=33 replay=True replayFps=137
+94.3476 137.7724 out BigWorld.callback delay=0.2 id=520093740 name=update
+94.5503 137.9754 in BigWorld.callback id=520093740 name=update
+94.5504 137.9754 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+94.5504 137.9754 out BattleReplay.g_replayCtrl fps=137 isLaggingNow=False ping=36
+94.5504 137.9754 mod update extended=False fps=179.5444 frames=36 lag=False low=96.4325 n=353 ping=36 replay=True replayFps=137
+94.5505 137.9754 out BigWorld.callback delay=0.2 id=2952790023 name=update
+94.7528 138.1774 in BigWorld.callback id=2952790023 name=update
+94.7528 138.1774 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+94.7528 138.1774 out BattleReplay.g_replayCtrl fps=130 isLaggingNow=False ping=37
+94.7529 138.1774 mod update extended=False fps=180.0994 frames=37 lag=False low=96.4325 n=354 ping=37 replay=True replayFps=130
+94.7530 138.1774 out BigWorld.callback delay=0.2 id=1140850730 name=update
+94.9541 138.3794 in BigWorld.callback id=1140850730 name=update
+94.9541 138.3794 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+94.9541 138.3794 out BattleReplay.g_replayCtrl fps=130 isLaggingNow=False ping=33
+94.9541 138.3794 mod update extended=False fps=179.7933 frames=36 lag=False low=95.7194 n=355 ping=33 replay=True replayFps=130
+94.9542 138.3794 out BigWorld.callback delay=0.2 id=3590324228 name=update
+95.1575 138.5874 in BigWorld.callback id=3590324228 name=update
+95.1575 138.5874 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+95.1576 138.5874 out BattleReplay.g_replayCtrl fps=130 isLaggingNow=False ping=40
+95.1576 138.5874 mod update extended=False fps=179.1838 frames=36 lag=False low=96.4325 n=356 ping=40 replay=True replayFps=130
+95.1577 138.5874 out BigWorld.callback delay=0.2 id=1694498857 name=update
+95.2597 138.7894 in BigWorld.callback id=1694498857 name=update
+95.2598 138.7894 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+95.2598 138.7894 out BattleReplay.g_replayCtrl fps=128 isLaggingNow=False ping=47
+95.2598 138.7894 mod update extended=False fps=178.7881 frames=18 lag=False low=96.4325 n=357 ping=47 replay=True replayFps=128
+95.2599 138.7894 out BigWorld.callback delay=0.2 id=3204448279 name=update
+95.3394 138.9894 in BigWorld.callback id=3204448279 name=update
+95.3394 138.9894 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+95.3394 138.9894 out BattleReplay.g_replayCtrl fps=128 isLaggingNow=False ping=46
+95.3394 138.9894 mod update extended=False fps=177.6552 frames=13 lag=False low=96.4325 n=358 ping=46 replay=True replayFps=128
+95.3395 138.9894 out BigWorld.callback delay=0.2 id=184549378 name=update
+95.3940 139.2134 in BigWorld.callback id=184549378 name=update
+95.3940 139.2134 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+95.3940 139.2134 out BattleReplay.g_replayCtrl fps=135 isLaggingNow=False ping=40
+95.3941 139.2134 mod update extended=False fps=176.6218 frames=9 lag=False low=96.4325 n=359 ping=40 replay=True replayFps=135
+95.3942 139.2134 out BigWorld.callback delay=0.2 id=1157627938 name=update
+95.4471 139.4254 in BigWorld.callback id=1157627938 name=update
+95.4472 139.4254 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+95.4472 139.4254 out BattleReplay.g_replayCtrl fps=135 isLaggingNow=False ping=38
+95.4472 139.4254 mod update extended=False fps=176.084 frames=9 lag=False low=96.4325 n=360 ping=38 replay=True replayFps=135
+95.4473 139.4254 out BigWorld.callback delay=0.2 id=2214592560 name=update
+95.4997 139.6334 in BigWorld.callback id=2214592560 name=update
+95.4997 139.6334 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+95.4997 139.6334 out BattleReplay.g_replayCtrl fps=130 isLaggingNow=False ping=44
+95.4998 139.6334 mod update extended=False fps=173.6722 frames=7 lag=False low=96.4325 n=361 ping=44 replay=True replayFps=130
+95.4999 139.6334 out BigWorld.callback delay=0.2 id=3170893847 name=update
+95.5598 139.8534 in BigWorld.callback id=3170893847 name=update
+95.5598 139.8534 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+95.5599 139.8534 out BattleReplay.g_replayCtrl fps=130 isLaggingNow=False ping=42
+95.5599 139.8534 mod update extended=False fps=172.198 frames=9 lag=False low=95.7194 n=362 ping=42 replay=True replayFps=130
+95.5600 139.8534 out BigWorld.callback delay=0.2 id=4093640717 name=update
+95.6122 140.0694 in BigWorld.callback id=4093640717 name=update
+95.6123 140.0694 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+95.6123 140.0694 out BattleReplay.g_replayCtrl fps=130 isLaggingNow=False ping=38
+95.6123 140.0694 mod update extended=False fps=167.354 frames=5 lag=False low=94.2489 n=363 ping=38 replay=True replayFps=130
+95.6124 140.0694 out BigWorld.callback delay=0.2 id=671088680 name=update
+95.6598 140.2734 in BigWorld.callback id=671088680 name=update
+95.6598 140.2734 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+95.6598 140.2734 out BattleReplay.g_replayCtrl fps=127 isLaggingNow=False ping=41
+95.6598 140.2734 mod update extended=False fps=165.7888 frames=7 lag=False low=94.2489 n=364 ping=41 replay=True replayFps=127
+95.6600 140.2734 out BigWorld.callback delay=0.2 id=1644167228 name=update
+95.7113 140.4734 in BigWorld.callback id=1644167228 name=update
+95.7114 140.4734 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+95.7114 140.4734 out BattleReplay.g_replayCtrl fps=127 isLaggingNow=False ping=40
+95.7114 140.4734 mod update extended=False fps=163.7301 frames=7 lag=False low=94.2489 n=365 ping=40 replay=True replayFps=127
+95.7115 140.4734 out BigWorld.callback delay=0.2 id=2617245733 name=update
+95.7655 140.6974 in BigWorld.callback id=2617245733 name=update
+95.7656 140.6974 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+95.7656 140.6974 out BattleReplay.g_replayCtrl fps=114 isLaggingNow=False ping=38
+95.7656 140.6974 mod update extended=False fps=161.7901 frames=8 lag=False low=94.5698 n=366 ping=38 replay=True replayFps=114
+95.7657 140.6974 out BigWorld.callback delay=0.2 id=3556769809 name=update
+95.8208 140.9174 in BigWorld.callback id=3556769809 name=update
+95.8208 140.9174 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+95.8209 140.9174 out BattleReplay.g_replayCtrl fps=114 isLaggingNow=False ping=40
+95.8209 140.9174 mod update extended=False fps=159.7994 frames=8 lag=False low=94.5698 n=367 ping=40 replay=True replayFps=114
+95.8210 140.9174 out BigWorld.callback delay=0.2 id=234881085 name=update
+95.8734 141.1294 in BigWorld.callback id=234881085 name=update
+95.8735 141.1294 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+95.8735 141.1294 out BattleReplay.g_replayCtrl fps=118 isLaggingNow=False ping=42
+95.8735 141.1294 mod update extended=False fps=158.379 frames=8 lag=False low=94.5698 n=368 ping=42 replay=True replayFps=118
+95.8736 141.1294 out BigWorld.callback delay=0.2 id=1224736798 name=update
+95.9235 141.3294 in BigWorld.callback id=1224736798 name=update
+95.9236 141.3294 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+95.9236 141.3294 out BattleReplay.g_replayCtrl fps=118 isLaggingNow=False ping=42
+95.9236 141.3294 mod update extended=False fps=155.3722 frames=6 lag=False low=94.5698 n=369 ping=42 replay=True replayFps=118
+95.9237 141.3294 out BigWorld.callback delay=0.2 id=2097152042 name=update
+95.9742 141.5334 in BigWorld.callback id=2097152042 name=update
+95.9742 141.5334 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+95.9742 141.5334 out BattleReplay.g_replayCtrl fps=118 isLaggingNow=False ping=40
+95.9742 141.5334 mod update extended=False fps=154.3405 frames=8 lag=False low=94.2489 n=370 ping=40 replay=True replayFps=118
+95.9744 141.5334 out BigWorld.callback delay=0.2 id=3087007784 name=update
+96.0273 141.7454 in BigWorld.callback id=3087007784 name=update
+96.0273 141.7454 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+96.0273 141.7454 out BattleReplay.g_replayCtrl fps=115 isLaggingNow=False ping=34
+96.0274 141.7454 mod update extended=False fps=153.6822 frames=9 lag=False low=94.2489 n=371 ping=34 replay=True replayFps=115
+96.0275 141.7454 out BigWorld.callback delay=0.2 id=3959423021 name=update
+96.0813 141.9614 in BigWorld.callback id=3959423021 name=update
+96.0814 141.9614 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+96.0814 141.9614 out BattleReplay.g_replayCtrl fps=115 isLaggingNow=False ping=32
+96.0814 141.9614 mod update extended=False fps=153.3034 frames=9 lag=False low=94.2489 n=372 ping=32 replay=True replayFps=115
+96.0815 141.9614 out BigWorld.callback delay=0.2 id=687865861 name=update
+96.1354 142.1774 in BigWorld.callback id=687865861 name=update
+96.1354 142.1774 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+96.1355 142.1774 out BattleReplay.g_replayCtrl fps=119 isLaggingNow=False ping=32
+96.1355 142.1774 mod update extended=False fps=152.2669 frames=9 lag=False low=94.2489 n=373 ping=32 replay=True replayFps=119
+96.1356 142.1774 out BigWorld.callback delay=0.2 id=1728053300 name=update
+96.1864 142.3774 in BigWorld.callback id=1728053300 name=update
+96.1864 142.3774 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+96.1864 142.3774 out BattleReplay.g_replayCtrl fps=119 isLaggingNow=False ping=35
+96.1865 142.3774 mod update extended=False fps=152.6029 frames=9 lag=False low=94.2489 n=374 ping=35 replay=True replayFps=119
+96.1866 142.3774 out BigWorld.callback delay=0.2 id=2751463475 name=update
+96.2382 142.5854 in BigWorld.callback id=2751463475 name=update
+96.2383 142.5854 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+96.2383 142.5854 out BattleReplay.g_replayCtrl fps=119 isLaggingNow=False ping=35
+96.2383 142.5854 mod update extended=False fps=150.9528 frames=7 lag=False low=93.6163 n=375 ping=35 replay=True replayFps=119
+96.2384 142.5854 out BigWorld.callback delay=0.2 id=3674210363 name=update
+96.3038 142.7874 in BigWorld.callback id=3674210363 name=update
+96.3038 142.7874 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+96.3038 142.7874 out BattleReplay.g_replayCtrl fps=118 isLaggingNow=False ping=37
+96.3039 142.7874 mod update extended=False fps=149.0364 frames=10 lag=False low=93.6163 n=376 ping=37 replay=True replayFps=118
+96.3040 142.7874 out BigWorld.callback delay=0.2 id=452984870 name=update
+96.4088 142.9974 in BigWorld.callback id=452984870 name=update
+96.4088 142.9974 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+96.4088 142.9974 out BattleReplay.g_replayCtrl fps=118 isLaggingNow=False ping=38
+96.4089 142.9974 mod update extended=False fps=150.7389 frames=18 lag=False low=93.6163 n=377 ping=38 replay=True replayFps=118
+96.4090 142.9974 out BigWorld.callback delay=0.2 id=1996488741 name=update
+96.5131 143.2054 in BigWorld.callback id=1996488741 name=update
+96.5131 143.2054 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+96.5131 143.2054 out BattleReplay.g_replayCtrl fps=128 isLaggingNow=False ping=35
+96.5131 143.2054 mod update extended=False fps=152.9531 frames=18 lag=False low=93.6163 n=378 ping=35 replay=True replayFps=128
+96.5133 143.2054 out BigWorld.callback delay=0.2 id=3472883767 name=update
+96.7146 143.4114 in BigWorld.callback id=3472883767 name=update
+96.7147 143.4114 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+96.7147 143.4114 out BattleReplay.g_replayCtrl fps=128 isLaggingNow=False ping=32
+96.7147 143.4114 mod update extended=False fps=164.237 frames=38 lag=False low=93.6163 n=379 ping=32 replay=True replayFps=128
+96.7148 143.4114 out BigWorld.callback delay=0.2 id=1627390003 name=update
+97.1249 143.6124 in BigWorld.callback id=1627390003 name=update
+97.1250 143.6124 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+97.1250 143.6124 out BattleReplay.g_replayCtrl fps=128 isLaggingNow=False ping=39
+97.1250 143.6124 mod update extended=False fps=175.4112 frames=74 lag=False low=93.6163 n=380 ping=39 replay=True replayFps=128
+97.1251 143.6124 out BigWorld.callback delay=0.2 id=1610612792 name=update
+97.8084 143.8129 in BigWorld.callback id=1610612792 name=update
+97.8084 143.8129 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+97.8084 143.8129 out BattleReplay.g_replayCtrl fps=132 isLaggingNow=False ping=37
+97.8085 143.8129 mod update extended=False fps=179.9991 frames=123 lag=False low=93.6163 n=381 ping=37 replay=True replayFps=132
+97.8086 143.8129 out BigWorld.callback delay=0.2 id=4076863495 name=update
+98.0856 144.0159 in BigWorld.callback id=4076863495 name=update
+98.0857 144.0159 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+98.0857 144.0159 out BattleReplay.g_replayCtrl fps=132 isLaggingNow=False ping=35
+98.0857 144.0159 mod update extended=False fps=180.0534 frames=50 lag=False low=94.2489 n=382 ping=35 replay=True replayFps=132
+98.0858 144.0159 out BigWorld.callback delay=0.2 id=2835349522 name=update
+98.2911 144.2209 in BigWorld.callback id=2835349522 name=update
+98.2911 144.2209 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+98.2911 144.2209 out BattleReplay.g_replayCtrl fps=135 isLaggingNow=False ping=44
+98.2912 144.2209 mod update extended=False fps=180.0212 frames=37 lag=False low=94.2489 n=383 ping=44 replay=True replayFps=135
+98.2913 144.2209 out BigWorld.callback delay=0.2 id=922746888 name=update
+98.4976 144.4259 in BigWorld.callback id=922746888 name=update
+98.4977 144.4259 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+98.4977 144.4259 out BattleReplay.g_replayCtrl fps=135 isLaggingNow=False ping=41
+98.4977 144.4259 mod update extended=False fps=180.0484 frames=37 lag=False low=94.2489 n=384 ping=41 replay=True replayFps=135
+98.4978 144.4259 out BigWorld.callback delay=0.2 id=3355443215 name=update
+98.6965 144.6259 in BigWorld.callback id=3355443215 name=update
+98.6965 144.6259 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+98.6965 144.6259 out BattleReplay.g_replayCtrl fps=135 isLaggingNow=False ping=34
+98.6966 144.6259 mod update extended=False fps=180.1592 frames=36 lag=False low=94.2489 n=385 ping=34 replay=True replayFps=135
+98.6967 144.6259 out BigWorld.callback delay=0.2 id=1258291204 name=update
+98.9021 144.8319 in BigWorld.callback id=1258291204 name=update
+98.9022 144.8319 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+98.9022 144.8319 out BattleReplay.g_replayCtrl fps=139 isLaggingNow=False ping=30
+98.9022 144.8319 mod update extended=False fps=180.0738 frames=37 lag=False low=94.5698 n=386 ping=30 replay=True replayFps=139
+98.9024 144.8319 out BigWorld.callback delay=0.2 id=3724541982 name=update
+99.0632 145.0379 in BigWorld.callback id=3724541982 name=update
+99.0632 145.0379 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+99.0632 145.0379 out BattleReplay.g_replayCtrl fps=139 isLaggingNow=False ping=36
+99.0633 145.0379 mod update extended=False fps=180.0038 frames=29 lag=False low=94.2489 n=387 ping=36 replay=True replayFps=139
+99.0634 145.0379 out BigWorld.callback delay=0.2 id=1442840635 name=update
+99.1689 145.2499 in BigWorld.callback id=1442840635 name=update
+99.1690 145.2499 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+99.1690 145.2499 out BattleReplay.g_replayCtrl fps=138 isLaggingNow=False ping=31
+99.1690 145.2499 mod update extended=False fps=180.0107 frames=19 lag=False low=94.2489 n=388 ping=31 replay=True replayFps=138
+99.1691 145.2499 out BigWorld.callback delay=0.2 id=2952790073 name=update
+99.2739 145.4579 in BigWorld.callback id=2952790073 name=update
+99.2740 145.4579 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+99.2740 145.4579 out BattleReplay.g_replayCtrl fps=138 isLaggingNow=False ping=31
+99.2740 145.4579 mod update extended=False fps=180.0731 frames=19 lag=False low=94.2489 n=389 ping=31 replay=True replayFps=138
+99.2741 145.4579 out BigWorld.callback delay=0.2 id=184549418 name=update
+99.3741 145.6599 in BigWorld.callback id=184549418 name=update
+99.3742 145.6599 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+99.3742 145.6599 out BattleReplay.g_replayCtrl fps=141 isLaggingNow=False ping=41
+99.3742 145.6599 mod update extended=False fps=180.0613 frames=18 lag=False low=94.2489 n=390 ping=41 replay=True replayFps=141
+99.3743 145.6599 out BigWorld.callback delay=0.2 id=1627389993 name=update
+99.4653 145.8799 in BigWorld.callback id=1627389993 name=update
+99.4653 145.8799 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+99.4653 145.8799 out BattleReplay.g_replayCtrl fps=141 isLaggingNow=False ping=46
+99.4653 145.8799 mod update extended=False fps=179.607 frames=16 lag=False low=94.2489 n=391 ping=46 replay=True replayFps=141
+99.4655 145.8799 out BigWorld.callback delay=0.2 id=3053453373 name=update
+99.5183 146.0919 in BigWorld.callback id=3053453373 name=update
+99.5184 146.0919 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+99.5184 146.0919 out BattleReplay.g_replayCtrl fps=144 isLaggingNow=False ping=40
+99.5184 146.0919 mod update extended=False fps=180.0838 frames=10 lag=False low=94.2489 n=392 ping=40 replay=True replayFps=144
+99.5185 146.0919 out BigWorld.callback delay=0.2 id=4227858484 name=update
+99.5689 146.2919 in BigWorld.callback id=4227858484 name=update
+99.5689 146.2919 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+99.5690 146.2919 out BattleReplay.g_replayCtrl fps=144 isLaggingNow=False ping=40
+99.5690 146.2919 mod update extended=False fps=179.981 frames=9 lag=False low=94.2489 n=393 ping=40 replay=True replayFps=144
+99.5690 146.2919 out BigWorld.callback delay=0.2 id=1023410232 name=update
+99.6237 146.5119 in BigWorld.callback id=1023410232 name=update
+99.6237 146.5119 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+99.6237 146.5119 out BattleReplay.g_replayCtrl fps=144 isLaggingNow=False ping=43
+99.6238 146.5119 mod update extended=False fps=180.1271 frames=10 lag=False low=94.2489 n=394 ping=43 replay=True replayFps=144
+99.6239 146.5119 out BigWorld.callback delay=0.2 id=2197815347 name=update
+99.6744 146.7159 in BigWorld.callback id=2197815347 name=update
+99.6744 146.7159 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+99.6744 146.7159 out BattleReplay.g_replayCtrl fps=144 isLaggingNow=False ping=44
+99.6745 146.7159 mod update extended=False fps=180.0821 frames=9 lag=False low=94.2489 n=395 ping=44 replay=True replayFps=144
+99.6746 146.7159 out BigWorld.callback delay=0.2 id=3372220453 name=update
+99.7295 146.9359 in BigWorld.callback id=3372220453 name=update
+99.7296 146.9359 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+99.7296 146.9359 out BattleReplay.g_replayCtrl fps=138 isLaggingNow=False ping=42
+99.7296 146.9359 mod update extended=False fps=180.7061 frames=10 lag=False low=94.2489 n=396 ping=42 replay=True replayFps=138
+99.7297 146.9359 out BigWorld.callback delay=0.2 id=50331702 name=update
+99.7796 147.1399 in BigWorld.callback id=50331702 name=update
+99.7797 147.1399 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+99.7797 147.1399 out BattleReplay.g_replayCtrl fps=138 isLaggingNow=False ping=35
+99.7797 147.1399 mod update extended=False fps=180.0554 frames=9 lag=False low=94.2489 n=397 ping=35 replay=True replayFps=138
+99.7798 147.1399 out BigWorld.callback delay=0.2 id=1174405179 name=update
+99.8351 147.3599 in BigWorld.callback id=1174405179 name=update
+99.8351 147.3599 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+99.8351 147.3599 out BattleReplay.g_replayCtrl fps=138 isLaggingNow=False ping=33
+99.8351 147.3599 mod update extended=False fps=180.0306 frames=10 lag=False low=94.2489 n=398 ping=33 replay=True replayFps=138
+99.8352 147.3599 out BigWorld.callback delay=0.2 id=2298478624 name=update
+99.8906 147.5839 in BigWorld.callback id=2298478624 name=update
+99.8907 147.5839 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+99.8907 147.5839 out BattleReplay.g_replayCtrl fps=138 isLaggingNow=False ping=29
+99.8907 147.5839 mod update extended=False fps=180.0417 frames=10 lag=False low=94.5698 n=399 ping=29 replay=True replayFps=138
+99.8908 147.5839 out BigWorld.callback delay=0.2 id=3506438154 name=update
+99.9412 147.7839 in BigWorld.callback id=3506438154 name=update
+99.9412 147.7839 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+99.9412 147.7839 out BattleReplay.g_replayCtrl fps=135 isLaggingNow=False ping=38
+99.9413 147.7839 mod update extended=False fps=179.9907 frames=9 lag=False low=94.5698 n=400 ping=38 replay=True replayFps=135
+99.9414 147.7839 out BigWorld.callback delay=0.2 id=318767137 name=update
+100.0126 147.9939 in BigWorld.callback id=318767137 name=update
+100.0126 147.9939 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+100.0126 147.9939 out BattleReplay.g_replayCtrl fps=135 isLaggingNow=False ping=36
+100.0127 147.9939 mod update extended=False fps=180.0585 frames=13 lag=False low=94.5698 n=401 ping=36 replay=True replayFps=135
+100.0128 147.9939 out BigWorld.callback delay=0.2 id=1627389960 name=update
+100.1180 148.2039 in BigWorld.callback id=1627389960 name=update
+100.1181 148.2039 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+100.1181 148.2039 out BattleReplay.g_replayCtrl fps=139 isLaggingNow=False ping=40
+100.1181 148.2039 mod update extended=False fps=180.0984 frames=19 lag=False low=94.5698 n=402 ping=40 replay=True replayFps=139
+100.1182 148.2039 out BigWorld.callback delay=0.2 id=3271557181 name=update
+100.2235 148.4139 in BigWorld.callback id=3271557181 name=update
+100.2235 148.4139 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+100.2235 148.4139 out BattleReplay.g_replayCtrl fps=139 isLaggingNow=False ping=39
+100.2236 148.4139 mod update extended=False fps=180.1407 frames=19 lag=False low=94.5698 n=403 ping=39 replay=True replayFps=139
+100.2237 148.4139 out BigWorld.callback delay=0.2 id=637534267 name=update
+100.3237 148.6139 in BigWorld.callback id=637534267 name=update
+100.3237 148.6139 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+100.3237 148.6139 out BattleReplay.g_replayCtrl fps=139 isLaggingNow=False ping=36
+100.3237 148.6139 mod update extended=False fps=180.0989 frames=18 lag=False low=94.5698 n=404 ping=36 replay=True replayFps=139
+100.3238 148.6139 out BigWorld.callback delay=0.2 id=2248146978 name=update
+100.4235 148.8139 in BigWorld.callback id=2248146978 name=update
+100.4236 148.8139 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+100.4236 148.8139 out BattleReplay.g_replayCtrl fps=140 isLaggingNow=False ping=44
+100.4236 148.8139 mod update extended=False fps=180.0773 frames=18 lag=False low=94.5698 n=405 ping=44 replay=True replayFps=140
+100.4238 148.8139 out BigWorld.callback delay=0.2 id=3825205249 name=update
+100.5238 149.0159 in BigWorld.callback id=3825205249 name=update
+100.5238 149.0159 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+100.5238 149.0159 out BattleReplay.g_replayCtrl fps=140 isLaggingNow=False ping=43
+100.5238 149.0159 mod update extended=False fps=180.0484 frames=18 lag=False low=94.5698 n=406 ping=43 replay=True replayFps=140
+100.5239 149.0159 out BigWorld.callback delay=0.2 id=1157627912 name=update
+100.6244 149.2159 in BigWorld.callback id=1157627912 name=update
+100.6244 149.2159 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+100.6244 149.2159 out BattleReplay.g_replayCtrl fps=140 isLaggingNow=False ping=43
+100.6245 149.2159 mod update extended=False fps=178.9017 frames=17 lag=False low=95.0832 n=407 ping=43 replay=True replayFps=140
+100.6246 149.2159 out BigWorld.callback delay=0.2 id=2734686245 name=update
+100.7288 149.4259 in BigWorld.callback id=2734686245 name=update
+100.7289 149.4259 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+100.7289 149.4259 out BattleReplay.g_replayCtrl fps=135 isLaggingNow=False ping=42
+100.7290 149.4259 mod update extended=False fps=180.0826 frames=20 lag=False low=95.0832 n=408 ping=42 replay=True replayFps=135
+100.7291 149.4259 out BigWorld.callback delay=0.2 id=150994948 name=update
+100.8287 149.6259 in BigWorld.callback id=150994948 name=update
+100.8288 149.6259 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+100.8288 149.6259 out BattleReplay.g_replayCtrl fps=135 isLaggingNow=False ping=42
+100.8288 149.6259 mod update extended=False fps=180.142 frames=18 lag=False low=95.0832 n=409 ping=42 replay=True replayFps=135
+100.8289 149.6259 out BigWorld.callback delay=0.2 id=1744830519 name=update
+100.9302 149.8279 in BigWorld.callback id=1744830519 name=update
+100.9302 149.8279 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+100.9303 149.8279 out BattleReplay.g_replayCtrl fps=137 isLaggingNow=False ping=38
+100.9303 149.8279 mod update extended=False fps=175.8644 frames=14 lag=False low=94.5698 n=410 ping=38 replay=True replayFps=137
+100.9305 149.8279 out BigWorld.callback delay=0.2 id=3204448297 name=update
+101.0309 150.0299 in BigWorld.callback id=3204448297 name=update
+101.0309 150.0299 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+101.0309 150.0299 out BattleReplay.g_replayCtrl fps=137 isLaggingNow=False ping=43
+101.0310 150.0299 mod update extended=False fps=170.7205 frames=13 lag=False low=96.3797 n=411 ping=43 replay=True replayFps=137
+101.0311 150.0299 out BigWorld.callback delay=0.2 id=352321580 name=update
+101.1896 150.2299 in BigWorld.callback id=352321580 name=update
+101.1896 150.2299 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+101.1896 150.2299 out BattleReplay.g_replayCtrl fps=130 isLaggingNow=False ping=47
+101.1896 150.2299 mod update extended=False fps=169.1535 frames=27 lag=False low=96.3797 n=412 ping=47 replay=True replayFps=130
+101.1898 150.2299 out BigWorld.callback delay=0.2 id=2415919129 name=update
+101.3904 150.4309 in BigWorld.callback id=2415919129 name=update
+101.3905 150.4309 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+101.3905 150.4309 out BattleReplay.g_replayCtrl fps=130 isLaggingNow=False ping=41
+101.3905 150.4309 mod update extended=False fps=165.078 frames=32 lag=False low=96.3797 n=413 ping=41 replay=True replayFps=130
+101.3906 150.4309 out BigWorld.callback delay=0.2 id=536870917 name=update
+101.5907 150.6319 in BigWorld.callback id=536870917 name=update
+101.5907 150.6319 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+101.5907 150.6319 out BattleReplay.g_replayCtrl fps=130 isLaggingNow=False ping=37
+101.5907 150.6319 mod update extended=False fps=163.0785 frames=34 lag=False low=96.3797 n=414 ping=37 replay=True replayFps=130
+101.5909 150.6319 out BigWorld.callback delay=0.2 id=3019898895 name=update
+101.7930 150.8329 in BigWorld.callback id=3019898895 name=update
+101.7930 150.8329 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+101.7931 150.8329 out BattleReplay.g_replayCtrl fps=131 isLaggingNow=False ping=44
+101.7931 150.8329 mod update extended=False fps=163.6485 frames=37 lag=False low=96.3797 n=415 ping=44 replay=True replayFps=131
+101.7932 150.8329 out BigWorld.callback delay=0.2 id=1275068460 name=update
+101.9976 151.0379 in BigWorld.callback id=1275068460 name=update
+101.9976 151.0379 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+101.9976 151.0379 out BattleReplay.g_replayCtrl fps=131 isLaggingNow=False ping=46
+101.9976 151.0379 mod update extended=False fps=172.8665 frames=38 lag=False low=96.3797 n=416 ping=46 replay=True replayFps=131
+101.9978 151.0379 out BigWorld.callback delay=0.2 id=3825205281 name=update
+102.2007 151.2419 in BigWorld.callback id=3825205281 name=update
+102.2008 151.2419 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+102.2008 151.2419 out BattleReplay.g_replayCtrl fps=138 isLaggingNow=False ping=45
+102.2008 151.2419 mod update extended=False fps=172.2086 frames=33 lag=False low=96.3797 n=417 ping=45 replay=True replayFps=138
+102.2009 151.2419 out BigWorld.callback delay=0.2 id=2030043184 name=update
+102.4071 151.4479 in BigWorld.callback id=2030043184 name=update
+102.4071 151.4479 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+102.4072 151.4479 out BattleReplay.g_replayCtrl fps=138 isLaggingNow=False ping=41
+102.4072 151.4479 mod update extended=False fps=176.3671 frames=37 lag=False low=96.3797 n=418 ping=41 replay=True replayFps=138
+102.4073 151.4479 out BigWorld.callback delay=0.2 id=436207617 name=update
+102.6123 151.6529 in BigWorld.callback id=436207617 name=update
+102.6123 151.6529 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+102.6123 151.6529 out BattleReplay.g_replayCtrl fps=138 isLaggingNow=False ping=46
+102.6123 151.6529 mod update extended=False fps=175.1841 frames=34 lag=False low=96.3797 n=419 ping=46 replay=True replayFps=138
+102.6124 151.6529 out BigWorld.callback delay=0.2 id=2969567286 name=update
+102.8140 151.8549 in BigWorld.callback id=2969567286 name=update
+102.8141 151.8549 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+102.8141 151.8549 out BattleReplay.g_replayCtrl fps=119 isLaggingNow=False ping=44
+102.8141 151.8549 mod update extended=False fps=172.1184 frames=34 lag=False low=96.3797 n=420 ping=44 replay=True replayFps=119
+102.8142 151.8549 out BigWorld.callback delay=0.2 id=1023410194 name=update
+103.0165 152.0559 in BigWorld.callback id=1023410194 name=update
+103.0166 152.0559 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+103.0166 152.0559 out BattleReplay.g_replayCtrl fps=111 isLaggingNow=False ping=36
+103.0166 152.0559 mod update extended=False fps=162.6833 frames=31 lag=False low=95.4873 n=426 ping=36 replay=True replayFps=111
+103.0167 152.0559 out BigWorld.callback delay=0.2 id=3456106513 name=update
+103.2180 152.2579 in BigWorld.callback id=3456106513 name=update
+103.2180 152.2579 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+103.2180 152.2579 out BattleReplay.g_replayCtrl fps=108 isLaggingNow=False ping=41
+103.2180 152.2579 mod update extended=False fps=165.2501 frames=36 lag=False low=95.4873 n=427 ping=41 replay=True replayFps=108
+103.2182 152.2579 out BigWorld.callback delay=0.2 id=1778384935 name=update
+103.4219 152.4629 in BigWorld.callback id=1778384935 name=update
+103.4220 152.4629 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+103.4220 152.4629 out BattleReplay.g_replayCtrl fps=108 isLaggingNow=False ping=41
+103.4220 152.4629 mod update extended=False fps=166.6923 frames=35 lag=False low=95.4873 n=428 ping=41 replay=True replayFps=108
+103.4221 152.4629 out BigWorld.callback delay=0.2 id=67108895 name=update
+103.6231 152.6639 in BigWorld.callback id=67108895 name=update
+103.6231 152.6639 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+103.6231 152.6639 out BattleReplay.g_replayCtrl fps=127 isLaggingNow=False ping=39
+103.6232 152.6639 mod update extended=False fps=170.6248 frames=37 lag=False low=95.4873 n=429 ping=39 replay=True replayFps=127
+103.6233 152.6639 out BigWorld.callback delay=0.2 id=2734686242 name=update
+103.8245 152.8639 in BigWorld.callback id=2734686242 name=update
+103.8246 152.8639 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+103.8246 152.8639 out BattleReplay.g_replayCtrl fps=127 isLaggingNow=False ping=45
+103.8246 152.8639 mod update extended=False fps=171.6032 frames=34 lag=False low=95.0832 n=430 ping=45 replay=True replayFps=127
+103.8247 152.8639 out BigWorld.callback delay=0.2 id=989855791 name=update
+104.0243 153.0639 in BigWorld.callback id=989855791 name=update
+104.0243 153.0639 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+104.0243 153.0639 out BattleReplay.g_replayCtrl fps=127 isLaggingNow=False ping=47
+104.0244 153.0639 mod update extended=False fps=175.8542 frames=35 lag=False low=96.429 n=431 ping=47 replay=True replayFps=127
+104.0245 153.0639 out BigWorld.callback delay=0.2 id=3523215406 name=update
+104.2252 153.2649 in BigWorld.callback id=3523215406 name=update
+104.2253 153.2649 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+104.2253 153.2649 out BattleReplay.g_replayCtrl fps=126 isLaggingNow=False ping=44
+104.2253 153.2649 mod update extended=False fps=176.6845 frames=37 lag=False low=96.429 n=432 ping=44 replay=True replayFps=126
+104.2255 153.2649 out BigWorld.callback delay=0.2 id=1929379872 name=update
+105.2306 153.4699 in BigWorld.callback id=1929379872 name=update
+105.2307 153.4699 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+105.2307 153.4699 out BattleReplay.g_replayCtrl fps=126 isLaggingNow=False ping=49
+105.2307 153.4699 mod update extended=False fps=177.0505 frames=178 lag=False low=96.429 n=433 ping=49 replay=True replayFps=126
+105.2308 153.4699 out BigWorld.callback delay=0.2 id=3120562186 name=update
+105.4349 153.6739 in BigWorld.callback id=3120562186 name=update
+105.4349 153.6739 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+105.4349 153.6739 out BattleReplay.g_replayCtrl fps=127 isLaggingNow=False ping=46
+105.4349 153.6739 mod update extended=False fps=177.6184 frames=38 lag=False low=96.429 n=434 ping=46 replay=True replayFps=127
+105.4351 153.6739 out BigWorld.callback delay=0.2 id=1358954521 name=update
+105.6394 153.8789 in BigWorld.callback id=1358954521 name=update
+105.6394 153.8789 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+105.6394 153.8789 out BattleReplay.g_replayCtrl fps=127 isLaggingNow=False ping=40
+105.6395 153.8789 mod update extended=False fps=177.8335 frames=37 lag=False low=96.429 n=435 ping=40 replay=True replayFps=127
+105.6396 153.8789 out BigWorld.callback delay=0.2 id=3858759727 name=update
+105.8449 154.0839 in BigWorld.callback id=3858759727 name=update
+105.8449 154.0839 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+105.8449 154.0839 out BattleReplay.g_replayCtrl fps=127 isLaggingNow=False ping=44
+105.8449 154.0839 mod update extended=False fps=177.7289 frames=37 lag=False low=96.429 n=436 ping=44 replay=True replayFps=127
+105.8450 154.0839 out BigWorld.callback delay=0.2 id=2030043188 name=update
+106.0479 154.2869 in BigWorld.callback id=2030043188 name=update
+106.0479 154.2869 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+106.0479 154.2869 out BattleReplay.g_replayCtrl fps=132 isLaggingNow=False ping=46
+106.0479 154.2869 mod update extended=False fps=177.267 frames=36 lag=False low=96.429 n=437 ping=46 replay=True replayFps=132
+106.0481 154.2869 out BigWorld.callback delay=0.2 id=201326598 name=update
+106.2497 154.4879 in BigWorld.callback id=201326598 name=update
+106.2497 154.4879 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+106.2497 154.4879 out BattleReplay.g_replayCtrl fps=132 isLaggingNow=False ping=44
+106.2497 154.4879 mod update extended=False fps=180.3226 frames=36 lag=False low=96.429 n=438 ping=44 replay=True replayFps=132
+106.2499 154.4879 out BigWorld.callback delay=0.2 id=2650800169 name=update
+106.4504 154.6899 in BigWorld.callback id=2650800169 name=update
+106.4505 154.6899 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+106.4505 154.6899 out BattleReplay.g_replayCtrl fps=123 isLaggingNow=False ping=45
+106.4505 154.6899 mod update extended=False fps=177.5319 frames=34 lag=False low=96.429 n=439 ping=45 replay=True replayFps=123
+106.4506 154.6899 out BigWorld.callback delay=0.2 id=805306407 name=update
+106.6561 154.8949 in BigWorld.callback id=805306407 name=update
+106.6561 154.8949 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+106.6561 154.8949 out BattleReplay.g_replayCtrl fps=123 isLaggingNow=False ping=47
+106.6562 154.8949 mod update extended=False fps=178.0758 frames=38 lag=False low=96.429 n=440 ping=47 replay=True replayFps=123
+106.6563 154.8949 out BigWorld.callback delay=0.2 id=3338665999 name=update
+106.8613 155.0999 in BigWorld.callback id=3338665999 name=update
+106.8614 155.0999 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+106.8614 155.0999 out BattleReplay.g_replayCtrl fps=123 isLaggingNow=False ping=46
+106.8614 155.0999 mod update extended=False fps=178.0709 frames=37 lag=False low=96.429 n=441 ping=46 replay=True replayFps=123
+106.8615 155.0999 out BigWorld.callback delay=0.2 id=1526726715 name=update
+107.0668 155.3059 in BigWorld.callback id=1526726715 name=update
+107.0668 155.3059 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+107.0668 155.3059 out BattleReplay.g_replayCtrl fps=123 isLaggingNow=False ping=46
+107.0669 155.3059 mod update extended=False fps=178.3991 frames=37 lag=False low=96.429 n=442 ping=46 replay=True replayFps=123
+107.0670 155.3059 out BigWorld.callback delay=0.2 id=2600468518 name=update
+107.2701 155.5099 in BigWorld.callback id=2600468518 name=update
+107.2701 155.5099 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+107.2701 155.5099 out BattleReplay.g_replayCtrl fps=118 isLaggingNow=False ping=39
+107.2702 155.5099 mod update extended=False fps=175.0645 frames=31 lag=False low=95.9693 n=481 ping=39 replay=True replayFps=118
+107.2703 155.5099 out BigWorld.callback delay=0.2 id=603979821 name=update
+107.4719 155.7119 in BigWorld.callback id=603979821 name=update
+107.4720 155.7119 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+107.4720 155.7119 out BattleReplay.g_replayCtrl fps=118 isLaggingNow=False ping=42
+107.4720 155.7119 mod update extended=False fps=174.1465 frames=36 lag=False low=96.4255 n=482 ping=42 replay=True replayFps=118
+107.4721 155.7119 out BigWorld.callback delay=0.2 id=3103784962 name=update
+107.6731 155.9139 in BigWorld.callback id=3103784962 name=update
+107.6732 155.9139 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+107.6732 155.9139 out BattleReplay.g_replayCtrl fps=113 isLaggingNow=False ping=44
+107.6732 155.9139 mod update extended=False fps=172.8934 frames=35 lag=False low=96.4181 n=483 ping=44 replay=True replayFps=113
+107.6734 155.9139 out BigWorld.callback delay=0.2 id=1258291237 name=update
+107.8784 156.1189 in BigWorld.callback id=1258291237 name=update
+107.8784 156.1189 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+107.8784 156.1189 out BattleReplay.g_replayCtrl fps=113 isLaggingNow=False ping=40
+107.8784 156.1189 mod update extended=False fps=172.9269 frames=37 lag=False low=96.4181 n=484 ping=40 replay=True replayFps=113
+107.8785 156.1189 out BigWorld.callback delay=0.2 id=3791650834 name=update
+108.0794 156.3189 in BigWorld.callback id=3791650834 name=update
+108.0794 156.3189 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+108.0794 156.3189 out BattleReplay.g_replayCtrl fps=96 isLaggingNow=False ping=45
+108.0794 156.3189 mod update extended=False fps=170.7495 frames=34 lag=False low=95.9693 n=485 ping=45 replay=True replayFps=96
+108.0796 156.3189 out BigWorld.callback delay=0.2 id=1828716575 name=update
+108.1387 156.3739 in GameEvent.SHOW_EXTENDED_INFO isDown=True
+108.1387 156.3739 mod mode extended=True
+108.1387 156.3739 mod view.extended attached=True extended=True
+108.1389 156.3739 out BigWorld.callback delay=0 id=2382364700 name=graphs
+108.1435 156.3789 in BigWorld.callback id=2382364700 name=graphs
+108.1435 156.3789 mod graphs fps=30 lag=30 ping=30
+108.2830 156.5229 in BigWorld.callback id=1828716575 name=update
+108.2831 156.5229 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+108.2831 156.5229 out BattleReplay.g_replayCtrl fps=104 isLaggingNow=False ping=40
+108.2831 156.5229 mod update extended=True fps=169.7178 frames=30 lag=False low=92.7334 n=486 ping=40 replay=True replayFps=104
+108.2833 156.5229 out BigWorld.callback delay=0.2 id=4076863548 name=update
+108.4916 156.7229 in BigWorld.callback id=4076863548 name=update
+108.4916 156.7229 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+108.4916 156.7229 out BattleReplay.g_replayCtrl fps=104 isLaggingNow=False ping=40
+108.4916 156.7229 mod update extended=True fps=167.5317 frames=35 lag=False low=91.6086 n=487 ping=40 replay=True replayFps=104
+108.4918 156.7229 out BigWorld.callback delay=0.2 id=2248146979 name=update
+108.6900 156.9299 in BigWorld.callback id=2248146979 name=update
+108.6901 156.9299 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+108.6901 156.9299 out BattleReplay.g_replayCtrl fps=104 isLaggingNow=False ping=38
+108.6901 156.9299 mod update extended=True fps=167.9499 frames=35 lag=False low=91.6086 n=488 ping=38 replay=True replayFps=104
+108.6902 156.9299 out BigWorld.callback delay=0.2 id=335544322 name=update
+108.8956 157.1349 in BigWorld.callback id=335544322 name=update
+108.8956 157.1349 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+108.8957 157.1349 out BattleReplay.g_replayCtrl fps=111 isLaggingNow=False ping=45
+108.8957 157.1349 mod update extended=True fps=168.1353 frames=37 lag=False low=91.6086 n=489 ping=45 replay=True replayFps=111
+108.8958 157.1349 out BigWorld.callback delay=0.2 id=2885681207 name=update
+109.0994 157.3389 in BigWorld.callback id=2885681207 name=update
+109.0995 157.3389 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+109.0995 157.3389 out BattleReplay.g_replayCtrl fps=111 isLaggingNow=False ping=49
+109.0995 157.3389 mod update extended=True fps=171.6273 frames=37 lag=False low=91.6086 n=490 ping=49 replay=True replayFps=111
+109.0996 157.3389 out BigWorld.callback delay=0 id=1073741842 name=graphs
+109.0997 157.3389 out BigWorld.callback delay=0.2 id=1090519101 name=update
+109.1053 157.3459 in BigWorld.callback id=1073741842 name=graphs
+109.1054 157.3459 mod graphs fps=30 lag=30 ping=30
+109.3060 157.5459 in BigWorld.callback id=1090519101 name=update
+109.3060 157.5459 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+109.3060 157.5459 out BattleReplay.g_replayCtrl fps=117 isLaggingNow=False ping=49
+109.3060 157.5459 mod update extended=True fps=175.7328 frames=36 lag=False low=91.6086 n=491 ping=49 replay=True replayFps=117
+109.3062 157.5459 out BigWorld.callback delay=0.2 id=3523215374 name=update
+109.5113 157.7519 in BigWorld.callback id=3523215374 name=update
+109.5113 157.7519 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+109.5113 157.7519 out BattleReplay.g_replayCtrl fps=117 isLaggingNow=False ping=45
+109.5114 157.7519 mod update extended=True fps=179.9694 frames=37 lag=False low=91.6086 n=492 ping=45 replay=True replayFps=117
+109.5115 157.7519 out BigWorld.callback delay=0.2 id=1711276045 name=update
+109.7118 157.9519 in BigWorld.callback id=1711276045 name=update
+109.7119 157.9519 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+109.7119 157.9519 out BattleReplay.g_replayCtrl fps=117 isLaggingNow=False ping=45
+109.7119 157.9519 mod update extended=True fps=179.0876 frames=36 lag=False low=91.6086 n=493 ping=45 replay=True replayFps=117
+109.7120 157.9519 out BigWorld.callback delay=0.2 id=4177526840 name=update
+109.9159 158.1559 in BigWorld.callback id=4177526840 name=update
+109.9159 158.1559 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+109.9159 158.1559 out BattleReplay.g_replayCtrl fps=117 isLaggingNow=False ping=41
+109.9159 158.1559 mod update extended=True fps=179.351 frames=37 lag=False low=91.6086 n=494 ping=41 replay=True replayFps=117
+109.9161 158.1559 out BigWorld.callback delay=0.2 id=2365587508 name=update
+110.1189 158.3589 in BigWorld.callback id=2365587508 name=update
+110.1189 158.3589 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+110.1189 158.3589 out BattleReplay.g_replayCtrl fps=118 isLaggingNow=False ping=43
+110.1189 158.3589 mod update extended=True fps=177.3306 frames=35 lag=False low=90.8235 n=495 ping=43 replay=True replayFps=118
+110.1191 158.3589 out BigWorld.callback delay=0 id=486539281 name=graphs
+110.1191 158.3589 out BigWorld.callback delay=0.2 id=503316540 name=update
+110.1240 158.3639 in BigWorld.callback id=486539281 name=graphs
+110.1240 158.3639 mod graphs fps=30 lag=30 ping=30
+110.3223 158.5619 in BigWorld.callback id=503316540 name=update
+110.3224 158.5619 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+110.3224 158.5619 out BattleReplay.g_replayCtrl fps=118 isLaggingNow=False ping=39
+110.3224 158.5619 mod update extended=True fps=179.3848 frames=37 lag=False low=90.8235 n=496 ping=39 replay=True replayFps=118
+110.3225 158.5619 out BigWorld.callback delay=0.2 id=3003121666 name=update
+110.5231 158.7629 in BigWorld.callback id=3003121666 name=update
+110.5232 158.7629 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+110.5232 158.7629 out BattleReplay.g_replayCtrl fps=121 isLaggingNow=False ping=41
+110.5232 158.7629 mod update extended=True fps=179.4465 frames=36 lag=False low=90.8235 n=497 ping=41 replay=True replayFps=121
+110.5233 158.7629 out BigWorld.callback delay=0.2 id=1140850724 name=update
+110.7239 158.9639 in BigWorld.callback id=1140850724 name=update
+110.7240 158.9639 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+110.7240 158.9639 out BattleReplay.g_replayCtrl fps=121 isLaggingNow=True ping=37
+110.7240 158.9639 mod update extended=True fps=178.9211 frames=36 lag=True low=90.8235 n=498 ping=37 replay=True replayFps=121
+110.7241 158.9639 out BigWorld.callback delay=0 id=4194304052 name=graphs
+110.7242 158.9639 out BigWorld.callback delay=0.2 id=4211081223 name=update
+110.7294 158.9699 in BigWorld.callback id=4194304052 name=graphs
+110.7295 158.9699 mod graphs fps=30 lag=30 ping=30
+110.9281 159.1669 in BigWorld.callback id=4211081223 name=update
+110.9281 159.1669 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+110.9281 159.1669 out BattleReplay.g_replayCtrl fps=128 isLaggingNow=False ping=47
+110.9281 159.1669 mod update extended=True fps=179.4263 frames=36 lag=False low=90.8235 n=501 ping=47 replay=True replayFps=128
+110.9282 159.1669 mod lamp lag=False
+110.9283 159.1669 out BigWorld.callback delay=0.2 id=2348810259 name=update
+111.1311 159.3709 in BigWorld.callback id=2348810259 name=update
+111.1311 159.3709 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+111.1311 159.3709 out BattleReplay.g_replayCtrl fps=132 isLaggingNow=False ping=44
+111.1311 159.3709 mod update extended=True fps=177.7784 frames=35 lag=False low=91.6086 n=502 ping=44 replay=True replayFps=132
+111.1313 159.3709 out BigWorld.callback delay=0.2 id=268435480 name=update
+111.3322 159.5719 in BigWorld.callback id=268435480 name=update
+111.3323 159.5719 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+111.3323 159.5719 out BattleReplay.g_replayCtrl fps=132 isLaggingNow=False ping=36
+111.3323 159.5719 mod update extended=True fps=179.6621 frames=38 lag=False low=91.6086 n=503 ping=36 replay=True replayFps=132
+111.3325 159.5719 out BigWorld.callback delay=0.2 id=2801795133 name=update
+111.5344 159.7749 in BigWorld.callback id=2801795133 name=update
+111.5345 159.7749 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+111.5345 159.7749 out BattleReplay.g_replayCtrl fps=132 isLaggingNow=False ping=41
+111.5345 159.7749 mod update extended=True fps=176.1489 frames=33 lag=False low=91.6086 n=504 ping=41 replay=True replayFps=132
+111.5347 159.7749 out BigWorld.callback delay=0.2 id=788529162 name=update
+111.7361 159.9759 in BigWorld.callback id=788529162 name=update
+111.7361 159.9759 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+111.7361 159.9759 out BattleReplay.g_replayCtrl fps=123 isLaggingNow=True ping=41
+111.7361 159.9759 mod update extended=True fps=176.852 frames=37 lag=True low=91.6086 n=505 ping=41 replay=True replayFps=123
+111.7363 159.9759 mod lamp lag=True
+111.7363 159.9759 out BigWorld.callback delay=0 id=3305111601 name=graphs
+111.7363 159.9759 out BigWorld.callback delay=0.2 id=3321888826 name=update
+111.7446 159.9839 in BigWorld.callback id=3305111601 name=graphs
+111.7447 159.9839 mod graphs fps=30 lag=30 ping=30
+111.9418 160.1809 in BigWorld.callback id=3321888826 name=update
+111.9418 160.1809 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+111.9418 160.1809 out BattleReplay.g_replayCtrl fps=123 isLaggingNow=False ping=40
+111.9419 160.1809 mod update extended=True fps=176.4274 frames=36 lag=False low=91.6086 n=506 ping=40 replay=True replayFps=123
+111.9420 160.1809 mod lamp lag=False
+111.9421 160.1809 out BigWorld.callback delay=0.2 id=1442840617 name=update
+112.1443 160.3839 in BigWorld.callback id=1442840617 name=update
+112.1444 160.3839 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+112.1444 160.3839 out BattleReplay.g_replayCtrl fps=128 isLaggingNow=False ping=48
+112.1444 160.3839 mod update extended=True fps=177.5362 frames=36 lag=False low=91.6086 n=507 ping=48 replay=True replayFps=128
+112.1446 160.3839 out BigWorld.callback delay=0.2 id=3875536945 name=update
+112.3494 160.5889 in BigWorld.callback id=3875536945 name=update
+112.3494 160.5889 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+112.3494 160.5889 out BattleReplay.g_replayCtrl fps=128 isLaggingNow=False ping=45
+112.3495 160.5889 mod update extended=True fps=173.2743 frames=34 lag=False low=91.6086 n=508 ping=45 replay=True replayFps=128
+112.3496 160.5889 out BigWorld.callback delay=0.2 id=1979711498 name=update
+112.5507 160.7899 in BigWorld.callback id=1979711498 name=update
+112.5507 160.7899 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+112.5507 160.7899 out BattleReplay.g_replayCtrl fps=128 isLaggingNow=False ping=41
+112.5507 160.7899 mod update extended=True fps=173.919 frames=34 lag=False low=91.6086 n=509 ping=41 replay=True replayFps=128
+112.5509 160.7899 out BigWorld.callback delay=0.2 id=117440536 name=update
+112.7509 160.9899 in BigWorld.callback id=117440536 name=update
+112.7510 160.9899 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+112.7510 160.9899 out BattleReplay.g_replayCtrl fps=124 isLaggingNow=False ping=47
+112.7510 160.9899 mod update extended=True fps=173.8668 frames=36 lag=False low=91.6086 n=510 ping=47 replay=True replayFps=124
+112.7511 160.9899 out BigWorld.callback delay=0 id=2583691316 name=graphs
+112.7512 160.9899 out BigWorld.callback delay=0.2 id=2600468521 name=update
+112.7558 160.9959 in BigWorld.callback id=2583691316 name=graphs
+112.7558 160.9959 mod graphs fps=30 lag=30 ping=30
+112.9517 161.1919 in BigWorld.callback id=2600468521 name=update
+112.9518 161.1919 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+112.9518 161.1919 out BattleReplay.g_replayCtrl fps=124 isLaggingNow=False ping=48
+112.9518 161.1919 mod update extended=True fps=173.2944 frames=35 lag=False low=91.6086 n=511 ping=48 replay=True replayFps=124
+112.9519 161.1919 out BigWorld.callback delay=0.2 id=687865889 name=update
+113.1530 161.3919 in BigWorld.callback id=687865889 name=update
+113.1531 161.3919 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+113.1531 161.3919 out BattleReplay.g_replayCtrl fps=127 isLaggingNow=False ping=41
+113.1531 161.3919 mod update extended=True fps=172.474 frames=35 lag=False low=91.6086 n=512 ping=41 replay=True replayFps=127
+113.1532 161.3919 out BigWorld.callback delay=0.2 id=3053453340 name=update
+113.3530 161.5929 in BigWorld.callback id=3053453340 name=update
+113.3530 161.5929 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+113.3530 161.5929 out BattleReplay.g_replayCtrl fps=127 isLaggingNow=False ping=46
+113.3531 161.5929 mod update extended=True fps=175.3428 frames=36 lag=False low=91.6086 n=513 ping=46 replay=True replayFps=127
+113.3532 161.5929 out BigWorld.callback delay=0.2 id=1124073520 name=update
+113.5590 161.7989 in BigWorld.callback id=1124073520 name=update
+113.5591 161.7989 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+113.5591 161.7989 out BattleReplay.g_replayCtrl fps=127 isLaggingNow=False ping=46
+113.5591 161.7989 mod update extended=True fps=178.5706 frames=38 lag=False low=91.6086 n=514 ping=46 replay=True replayFps=127
+113.5593 161.7989 out BigWorld.callback delay=0.2 id=3590324277 name=update
+113.7646 162.0039 in BigWorld.callback id=3590324277 name=update
+113.7646 162.0039 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+113.7646 162.0039 out BattleReplay.g_replayCtrl fps=121 isLaggingNow=False ping=37
+113.7646 162.0039 mod update extended=True fps=178.6605 frames=37 lag=False low=91.6086 n=515 ping=37 replay=True replayFps=121
+113.7648 162.0039 out BigWorld.callback delay=0 id=1728053253 name=graphs
+113.7648 162.0039 out BigWorld.callback delay=0.2 id=1744830487 name=update
+113.7699 162.0099 in BigWorld.callback id=1728053253 name=graphs
+113.7699 162.0099 mod graphs fps=30 lag=30 ping=30
+113.8661 162.1009 in GameEvent.SHOW_EXTENDED_INFO isDown=False
+113.8662 162.1009 mod mode extended=False
+113.8662 162.1009 mod view.extended attached=True extended=False
+113.9635 162.2039 in BigWorld.callback id=1744830487 name=update
+113.9636 162.2039 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+113.9636 162.2039 out BattleReplay.g_replayCtrl fps=121 isLaggingNow=False ping=42
+113.9636 162.2039 mod update extended=False fps=177.9627 frames=34 lag=False low=91.6086 n=516 ping=42 replay=True replayFps=121
+113.9637 162.2039 out BigWorld.callback delay=0.2 id=4026531884 name=update
+114.1652 162.4059 in BigWorld.callback id=4026531884 name=update
+114.1653 162.4059 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+114.1653 162.4059 out BattleReplay.g_replayCtrl fps=138 isLaggingNow=False ping=44
+114.1653 162.4059 mod update extended=False fps=178.9907 frames=36 lag=False low=91.6086 n=517 ping=44 replay=True replayFps=138
+114.1654 162.4059 out BigWorld.callback delay=0.2 id=2080374841 name=update
+114.3681 162.6079 in BigWorld.callback id=2080374841 name=update
+114.3682 162.6079 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+114.3682 162.6079 out BattleReplay.g_replayCtrl fps=138 isLaggingNow=False ping=40
+114.3682 162.6079 mod update extended=False fps=179.8989 frames=38 lag=False low=91.6086 n=518 ping=40 replay=True replayFps=138
+114.3683 162.6079 out BigWorld.callback delay=0.2 id=251658288 name=update
+114.5679 162.8079 in BigWorld.callback id=251658288 name=update
+114.5679 162.8079 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+114.5680 162.8079 out BattleReplay.g_replayCtrl fps=138 isLaggingNow=False ping=46
+114.5680 162.8079 mod update extended=False fps=179.3805 frames=36 lag=False low=91.6086 n=519 ping=46 replay=True replayFps=138
+114.5681 162.8079 out BigWorld.callback delay=0.2 id=2667577363 name=update
+114.7743 163.0129 in BigWorld.callback id=2667577363 name=update
+114.7743 163.0129 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+114.7743 163.0129 out BattleReplay.g_replayCtrl fps=141 isLaggingNow=False ping=45
+114.7744 163.0129 mod update extended=False fps=179.2197 frames=37 lag=False low=91.6086 n=520 ping=45 replay=True replayFps=141
+114.7745 163.0129 out BigWorld.callback delay=0.2 id=822083642 name=update
+114.9818 163.2219 in BigWorld.callback id=822083642 name=update
+114.9819 163.2219 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+114.9819 163.2219 out BattleReplay.g_replayCtrl fps=141 isLaggingNow=False ping=45
+114.9819 163.2219 mod update extended=False fps=180.9642 frames=37 lag=False low=91.6086 n=521 ping=45 replay=True replayFps=141
+114.9820 163.2219 out BigWorld.callback delay=0.2 id=3305111562 name=update
+115.2020 163.4419 in BigWorld.callback id=3305111562 name=update
+115.2021 163.4419 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+115.2021 163.4419 out BattleReplay.g_replayCtrl fps=143 isLaggingNow=False ping=45
+115.2021 163.4419 mod update extended=False fps=177.395 frames=36 lag=False low=90.8235 n=522 ping=45 replay=True replayFps=143
+115.2022 163.4419 out BigWorld.callback delay=0.2 id=1711276060 name=update
+115.4017 163.6419 in BigWorld.callback id=1711276060 name=update
+115.4017 163.6419 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+115.4017 163.6419 out BattleReplay.g_replayCtrl fps=143 isLaggingNow=False ping=50
+115.4017 163.6419 mod update extended=False fps=170.994 frames=31 lag=False low=90.8235 n=523 ping=50 replay=True replayFps=143
+115.4019 163.6419 out BigWorld.callback delay=0.2 id=4110417967 name=update
+115.6042 163.8439 in BigWorld.callback id=4110417967 name=update
+115.6042 163.8439 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+115.6043 163.8439 out BattleReplay.g_replayCtrl fps=143 isLaggingNow=False ping=44
+115.6043 163.8439 mod update extended=False fps=172.7038 frames=38 lag=False low=90.8235 n=524 ping=44 replay=True replayFps=143
+115.6044 163.8439 out BigWorld.callback delay=0.2 id=2332033042 name=update
+115.8080 164.0469 in BigWorld.callback id=2332033042 name=update
+115.8080 164.0469 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+115.8080 164.0469 out BattleReplay.g_replayCtrl fps=116 isLaggingNow=False ping=48
+115.8081 164.0469 mod update extended=False fps=172.8776 frames=37 lag=False low=90.8235 n=525 ping=48 replay=True replayFps=116
+115.8082 164.0469 out BigWorld.callback delay=0.2 id=503316495 name=update
+115.8794 164.1139 in GameEvent.SHOW_EXTENDED_INFO isDown=True
+115.8794 164.1139 mod mode extended=True
+115.8795 164.1139 mod view.extended attached=True extended=True
+115.8797 164.1139 out BigWorld.callback delay=0 id=1358954548 name=graphs
+115.8846 164.1199 in BigWorld.callback id=1358954548 name=graphs
+115.8847 164.1199 mod graphs fps=30 lag=30 ping=30
+116.0131 164.2519 in BigWorld.callback id=503316495 name=update
+116.0131 164.2519 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+116.0131 164.2519 out BattleReplay.g_replayCtrl fps=116 isLaggingNow=False ping=50
+116.0131 164.2519 mod update extended=True fps=169.8058 frames=33 lag=False low=89.9596 n=526 ping=50 replay=True replayFps=116
+116.0133 164.2519 out BigWorld.callback delay=0.2 id=2801795129 name=update
+116.2127 164.4519 in BigWorld.callback id=2801795129 name=update
+116.2128 164.4519 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+116.2128 164.4519 out BattleReplay.g_replayCtrl fps=115 isLaggingNow=False ping=47
+116.2128 164.4519 mod update extended=True fps=175.0682 frames=38 lag=False low=90.8235 n=527 ping=47 replay=True replayFps=115
+116.2130 164.4519 out BigWorld.callback delay=0.2 id=1040187445 name=update
+116.4178 164.6569 in BigWorld.callback id=1040187445 name=update
+116.4178 164.6569 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+116.4178 164.6569 out BattleReplay.g_replayCtrl fps=115 isLaggingNow=False ping=41
+116.4178 164.6569 mod update extended=True fps=178.9162 frames=36 lag=False low=90.8235 n=528 ping=41 replay=True replayFps=115
+116.4180 164.6569 out BigWorld.callback delay=0.2 id=3556769810 name=update
+116.6183 164.8579 in BigWorld.callback id=3556769810 name=update
+116.6183 164.8579 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+116.6183 164.8579 out BattleReplay.g_replayCtrl fps=115 isLaggingNow=False ping=43
+116.6184 164.8579 mod update extended=True fps=174.577 frames=33 lag=False low=90.8235 n=529 ping=43 replay=True replayFps=115
+116.6185 164.8579 out BigWorld.callback delay=0.2 id=1610612792 name=update
+116.8230 165.0619 in BigWorld.callback id=1610612792 name=update
+116.8230 165.0619 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+116.8230 165.0619 out BattleReplay.g_replayCtrl fps=119 isLaggingNow=False ping=47
+116.8230 165.0619 mod update extended=True fps=171.2213 frames=34 lag=False low=88.4619 n=530 ping=47 replay=True replayFps=119
+116.8232 165.0619 out BigWorld.callback delay=0 id=3992977418 name=graphs
+116.8232 165.0619 out BigWorld.callback delay=0.2 id=4009754627 name=update
+116.8284 165.0689 in BigWorld.callback id=3992977418 name=graphs
+116.8284 165.0689 mod graphs fps=30 lag=30 ping=30
+117.0259 165.2649 in BigWorld.callback id=4009754627 name=update
+117.0259 165.2649 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+117.0259 165.2649 out BattleReplay.g_replayCtrl fps=119 isLaggingNow=False ping=44
+117.0260 165.2649 mod update extended=True fps=174.7847 frames=36 lag=False low=88.4619 n=531 ping=44 replay=True replayFps=119
+117.0261 165.2649 out BigWorld.callback delay=0.2 id=2147483699 name=update
+117.2298 165.4689 in BigWorld.callback id=2147483699 name=update
+117.2298 165.4689 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+117.2298 165.4689 out BattleReplay.g_replayCtrl fps=110 isLaggingNow=False ping=48
+117.2298 165.4689 mod update extended=True fps=173.9161 frames=38 lag=False low=89.9596 n=532 ping=48 replay=True replayFps=110
+117.2300 165.4689 out BigWorld.callback delay=0.2 id=385876009 name=update
+117.4307 165.6699 in BigWorld.callback id=385876009 name=update
+117.4307 165.6699 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+117.4307 165.6699 out BattleReplay.g_replayCtrl fps=110 isLaggingNow=False ping=50
+117.4307 165.6699 mod update extended=True fps=172.9688 frames=34 lag=False low=89.9596 n=533 ping=50 replay=True replayFps=110
+117.4309 165.6699 out BigWorld.callback delay=0.2 id=2818572312 name=update
+117.6326 165.8729 in BigWorld.callback id=2818572312 name=update
+117.6327 165.8729 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+117.6327 165.8729 out BattleReplay.g_replayCtrl fps=110 isLaggingNow=False ping=39
+117.6327 165.8729 mod update extended=True fps=175.8803 frames=37 lag=False low=89.9596 n=534 ping=39 replay=True replayFps=110
+117.6328 165.8729 out BigWorld.callback delay=0.2 id=1023410215 name=update
+117.8352 166.0749 in BigWorld.callback id=1023410215 name=update
+117.8352 166.0749 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+117.8352 166.0749 out BattleReplay.g_replayCtrl fps=119 isLaggingNow=False ping=32
+117.8352 166.0749 mod update extended=True fps=174.7065 frames=32 lag=False low=86.3257 n=535 ping=32 replay=True replayFps=119
+117.8354 166.0749 out BigWorld.callback delay=0 id=3288334394 name=graphs
+117.8354 166.0749 out BigWorld.callback delay=0.2 id=3305111607 name=update
+117.8425 166.0819 in BigWorld.callback id=3288334394 name=graphs
+117.8425 166.0819 mod graphs fps=30 lag=30 ping=30
+118.0396 166.2799 in BigWorld.callback id=3305111607 name=update
+118.0397 166.2799 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+118.0397 166.2799 out BattleReplay.g_replayCtrl fps=119 isLaggingNow=False ping=37
+118.0397 166.2799 mod update extended=True fps=173.5672 frames=35 lag=False low=86.3257 n=536 ping=37 replay=True replayFps=119
+118.0399 166.2799 out BigWorld.callback delay=0.2 id=1543503912 name=update
+118.2451 166.4839 in BigWorld.callback id=1543503912 name=update
+118.2452 166.4839 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+118.2452 166.4839 out BattleReplay.g_replayCtrl fps=109 isLaggingNow=False ping=39
+118.2452 166.4839 mod update extended=True fps=169.9457 frames=34 lag=False low=86.3257 n=537 ping=39 replay=True replayFps=109
+118.2453 166.4839 out BigWorld.callback delay=0.2 id=3909091344 name=update
+118.4434 166.6839 in BigWorld.callback id=3909091344 name=update
+118.4434 166.6839 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+118.4434 166.6839 out BattleReplay.g_replayCtrl fps=109 isLaggingNow=False ping=33
+118.4434 166.6839 mod update extended=True fps=168.2932 frames=32 lag=False low=86.3257 n=538 ping=33 replay=True replayFps=109
+118.4435 166.6839 out BigWorld.callback delay=0.2 id=1895825465 name=update
+118.4704 166.7059 in GameEvent.SHOW_EXTENDED_INFO isDown=False
+118.4704 166.7059 mod mode extended=False
+118.4704 166.7059 mod view.extended attached=True extended=False
+118.6436 166.8839 in BigWorld.callback id=1895825465 name=update
+118.6437 166.8839 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+118.6437 166.8839 out BattleReplay.g_replayCtrl fps=109 isLaggingNow=False ping=39
+118.6437 166.8839 mod update extended=False fps=164.5396 frames=33 lag=False low=86.7258 n=539 ping=39 replay=True replayFps=109
+118.6439 166.8839 out BigWorld.callback delay=0.2 id=4211081272 name=update
+118.8482 167.0879 in BigWorld.callback id=4211081272 name=update
+118.8483 167.0879 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+118.8483 167.0879 out BattleReplay.g_replayCtrl fps=109 isLaggingNow=False ping=39
+118.8483 167.0879 mod update extended=False fps=167.8693 frames=36 lag=False low=86.3257 n=540 ping=39 replay=True replayFps=109
+118.8484 167.0879 out BigWorld.callback delay=0.2 id=2365587487 name=update
+119.0483 167.2889 in BigWorld.callback id=2365587487 name=update
+119.0484 167.2889 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+119.0484 167.2889 out BattleReplay.g_replayCtrl fps=109 isLaggingNow=False ping=36
+119.0484 167.2889 mod update extended=False fps=168.9108 frames=35 lag=False low=86.3257 n=541 ping=36 replay=True replayFps=109
+119.0485 167.2889 out BigWorld.callback delay=0.2 id=536870942 name=update
+119.2536 167.4929 in BigWorld.callback id=536870942 name=update
+119.2537 167.4929 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+119.2537 167.4929 out BattleReplay.g_replayCtrl fps=107 isLaggingNow=False ping=42
+119.2537 167.4929 mod update extended=False fps=171.3283 frames=37 lag=False low=86.3257 n=542 ping=42 replay=True replayFps=107
+119.2539 167.4929 out BigWorld.callback delay=0.2 id=3036676139 name=update
+119.4543 167.6939 in BigWorld.callback id=3036676139 name=update
+119.4543 167.6939 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+119.4543 167.6939 out BattleReplay.g_replayCtrl fps=107 isLaggingNow=False ping=39
+119.4544 167.6939 mod update extended=False fps=174.9076 frames=36 lag=False low=86.3257 n=543 ping=39 replay=True replayFps=107
+119.4545 167.6939 out BigWorld.callback delay=0.2 id=1342177282 name=update
+119.6566 167.8969 in BigWorld.callback id=1342177282 name=update
+119.6567 167.8969 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+119.6567 167.8969 out BattleReplay.g_replayCtrl fps=114 isLaggingNow=False ping=36
+119.6567 167.8969 mod update extended=False fps=176.5927 frames=35 lag=False low=86.7258 n=544 ping=36 replay=True replayFps=114
+119.6568 167.8969 out BigWorld.callback delay=0.2 id=4009754685 name=update
+119.8624 168.1019 in BigWorld.callback id=4009754685 name=update
+119.8624 168.1019 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+119.8624 168.1019 out BattleReplay.g_replayCtrl fps=114 isLaggingNow=False ping=43
+119.8625 168.1019 mod update extended=False fps=173.5202 frames=33 lag=False low=86.3257 n=545 ping=43 replay=True replayFps=114
+119.8626 168.1019 out BigWorld.callback delay=0.2 id=2248146954 name=update
+120.0642 168.3039 in BigWorld.callback id=2248146954 name=update
+120.0642 168.3039 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+120.0642 168.3039 out BattleReplay.g_replayCtrl fps=114 isLaggingNow=False ping=50
+120.0642 168.3039 mod update extended=False fps=171.2413 frames=33 lag=False low=86.3257 n=546 ping=50 replay=True replayFps=114
+120.0644 168.3039 out BigWorld.callback delay=0.2 id=486539277 name=update
+120.2692 168.5089 in BigWorld.callback id=486539277 name=update
+120.2692 168.5089 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+120.2692 168.5089 out BattleReplay.g_replayCtrl fps=113 isLaggingNow=True ping=48
+120.2692 168.5089 mod update extended=False fps=171.3319 frames=37 lag=True low=86.3257 n=547 ping=48 replay=True replayFps=113
+120.2694 168.5089 out BigWorld.callback delay=0.2 id=3288334386 name=update
+120.4742 168.7139 in BigWorld.callback id=3288334386 name=update
+120.4742 168.7139 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+120.4742 168.7139 out BattleReplay.g_replayCtrl fps=114 isLaggingNow=False ping=35
+120.4743 168.7139 mod update extended=False fps=167.6126 frames=36 lag=False low=83.2141 n=553 ping=35 replay=True replayFps=114
+120.4744 168.7139 mod lamp lag=False
+120.4744 168.7139 out BigWorld.callback delay=0.2 id=1660944403 name=update
+120.6746 168.9149 in BigWorld.callback id=1660944403 name=update
+120.6746 168.9149 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+120.6746 168.9149 out BattleReplay.g_replayCtrl fps=121 isLaggingNow=False ping=43
+120.6746 168.9149 mod update extended=False fps=168.7473 frames=37 lag=False low=85.6098 n=554 ping=43 replay=True replayFps=121
+120.6748 168.9149 out BigWorld.callback delay=0.2 id=64 name=update
+120.8796 169.1199 in BigWorld.callback id=64 name=update
+120.8797 169.1199 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+120.8797 169.1199 out BattleReplay.g_replayCtrl fps=121 isLaggingNow=False ping=40
+120.8797 169.1199 mod update extended=False fps=167.1721 frames=36 lag=False low=85.6098 n=555 ping=40 replay=True replayFps=121
+120.8798 169.1199 out BigWorld.callback delay=0.2 id=2634022967 name=update
+121.0832 169.3229 in BigWorld.callback id=2634022967 name=update
+121.0833 169.3229 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+121.0833 169.3229 out BattleReplay.g_replayCtrl fps=121 isLaggingNow=False ping=37
+121.0833 169.3229 mod update extended=False fps=178.1166 frames=38 lag=False low=85.6098 n=556 ping=37 replay=True replayFps=121
+121.0835 169.3229 out BigWorld.callback delay=0.2 id=1040187395 name=update
+121.2830 169.5229 in BigWorld.callback id=1040187395 name=update
+121.2831 169.5229 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+121.2831 169.5229 out BattleReplay.g_replayCtrl fps=122 isLaggingNow=False ping=37
+121.2831 169.5229 mod update extended=False fps=178.4324 frames=34 lag=False low=85.6098 n=557 ping=37 replay=True replayFps=122
+121.2832 169.5229 out BigWorld.callback delay=0.2 id=3539992586 name=update
+121.4838 169.7239 in BigWorld.callback id=3539992586 name=update
+121.4839 169.7239 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+121.4839 169.7239 out BattleReplay.g_replayCtrl fps=122 isLaggingNow=False ping=37
+121.4839 169.7239 mod update extended=False fps=177.1163 frames=34 lag=False low=85.6098 n=558 ping=37 replay=True replayFps=122
+121.4840 169.7239 out BigWorld.callback delay=0.2 id=1744830516 name=update
+121.6852 169.9259 in BigWorld.callback id=1744830516 name=update
+121.6853 169.9259 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+121.6853 169.9259 out BattleReplay.g_replayCtrl fps=126 isLaggingNow=True ping=37
+121.6853 169.9259 mod update extended=False fps=173.0712 frames=33 lag=True low=86.3257 n=559 ping=37 replay=True replayFps=126
+121.6854 169.9259 mod lamp lag=True
+121.6854 169.9259 out BigWorld.callback delay=0.2 id=4177526797 name=update
+121.8898 170.1299 in BigWorld.callback id=4177526797 name=update
+121.8898 170.1299 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+121.8898 170.1299 out BattleReplay.g_replayCtrl fps=126 isLaggingNow=False ping=41
+121.8899 170.1299 mod update extended=False fps=173.432 frames=36 lag=False low=85.6098 n=560 ping=41 replay=True replayFps=126
+121.8899 170.1299 mod lamp lag=False
+121.8900 170.1299 out BigWorld.callback delay=0.2 id=2516582449 name=update
+122.0903 170.3309 in BigWorld.callback id=2516582449 name=update
+122.0903 170.3309 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+122.0904 170.3309 out BattleReplay.g_replayCtrl fps=126 isLaggingNow=False ping=35
+122.0904 170.3309 mod update extended=False fps=170.7299 frames=35 lag=False low=85.6098 n=561 ping=35 replay=True replayFps=126
+122.0905 170.3309 out BigWorld.callback delay=0.2 id=788529187 name=update
+122.2925 170.5329 in BigWorld.callback id=788529187 name=update
+122.2926 170.5329 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+122.2926 170.5329 out BattleReplay.g_replayCtrl fps=129 isLaggingNow=False ping=42
+122.2926 170.5329 mod update extended=False fps=174.3939 frames=38 lag=False low=85.6098 n=562 ping=42 replay=True replayFps=129
+122.2928 170.5329 out BigWorld.callback delay=0.2 id=3506438181 name=update
+122.4949 170.7349 in BigWorld.callback id=3506438181 name=update
+122.4949 170.7349 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+122.4949 170.7349 out BattleReplay.g_replayCtrl fps=129 isLaggingNow=False ping=47
+122.4950 170.7349 mod update extended=False fps=176.1558 frames=36 lag=False low=85.6098 n=563 ping=47 replay=True replayFps=129
+122.4951 170.7349 out BigWorld.callback delay=0.2 id=1828716596 name=update
+122.6957 170.9359 in BigWorld.callback id=1828716596 name=update
+122.6958 170.9359 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+122.6958 170.9359 out BattleReplay.g_replayCtrl fps=132 isLaggingNow=False ping=49
+122.6958 170.9359 mod update extended=False fps=179.1467 frames=36 lag=False low=86.3257 n=564 ping=49 replay=True replayFps=132
+122.6959 170.9359 out BigWorld.callback delay=0.2 id=33554466 name=update
+122.8812 171.1159 in GameEvent.SHOW_EXTENDED_INFO isDown=True
+122.8812 171.1159 mod mode extended=True
+122.8813 171.1159 mod view.extended attached=True extended=True
+122.8815 171.1159 out BigWorld.callback delay=0 id=2382364735 name=graphs
+122.8867 171.1219 in BigWorld.callback id=2382364735 name=graphs
+122.8867 171.1219 mod graphs fps=30 lag=30 ping=30
+122.9039 171.1439 in BigWorld.callback id=33554466 name=update
+122.9039 171.1439 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+122.9039 171.1439 out BattleReplay.g_replayCtrl fps=132 isLaggingNow=False ping=46
+122.9039 171.1439 mod update extended=True fps=178.6147 frames=36 lag=False low=86.3636 n=565 ping=46 replay=True replayFps=132
+122.9040 171.1439 out BigWorld.callback delay=0 id=2583691299 name=graphs
+122.9040 171.1439 out BigWorld.callback delay=0.2 id=2600468483 name=update
+122.9099 171.1499 in BigWorld.callback id=2583691299 name=graphs
+122.9099 171.1499 mod graphs fps=30 lag=30 ping=30
+123.1072 171.3469 in BigWorld.callback id=2600468483 name=update
+123.1072 171.3469 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+123.1072 171.3469 out BattleReplay.g_replayCtrl fps=132 isLaggingNow=False ping=38
+123.1072 171.3469 mod update extended=True fps=177.6131 frames=35 lag=False low=86.3636 n=566 ping=38 replay=True replayFps=132
+123.1074 171.3469 out BigWorld.callback delay=0.2 id=805306418 name=update
+123.3077 171.5479 in BigWorld.callback id=805306418 name=update
+123.3077 171.5479 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+123.3077 171.5479 out BattleReplay.g_replayCtrl fps=129 isLaggingNow=False ping=41
+123.3077 171.5479 mod update extended=True fps=175.2993 frames=35 lag=False low=86.3636 n=567 ping=41 replay=True replayFps=129
+123.3079 171.5479 out BigWorld.callback delay=0.2 id=3271557168 name=update
+123.5112 171.7519 in BigWorld.callback id=3271557168 name=update
+123.5112 171.7519 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+123.5113 171.7519 out BattleReplay.g_replayCtrl fps=129 isLaggingNow=False ping=41
+123.5113 171.7519 mod update extended=True fps=175.157 frames=36 lag=False low=86.3636 n=568 ping=41 replay=True replayFps=129
+123.5113 171.7519 out BigWorld.callback delay=0.2 id=1526726661 name=update
+123.7134 171.9529 in BigWorld.callback id=1526726661 name=update
+123.7135 171.9529 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+123.7135 171.9529 out BattleReplay.g_replayCtrl fps=133 isLaggingNow=False ping=37
+123.7135 171.9529 mod update extended=True fps=174.6692 frames=36 lag=False low=86.3636 n=569 ping=37 replay=True replayFps=133
+123.7137 171.9529 out BigWorld.callback delay=0.2 id=4043309116 name=update
+123.9142 172.1549 in BigWorld.callback id=4043309116 name=update
+123.9143 172.1549 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+123.9143 172.1549 out BattleReplay.g_replayCtrl fps=133 isLaggingNow=False ping=42
+123.9143 172.1549 mod update extended=True fps=175.2539 frames=35 lag=False low=86.3636 n=570 ping=42 replay=True replayFps=133
+123.9144 172.1549 out BigWorld.callback delay=0 id=2382364696 name=graphs
+123.9144 172.1549 out BigWorld.callback delay=0.2 id=2399141942 name=update
+123.9204 172.1599 in BigWorld.callback id=2382364696 name=graphs
+123.9204 172.1599 mod graphs fps=30 lag=30 ping=30
+124.1177 172.3569 in BigWorld.callback id=2399141942 name=update
+124.1178 172.3569 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+124.1178 172.3569 out BattleReplay.g_replayCtrl fps=133 isLaggingNow=False ping=47
+124.1178 172.3569 mod update extended=True fps=175.2405 frames=35 lag=False low=86.3636 n=571 ping=47 replay=True replayFps=133
+124.1179 172.3569 out BigWorld.callback delay=0.2 id=402653229 name=update
+124.3198 172.5599 in BigWorld.callback id=402653229 name=update
+124.3198 172.5599 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+124.3198 172.5599 out BattleReplay.g_replayCtrl fps=131 isLaggingNow=False ping=45
+124.3199 172.5599 mod update extended=True fps=173.8583 frames=34 lag=False low=86.3636 n=572 ping=45 replay=True replayFps=131
+124.3200 172.5599 out BigWorld.callback delay=0.2 id=2566914082 name=update
+124.5211 172.7609 in BigWorld.callback id=2566914082 name=update
+124.5211 172.7609 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+124.5211 172.7609 out BattleReplay.g_replayCtrl fps=131 isLaggingNow=False ping=39
+124.5212 172.7609 mod update extended=True fps=171.2544 frames=33 lag=False low=86.3636 n=573 ping=39 replay=True replayFps=131
+124.5213 172.7609 out BigWorld.callback delay=0.2 id=536870934 name=update
+124.7217 172.9619 in BigWorld.callback id=536870934 name=update
+124.7218 172.9619 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+124.7218 172.9619 out BattleReplay.g_replayCtrl fps=134 isLaggingNow=False ping=45
+124.7218 172.9619 mod update extended=True fps=173.4756 frames=38 lag=False low=86.3636 n=574 ping=45 replay=True replayFps=134
+124.7219 172.9619 out BigWorld.callback delay=0 id=33554470 name=graphs
+124.7219 172.9619 out BigWorld.callback delay=0.2 id=50331700 name=update
+124.7271 172.9669 in BigWorld.callback id=33554470 name=graphs
+124.7271 172.9669 mod graphs fps=30 lag=30 ping=30
+124.9273 173.1679 in BigWorld.callback id=50331700 name=update
+124.9273 173.1679 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+124.9274 173.1679 out BattleReplay.g_replayCtrl fps=137 isLaggingNow=False ping=35
+124.9274 173.1679 mod update extended=True fps=180.3149 frames=37 lag=False low=83.5464 n=606 ping=35 replay=True replayFps=137
+124.9276 173.1679 out BigWorld.callback delay=0.2 id=2449473576 name=update
+125.1310 173.3709 in BigWorld.callback id=2449473576 name=update
+125.1311 173.3709 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+125.1311 173.3709 out BattleReplay.g_replayCtrl fps=137 isLaggingNow=False ping=40
+125.1311 173.3709 mod update extended=True fps=179.421 frames=36 lag=False low=83.5464 n=607 ping=40 replay=True replayFps=137
+125.1312 173.3709 out BigWorld.callback delay=0.2 id=587202561 name=update
+125.3346 173.5749 in BigWorld.callback id=587202561 name=update
+125.3346 173.5749 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+125.3346 173.5749 out BattleReplay.g_replayCtrl fps=137 isLaggingNow=False ping=43
+125.3346 173.5749 mod update extended=True fps=179.8669 frames=37 lag=False low=84.3341 n=608 ping=43 replay=True replayFps=137
+125.3348 173.5749 out BigWorld.callback delay=0.2 id=2986344481 name=update
+125.5401 173.7809 in BigWorld.callback id=2986344481 name=update
+125.5402 173.7809 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+125.5402 173.7809 out BattleReplay.g_replayCtrl fps=135 isLaggingNow=False ping=42
+125.5402 173.7809 mod update extended=True fps=179.6917 frames=37 lag=False low=83.5464 n=609 ping=42 replay=True replayFps=135
+125.5404 173.7809 out BigWorld.callback delay=0.2 id=1090519071 name=update
+125.7412 173.9809 in BigWorld.callback id=1090519071 name=update
+125.7413 173.9809 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+125.7413 173.9809 out BattleReplay.g_replayCtrl fps=135 isLaggingNow=False ping=39
+125.7413 173.9809 mod update extended=True fps=179.4967 frames=36 lag=False low=83.5464 n=610 ping=39 replay=True replayFps=135
+125.7414 173.9809 out BigWorld.callback delay=0 id=3556769820 name=graphs
+125.7414 173.9809 out BigWorld.callback delay=0.2 id=3573547038 name=update
+125.7459 173.9859 in BigWorld.callback id=3556769820 name=graphs
+125.7459 173.9859 mod graphs fps=30 lag=30 ping=30
+125.8475 174.0829 in GameEvent.SHOW_EXTENDED_INFO isDown=False
+125.8475 174.0829 mod mode extended=False
+125.8475 174.0829 mod view.extended attached=True extended=False
+125.9414 174.1819 in BigWorld.callback id=3573547038 name=update
+125.9415 174.1819 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+125.9415 174.1819 out BattleReplay.g_replayCtrl fps=138 isLaggingNow=False ping=36
+125.9415 174.1819 mod update extended=False fps=179.5691 frames=36 lag=False low=83.5464 n=611 ping=36 replay=True replayFps=138
+125.9416 174.1819 out BigWorld.callback delay=0.2 id=1660944388 name=update
+126.1455 174.3859 in BigWorld.callback id=1660944388 name=update
+126.1455 174.3859 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+126.1455 174.3859 out BattleReplay.g_replayCtrl fps=138 isLaggingNow=False ping=40
+126.1456 174.3859 mod update extended=False fps=180.2236 frames=37 lag=False low=84.3341 n=612 ping=40 replay=True replayFps=138
+126.1457 174.3859 out BigWorld.callback delay=0.2 id=3942645766 name=update
+126.3510 174.5909 in BigWorld.callback id=3942645766 name=update
+126.3510 174.5909 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+126.3510 174.5909 out BattleReplay.g_replayCtrl fps=138 isLaggingNow=False ping=37
+126.3511 174.5909 mod update extended=False fps=180.052 frames=37 lag=False low=84.3341 n=613 ping=37 replay=True replayFps=138
+126.3512 174.5909 out BigWorld.callback delay=0.2 id=2046820401 name=update
+126.5579 174.7979 in BigWorld.callback id=2046820401 name=update
+126.5579 174.7979 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+126.5579 174.7979 out BattleReplay.g_replayCtrl fps=140 isLaggingNow=False ping=33
+126.5579 174.7979 mod update extended=False fps=180.6041 frames=37 lag=False low=86.3636 n=614 ping=33 replay=True replayFps=140
+126.5581 174.7979 out BigWorld.callback delay=0.2 id=218103818 name=update
+126.7578 174.9979 in BigWorld.callback id=218103818 name=update
+126.7579 174.9979 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+126.7579 174.9979 out BattleReplay.g_replayCtrl fps=140 isLaggingNow=False ping=41
+126.7579 174.9979 mod update extended=False fps=179.8372 frames=36 lag=False low=86.3636 n=615 ping=41 replay=True replayFps=140
+126.7581 174.9979 out BigWorld.callback delay=0.2 id=2751463454 name=update
+126.9597 175.1999 in BigWorld.callback id=2751463454 name=update
+126.9597 175.1999 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+126.9597 175.1999 out BattleReplay.g_replayCtrl fps=138 isLaggingNow=False ping=45
+126.9597 175.1999 mod update extended=False fps=177.7134 frames=34 lag=False low=86.3636 n=616 ping=45 replay=True replayFps=138
+126.9599 175.1999 out BigWorld.callback delay=0.2 id=754974760 name=update
+127.1612 175.4019 in BigWorld.callback id=754974760 name=update
+127.1613 175.4019 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+127.1613 175.4019 out BattleReplay.g_replayCtrl fps=138 isLaggingNow=False ping=44
+127.1613 175.4019 mod update extended=False fps=177.2085 frames=36 lag=False low=86.3636 n=617 ping=44 replay=True replayFps=138
+127.1615 175.4019 out BigWorld.callback delay=0.2 id=3154116670 name=update
+127.3660 175.6059 in BigWorld.callback id=3154116670 name=update
+127.3661 175.6059 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+127.3661 175.6059 out BattleReplay.g_replayCtrl fps=138 isLaggingNow=False ping=40
+127.3661 175.6059 mod update extended=False fps=176.3818 frames=36 lag=False low=86.3636 n=618 ping=40 replay=True replayFps=138
+127.3662 175.6059 out BigWorld.callback delay=0.2 id=1241514031 name=update
+127.5688 175.8089 in BigWorld.callback id=1241514031 name=update
+127.5688 175.8089 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+127.5688 175.8089 out BattleReplay.g_replayCtrl fps=134 isLaggingNow=False ping=33
+127.5688 175.8089 mod update extended=False fps=173.8605 frames=34 lag=False low=86.4155 n=619 ping=33 replay=True replayFps=134
+127.5690 175.8089 out BigWorld.callback delay=0.2 id=3523215391 name=update
+127.7697 176.0099 in BigWorld.callback id=3523215391 name=update
+127.7698 176.0099 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+127.7698 176.0099 out BattleReplay.g_replayCtrl fps=134 isLaggingNow=False ping=38
+127.7698 176.0099 mod update extended=False fps=175.8005 frames=38 lag=False low=86.4155 n=620 ping=38 replay=True replayFps=134
+127.7699 176.0099 out BigWorld.callback delay=0.2 id=2566914069 name=update
+127.9701 176.2109 in BigWorld.callback id=2566914069 name=update
+127.9701 176.2109 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+127.9701 176.2109 out BattleReplay.g_replayCtrl fps=137 isLaggingNow=False ping=39
+127.9702 176.2109 mod update extended=False fps=179.967 frames=36 lag=False low=101.787 n=1185 ping=39 replay=True replayFps=137
+127.9703 176.2109 out BigWorld.callback delay=0.2 id=687865918 name=update
+128.1740 176.4139 in BigWorld.callback id=687865918 name=update
+128.1740 176.4139 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+128.1740 176.4139 out BattleReplay.g_replayCtrl fps=137 isLaggingNow=False ping=37
+128.1741 176.4139 mod update extended=False fps=179.2574 frames=36 lag=False low=101.787 n=1186 ping=37 replay=True replayFps=137
+128.1742 176.4139 out BigWorld.callback delay=0.2 id=3103784967 name=update
+128.3778 176.6179 in BigWorld.callback id=3103784967 name=update
+128.3779 176.6179 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+128.3779 176.6179 out BattleReplay.g_replayCtrl fps=135 isLaggingNow=False ping=33
+128.3779 176.6179 mod update extended=False fps=179.9354 frames=37 lag=False low=101.787 n=1187 ping=33 replay=True replayFps=135
+128.3780 176.6179 out BigWorld.callback delay=0.2 id=1275068464 name=update
+128.5832 176.8239 in BigWorld.callback id=1275068464 name=update
+128.5832 176.8239 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+128.5832 176.8239 out BattleReplay.g_replayCtrl fps=135 isLaggingNow=False ping=33
+128.5833 176.8239 mod update extended=False fps=179.5669 frames=37 lag=False low=101.787 n=1188 ping=33 replay=True replayFps=135
+128.5833 176.8239 out BigWorld.callback delay=0.2 id=3741319222 name=update
+128.7848 177.0249 in BigWorld.callback id=3741319222 name=update
+128.7848 177.0249 out BattleReplay.g_replayCtrl.isPlaying ctrl=True value=True
+128.7849 177.0249 out BattleReplay.g_replayCtrl fps=135 isLaggingNow=False ping=38
+128.7849 177.0249 mod update extended=False fps=178.2922 frames=35 lag=False low=103.9118 n=1189 ping=38 replay=True replayFps=135
+128.7850 177.0249 out BigWorld.callback delay=0.2 id=1828716586 name=update
+128.8749 177.0779 in g_playerEvents.onAvatarBecomeNonPlayer args=0
+128.8752 177.0779 out g_eventBus.removeListener event=GameEvent.SHOW_EXTENDED_INFO
+128.8752 177.0779 mod battle.stop running=True updates=1190
+128.8753 177.0779 out BigWorld.cancelCallback id=2382364683
+128.8753 177.0779 out BigWorld.cancelCallback id=1828716586
+128.8753 177.0779 mod view.clear attached=True
+131.4911 -167.8680 in g_playerEvents.onAvatarBecomePlayer args=0
+131.6522 -165.1190 in DebugPanel._dispose page=7489794888
+131.6523 -165.1190 mod view.forget page=7489794888
+131.6523 -165.1190 out DebugPanel.flashObject.visible page=7489794888 value=True
+131.6530 -165.1190 out DebugPanel.flashObject.parent.removeChild onPage=True page=7489794888
+131.6885 -165.1190 mod trace.next file=trace_2026-11-30_21-51-05_004_battle.log

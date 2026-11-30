@@ -36,6 +36,32 @@ class TestBattle(WotTestCase):
         self.assertEqual(1, page.panel.disposed)
         self.wot.run(1.0)
 
+    def test_dispose_removes_the_line(self):
+        # The game disposes the panel: the line goes before the game's _dispose runs, while the page is there.
+        page = self.startBattle()
+        self.wot.avatarLeave()
+        self.wot.closePage('p1', flashStays=True)
+        self.assertEqual([], page.flash.layers())
+        self.assertTrue(page.flash.panelVisible())
+
+    def test_reload_battle_interface(self):
+        # The battle interface reloaded: the old page stays on the screen without a line, the new one has the line.
+        self.play(library.reload())
+        old, new = self.wot.allPages
+        self.assertEqual([], old.flash.layers())
+        self.assertTrue(old.flash.panelVisible())
+        self.assertEqual(2, len(tracing.select(self.records(), 'out', 'DebugPanel.flashObject.parent.removeChild')))
+
+    def test_new_page_before_the_old_one_goes(self):
+        # The next page comes while the line is on the one before: that line goes first.
+        first = self.startBattle('p1')
+        second = self.wot.openPage('p2')
+        self.assertEqual([], first.flash.layers())
+        self.assertTrue(first.flash.panelVisible())
+        self.assertEqual(1, len(second.flash.layers()))
+        self.wot.closePage('p1')
+        self.assertEqual(1, len(second.flash.layers()))
+
     def test_game_methods_still_run(self):
         page = self.startBattle()
         self.wot.closePage('p1')
