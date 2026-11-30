@@ -6,8 +6,9 @@
 build/
 *.wotmod
 
-# Logs (e.g. a copied game.log)
+# Logs (e.g. a copied game.log); real traces kept for the tests are not
 *.log
+!tests/traces/*.log
 
 # Editors and local tool settings
 .idea/

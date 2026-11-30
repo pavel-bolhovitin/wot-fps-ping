@@ -1,13 +1,27 @@
 # -*- coding: utf-8 -*-
-"""Settings: timing, statistics windows, layout and look."""
+"""Settings: errors, trace, timing, statistics windows, layout and look."""
 
 # Same rate as the game's own debug panel (debug_ctrl.DebugController).
 UPDATE_INTERVAL = 0.2
 # FPS is counted over the frames of the last FPS_WINDOW seconds.
 FPS_WINDOW = 1.0
 # The game's own FPS/ping panel is hidden while the line is on the battle page; the line takes its place. When the
-# line is removed, also when the mod turns off on an error, the game's panel is shown again.
+# line is removed, also after an error, the game's panel is shown again.
 HIDE_GAME_PANEL = True
+
+# Errors: an error in the mod is logged, the line is removed (the game's own panel is shown again) and the battle's
+# loop stops; the mod starts afresh with the next battle page and battle. After MAX_ERRORS errors in a game session
+# the mod is off until the game restarts. 1: off on the first error.
+MAX_ERRORS = 3
+
+# Trace: what the game calls, what the mod reads from it and what the mod does, in files of the mod's own (see log.py):
+# in TRACE_DIR, relative to the game folder; a file a battle, the newest TRACE_BATTLES battles kept, whatever their size.
+# TRACE_LEVEL: 0 off; 1 events: the game's events, the mod's state changes, warnings and errors; 2 calls: also every
+# value read from the game, every callback but the frame's and each update (about 25 lines a second in battle, some
+# 6 MB an hour); 3 frames: also every frame's callback (2 lines a frame, some 60 MB an hour at 150 FPS).
+TRACE_LEVEL = 3
+TRACE_DIR = 'logs/sagtary.fps_ping'
+TRACE_BATTLES = 20
 
 # time.clock() is wall time only on Windows; elsewhere it is CPU time and runs slower than the wall clock, time.time().
 # If it runs slower than this ratio after CLOCK_CHECK_TIME seconds, frames are timed by BigWorld.timeExact()
@@ -65,9 +79,6 @@ CLOCK_FORMATS = (u'HH:mm', u'HH:mm:ss')
 # helper text after a number.
 CLOCK_MARKERS = (u'AM', u'PM')
 CLOCK_MARKER_HTML = u'<font face="$FieldFont" size="12" color="#FFFFFF">%s</font>'
-
-# BigWorld.statPing() returns this while there is no ping yet (connecting, loading the battle).
-PING_NONE = 999.0
 
 # Look: the game's own panel font, all text pure white like the panel's label picture. Numbers 15 px, the helper
 # text after a number ("fps", "low", "replay", "ms") 12 px, 2 px after it; the values of one part are split by a

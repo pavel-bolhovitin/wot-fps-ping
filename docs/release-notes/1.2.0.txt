@@ -1,0 +1,1 @@
+🔄 Changed: after an error the mod works again from the next battle. 📝 New: a detailed log of the last 20 battles in logs/sagtary.fps_ping in the game folder.

@@ -110,3 +110,24 @@ C:\Python27\python.exe build.py --install  # also copy it into the game's mods f
 ```
 
 The game folder is `D:\programs\World_of_Tanks_EU` unless the `WOT_DIR` environment variable says otherwise.
+
+The build first checks that only the WoT API layer (`src/gui/mods/sagtary_fps_ping/wot_api/`) imports the game, then
+runs the tests. To run the tests alone:
+
+```text
+C:\Python27\python.exe -m unittest discover -s tests -t .
+```
+
+The tests run the mod against a simulated game (`tests/support/`): small tests of each part, and big ones of whole
+battles and replays, with the game's calls doubled, dropped, reordered or failing.
+
+## Trace logs
+
+The mod writes what the game calls and what it does into `logs/sagtary.fps_ping/` in the game folder: a file a battle,
+the last 20 battles kept (`TRACE_LEVEL`, `TRACE_BATTLES` in `config.py`). To see what a file holds:
+
+```text
+C:\Python27\python.exe tools\trace_report.py <trace file>...
+```
+
+A trace copied into `tests/traces/` is played back by the tests (see `tests/traces/README.md`).

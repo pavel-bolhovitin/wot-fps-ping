@@ -1,24 +1,20 @@
 # -*- coding: utf-8 -*-
 """FPS, Ping and Lag by Sagtary: code of the mod.
 
-The game loads gui/mods/mod_sagtary_fps_ping, which makes the parts of this package, connects them to the game and
-turns the mod off at the end.
+The game loads gui/mods/mod_sagtary_fps_ping, which hands init() and fini() to the WoT API layer.
 
-- config.py: all settings.
-- ui/: Flash building blocks: text fields, value texts, graphs, drawing helpers. Knows nothing of the features and of
-  the game.
-- features/: one feature a module or package (fps/, ping.py, lag.py, clock.py): how its value is read from the
-  client and its own Flash parts.
-- line_view.py: lays the features' parts out in one line on the battle page.
-- game/: what connects the mod to the game: the guard (the only way into the game, and the one error handler), the
-  hook on the game's panel, the replay that plays, the battle loop: when the view is attached and what it shows.
+Two layers:
+- wot_api/: the WoT API layer, the only code that imports and calls the game and the computer: it connects the mod to
+  the game, gives the core what it reads from the game (core/ports.py), and handles every error (wot_api/boundary.py).
+- core/: the mod itself: the battle loop, the features, the line on the battle page. It imports no module of the game,
+  only the standard library, config, log and itself: build.py checks that. In the tests the core runs against a
+  simulated game (tests/support/).
+And for both: config.py, all settings; log.py, python.log and the trace file.
 
-Errors: any error turns the whole mod off until the game restarts, and the game shows its own panel (see
-game/guard.py). So no code catches errors, except where a fallback is wanted (the clock's time format), and nothing
-connects to the game (patches, events, listeners, callbacks) other than through the guard: build.py checks that.
+Errors: the core catches none (except where a fallback is wanted: the clock's time format). An error comes up to the
+call the game made, in the boundary: logged, the line removed, the game's panel shown, the battle loop stopped; the mod
+starts afresh with the next battle; after config.MAX_ERRORS errors it is off until the game restarts.
 
-Imports go one way: ui/ imports only config and ui/; a feature imports ui/ and config, never another feature or game/
-(the replay controller comes as an argument); line_view imports ui/ and features/; game/ imports features/ and
-config, and gets the view and the guard from the entry module.
-A new feature: a module in features/, its parts laid out in line_view.py, its value read in game/indicator.py.
+A new feature: a module in core/features/, its parts laid out in core/line_view.py, its value read in core/battle.py;
+anything new it needs from the game goes into core/ports.py, wot_api/game.py and the tests' simulated game.
 """
