@@ -19,6 +19,7 @@ from tests.support.fake_wot import FakeWot
 from tests.support.scenario import Player, allMutations, fromTrace
 
 TRACES_DIR = os.path.join(support.ROOT, 'tests', 'traces')
+MUTATION_FPS = 30.0
 
 
 def play(scenario, traceLevel=3, newest=False):
@@ -90,9 +91,10 @@ class TestRealTraces(unittest.TestCase):
         self.assertEqual([], failed)
 
     def test_mutations(self):
+        # At most MUTATION_FPS: the order of the game's calls matters here, not the frame rate.
         failed = []
         for path in self.traces():
-            scenario = fromTrace(tracing.read(path), os.path.basename(path))
+            scenario = fromTrace(tracing.read(path), os.path.basename(path), maxFps=MUTATION_FPS)
             for mutation in allMutations(scenario):
                 problems, _ = play(mutation, traceLevel=1)
                 if problems:

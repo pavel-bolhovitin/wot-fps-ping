@@ -1,0 +1,21 @@
+# sagtary.fps_ping 1.2.0 level=2 file=start started=2026-11-30 20:06:31
+# compacted from trace_2026-11-30_20-06-31_001_start.log: 19 of 19 lines (no frames), 12.8 of 127.3 s
+0.0001 18.3340 log info trace: D:\programs\World_of_Tanks_EU\logs\sagtary.fps_ping, a file a battle
+0.0001 18.3340 in init version=1.2.0
+0.0002 18.3340 out patch method=DebugPanel._populate
+0.0002 18.3340 out patch method=DebugPanel._dispose
+0.0002 18.3340 out subscribe event=g_playerEvents.onAvatarReady
+0.0002 18.3340 out subscribe event=g_playerEvents.onAvatarBecomeNonPlayer
+0.0002 18.3340 out subscribe event=g_playerEvents.onAccountBecomePlayer
+0.0002 18.3340 out subscribe event=g_playerEvents.onAccountBecomeNonPlayer
+0.0002 18.3340 out subscribe event=g_playerEvents.onAccountShowGUI
+0.0003 18.3340 out subscribe event=g_playerEvents.onAvatarBecomePlayer
+0.0003 18.3340 out subscribe event=g_playerEvents.onArenaCreated
+0.0003 18.3340 out subscribe event=g_playerEvents.onDisconnected
+0.0004 18.3340 log info init v1.2.0
+5.0004 22.4839 in g_playerEvents.onAccountBecomePlayer args=0
+5.0666 22.4839 in g_playerEvents.onAccountShowGUI args=1
+10.0666 27.5305 in g_playerEvents.onArenaCreated args=0
+11.0071 28.2855 in g_playerEvents.onAccountBecomeNonPlayer args=0
+11.6421 28.2855 in g_playerEvents.onAvatarBecomePlayer args=0
+12.7856 30.2015 mod trace.next file=trace_2026-11-30_20-08-39_002_battle.log

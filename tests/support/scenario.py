@@ -192,10 +192,11 @@ def invariants(wot):
 
 # Scenarios from traces.
 
-def fromTrace(records, name='trace', fps=None):
-    # The scenario of a trace: what the game did and when, the values it gave and the frame rate. Times from the first
-    # record. A trace file of a battle alone (it begins with the mod's state, not with init) begins with init, and
-    # with the battle started if it was.
+def fromTrace(records, name='trace', fps=None, maxFps=None):
+    # The scenario of a trace: what the game did and when, the values it gave and the frame rate (at most maxFps: fewer
+    # frames to play where the frame rate does not matter). Times from the first record. A trace file of a battle alone
+    # (it begins with the mod's state, not with init) begins with init, and with the battle started if it was.
+    highest = maxFps or 1000.0
     found = []
     pages = {}
     lastUpdate = None
@@ -249,11 +250,11 @@ def fromTrace(records, name='trace', fps=None):
                 rate = frames / wall if frames else None
                 values = {'speed': round(speed, 2)}
                 if rate:
-                    values['fps'] = max(10.0, min(1000.0, round(rate)))
+                    values['fps'] = max(min(10.0, highest), min(highest, round(rate)))
                     rates.append(values['fps'])
                 found.append(Step(lastUpdate.time - first, 'set', (values,)))
             lastUpdate = record
-    scenario = Scenario(name, found, fps or (sorted(rates)[len(rates) // 2] if rates else 120.0))
+    scenario = Scenario(name, found, min(highest, fps or (sorted(rates)[len(rates) // 2] if rates else 120.0)))
     return scenario
 
 

@@ -1,26 +1,44 @@
 # -*- coding: utf-8 -*-
-"""Scenarios made by hand: the game as we think it behaves, until real traces show it (tests/traces/)."""
+"""Scenarios made by hand, short: battle() as the real traces show the game (tests/traces/, 7 random battles of
+2026-11-30); the others as we think it behaves (no real trace of them yet)."""
 from tests.support.scenario import Scenario, steps
 
 
 def battle(fps=60.0):
-    # A random battle: the page comes, then the vehicle is ready; Alt held a while; lag for a second; the battle ends
-    # and the page goes.
+    # A random battle, in the order and with the values of the real ones, the times shortened: the hangar, the arena,
+    # the page 1 s after the avatar, the vehicle ready 3.4 s after the page. statPing reads 1 while the battle loads
+    # and 0 once as the countdown ends; a few frames a second at first; Alt; lag episodes of one update; the game
+    # minimized (10 fps); Alt held as the battle ends; the page goes 0.08 s after the vehicle; the game closed from
+    # the hangar.
     return Scenario('battle', steps(
         (0.0, 'init'),
-        (0.5, 'event', 'onAccountShowGUI'),
-        (1.0, 'event', 'onAvatarBecomePlayer'),
-        (1.2, 'open', 'p1'),
-        (1.5, 'ready'),
-        (3.0, 'key', True),
-        (4.5, 'key', False),
-        (5.0, 'set', {'lag': True}),
-        (6.0, 'set', {'lag': False, 'ping': 130.0}),
-        (7.0, 'key', True),
-        (8.0, 'leave'),
-        (8.5, 'close', 'p1'),
-        (9.0, 'event', 'onAccountShowGUI'),
-        (9.5, 'fini'),
+        (0.3, 'event', 'onAccountBecomePlayer'),
+        (0.4, 'event', 'onAccountShowGUI'),
+        (1.0, 'event', 'onArenaCreated'),
+        (1.5, 'event', 'onAccountBecomeNonPlayer'),
+        (2.0, 'event', 'onAvatarBecomePlayer'),
+        (2.5, 'set', {'ping': 1.0}),
+        (3.0, 'open', 'p1'),
+        (6.4, 'ready'),
+        (6.4, 'set', {'fps': 4.0}),
+        (7.4, 'set', {'fps': 60.0, 'ping': 45.0}),
+        (8.0, 'key', True),
+        (9.0, 'key', False),
+        (9.5, 'set', {'ping': 0.0}),
+        (9.7, 'set', {'ping': 47.0, 'lag': True}),
+        (9.9, 'set', {'lag': False}),
+        (10.5, 'set', {'ping': 130.0}),
+        (11.0, 'key', True),
+        (12.0, 'set', {'fps': 10.0}),
+        (13.0, 'set', {'fps': 60.0}),
+        (13.8, 'set', {'ping': 1.0}),
+        (14.0, 'leave'),
+        (14.08, 'close', 'p1'),
+        (15.5, 'event', 'onAccountBecomePlayer'),
+        (15.6, 'event', 'onAccountShowGUI'),
+        (16.0, 'event', 'onAccountBecomeNonPlayer'),
+        (16.2, 'event', 'onDisconnected'),
+        (16.2, 'fini'),
     ), fps)
 
 

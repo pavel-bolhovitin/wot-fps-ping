@@ -130,4 +130,8 @@ the last 20 battles kept (`TRACE_LEVEL`, `TRACE_BATTLES` in `config.py`). To see
 C:\Python27\python.exe tools\trace_report.py <trace file>...
 ```
 
-A trace copied into `tests/traces/` is played back by the tests (see `tests/traces/README.md`).
+A trace made short into `tests/traces/` is played back by the tests (see `tests/traces/README.md`):
+
+```text
+C:\Python27\python.exe tools\trace_compact.py <trace file> tests\traces\<name>.log
+```
