@@ -7,7 +7,7 @@
   A class it does not know gives None, as the game's.
 - Properties are kept as set; reading one never set raises AttributeError (a typo in the mod fails the test).
 - A TextField's textWidth comes from a simple font model of its first htmlText (the game's text field keeps the width
-  of its first text), or 0 when the stage measures nothing (Stage.measure = False).
+  of its first text), or 0 before it has any.
 - Graphics calls are recorded since the last clear(): Graphics.calls.
 """
 import re
@@ -56,7 +56,6 @@ class Stage(object):
         self.name = name
         self.valid = True
         self.populating = False
-        self.measure = True
         # Every object made on it, by the factory or by the page itself.
         self.objects = []
         self.accessCount = 0
@@ -123,7 +122,7 @@ class FlashObject(object):
                 object.__setattr__(self, '_graphics', Graphics(self))
             return self._graphics
         if name == 'textWidth' and self._className == 'flash.text.TextField':
-            if not self._stage.measure or self._firstHtml is None:
+            if self._firstHtml is None:
                 return 0.0
             return textWidth(self._firstHtml)
         if name == 'length' and self._items is not None:

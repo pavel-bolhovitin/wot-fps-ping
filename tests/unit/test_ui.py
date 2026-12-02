@@ -2,7 +2,7 @@
 import unittest
 
 from tests import support  # noqa: F401
-from gui.mods.sagtary_fps_ping.config import GRAPH_POINTS, LAG_COLOURS, PING_ZONES, TEXT_WIDTHS
+from gui.mods.sagtary_fps_ping.config import GRAPH_POINTS, LAG_COLOURS, PING_ZONES
 from gui.mods.sagtary_fps_ping.core.features.lag import LagTicks, Lamp
 from gui.mods.sagtary_fps_ping.core.features.ping import pingColour
 from gui.mods.sagtary_fps_ping.core.ui.drawing import createVectors
@@ -27,14 +27,7 @@ class TestTextWidths(FlashCase):
         widths = TextWidths(self.factory)
         self.assertAlmostEqual(8.25 * 3, widths.slot(3))
         self.assertAlmostEqual(40.6, widths.unit(u'replay'))
-
-    def test_nothing_measured_gives_the_defaults(self):
-        self.expectMessages()
-        self.flash.stage.measure = False
-        widths = TextWidths(self.factory)
-        self.assertEqual(TEXT_WIDTHS[0] * 2, widths.slot(2))
-        self.assertEqual(TEXT_WIDTHS[1][u'fps'], widths.unit(u'fps'))
-        self.assertEqual(1, len(self.messages()))
+        self.assertAlmostEqual(13.25, widths.unit(u'/'))
 
 
 class TestValueText(FlashCase):

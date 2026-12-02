@@ -88,7 +88,7 @@ class TestRealTraces(unittest.TestCase):
             problems, played = play(scenario, newest=battle)
             if problems:
                 failed.append('%s: %s' % (scenario.name, problems[0]))
-            elif tracing.errors(played) and not tracing.errors(records):
+            elif tracing.errors(played):
                 failed.append('%s: logged %s' % (scenario.name, tracing.errors(played)[0].text))
             elif tracing.stateEvents(played) != tracing.stateEvents(records):
                 failed.append('%s: the mod changed state otherwise than in the game' % scenario.name)

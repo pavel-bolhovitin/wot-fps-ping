@@ -81,10 +81,11 @@ CLOCK_MARKERS = (u'AM', u'PM')
 CLOCK_MARKER_HTML = u'<font face="$FieldFont" size="12" color="#FFFFFF">%s</font>'
 
 # Look: the game's own panel font, all text pure white like the panel's label picture. Numbers 15 px, the helper
-# text after a number ("fps", "low", "replay", "ms") 12 px, 2 px after it; the values of one part are split by a
-# 15 px "/", like the numbers, with 5 px on both sides. Each is a text field of its own, its top level with the
+# text after a number ("fps", "low", "replay", "ms") 12 px, 1 px after it; the values of one part are split by a
+# 15 px "/", like the numbers, with 2.4 px on both sides. Each is a text field of its own, its top level with the
 # number's: the "/" is on the numbers' line, the smaller helper text sits raised beside its number, which keeps the
-# number easy to read. The gaps are spaces of a smaller font size (half the size in px), so a size 4 space is 2 px.
+# number easy to read. The gaps are spaces of a smaller font size: in the game's font (ZurichCond) a space is 0.24 of
+# the size wide, so a size 10 space is 2.4 px.
 NUMBER_HTML = u'<font face="$FieldFont" size="15" color="#FFFFFF">%s</font>'
 UNIT_HTML = u'<font face="$FieldFont" size="4"> </font><font face="$FieldFont" size="12" color="#FFFFFF">%s</font>'
 SEPARATOR_HTML = (u'<font face="$FieldFont" size="10"> </font>'
@@ -95,12 +96,6 @@ SEPARATOR_HTML = (u'<font face="$FieldFont" size="10"> </font>'
 # count. So the helper text after it and everything after that keep their place while the numbers change; the line
 # moves only when a value gets more digits than ever before in the session.
 VALUE_MIN_DIGITS = 2
-# Text widths: Python cannot read the width of a shown text field reliably, so the width of each digit, helper text
-# and separator is measured once when the view is created. These are the widths the game gives (digit, then the
-# texts); if any measured width is more than TEXT_WIDTH_RATIO times wider or narrower than its own here, the measuring
-# did not work (0, or one width for all texts: "replay" as wide as "fps"), and these are used.
-TEXT_WIDTHS = (8.0, {u'fps': 18.0, u'low': 20.0, u'replay': 36.0, u'ms': 17.0, u'/': 15.0})
-TEXT_WIDTH_RATIO = 1.5
 # Text shadow, a DropShadowFilter like the game's own panel text has (read from the game in 2.4), but a little
 # darker: strength 0.8 instead of 0.6. Distance, angle, colour, alpha, blur, strength, quality.
 TEXT_SHADOW = (1.0, 90.0, 0x000000, 1.0, 4.0, 0.8, 2)
