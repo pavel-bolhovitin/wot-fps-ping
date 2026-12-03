@@ -19,7 +19,8 @@ MAX_ERRORS = 3
 # TRACE_LEVEL: 0 off; 1 events: the game's events, the mod's state changes, warnings and errors; 2 calls: also every
 # value read from the game, every callback but the frame's and each update (about 25 lines a second in battle, some
 # 6 MB an hour); 3 frames: also every frame's callback (2 lines a frame, some 60 MB an hour at 150 FPS).
-TRACE_LEVEL = 3
+# Released with 0: no files and no folder on the player's disk; errors still go to the game's own log.
+TRACE_LEVEL = 0
 TRACE_DIR = 'logs/sagtary.fps_ping'
 TRACE_BATTLES = 20
 

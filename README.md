@@ -123,8 +123,10 @@ battles and replays, with the game's calls doubled, dropped, reordered or failin
 
 ## Trace logs
 
-The mod writes what the game calls and what it does into `logs/sagtary.fps_ping/` in the game folder: a file a battle,
-the last 20 battles kept (`TRACE_LEVEL`, `TRACE_BATTLES` in `config.py`). To see what a file holds:
+Off in the released mod (`TRACE_LEVEL = 0` in `config.py`): it makes no files, and only its start line, warnings and
+errors go to the game's own log. For an investigation set 1 (events, a few KB a battle), 2 (also calls) or 3 (every frame,
+about 15 MB a battle). Then the mod writes what the game calls and what it does into `logs/sagtary.fps_ping/` in the game
+folder: a file a battle, the last 20 battles kept (`TRACE_BATTLES`). To see what a file holds:
 
 ```text
 C:\Python27\python.exe tools\trace_report.py <trace file>...
